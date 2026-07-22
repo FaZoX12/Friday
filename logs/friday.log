@@ -1,0 +1,962 @@
+2026-07-22 20:27:23 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:27:23 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 - Démarrage Complet (Phases 1-12)
+2026-07-22 20:27:23 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:27:23 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 20:27:23 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 20:27:23 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 20:27:23 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 20:27:23 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 20:27:23 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 20:27:23 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 20:27:23 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 20:27:23 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 20:27:23 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 20:27:23 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 20:27:23 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 20:27:23 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 20:27:23 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 20:27:23 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 20:27:25 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 20:27:30 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-07-22 20:29:11 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:29:11 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 - Démarrage Complet (Phases 1-12)
+2026-07-22 20:29:11 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:29:11 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 20:29:11 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 20:29:11 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 20:29:11 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 20:29:11 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 20:29:11 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 20:29:11 | WARNING  | src.llm.openrouter_provider | Clé API OpenRouter non configurée
+2026-07-22 20:29:11 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 20:29:11 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 20:29:11 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 20:29:11 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 20:29:11 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 20:29:11 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 20:29:11 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 20:29:11 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 20:29:11 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 20:29:11 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 20:29:33 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 20:29:34 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 20:29:34 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé - Friday V2 est prêt!
+2026-07-22 20:29:34 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:29:35 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 20:29:36 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 20:29:37 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:29:43 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:29:43 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:29:43 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:29:44 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:29:49 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:29:49 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:29:49 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:29:49 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:29:54 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:29:54 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:29:54 | INFO     | faster_whisper            | VAD filter removed 00:03.464 of audio
+2026-07-22 20:29:56 | INFO     | src.agent.conversation_manager | Nouvelle demande: On s'wile.
+2026-07-22 20:29:56 | INFO     | src.agent.goal_manager    | Goal créé: c8f94c2d - On s'wile.
+2026-07-22 20:29:56 | INFO     | src.agent.execution_engine | Début exécution goal: On s'wile.
+2026-07-22 20:29:56 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 20:29:56 | INFO     | src.agent.planner         | Création du plan pour: On s'wile.
+2026-07-22 20:29:56 | INFO     | src.agent.planner         | Plan créé avec 1 tâches
+2026-07-22 20:29:56 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 20:29:56 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 20:29:56 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_3f99ad - Exécuter: On s'wile.
+2026-07-22 20:29:56 | INFO     | src.agent.execution_engine | Exécution tâche: Exécuter: On s'wile.
+2026-07-22 20:29:56 | INFO     | src.agent.scheduler       | Tâche task_3f99ad en cours d'exécution
+2026-07-22 20:29:56 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-22 20:29:56 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 20:29:56 | INFO     | src.security.manager      | Audit: execute_command -> AUTORISÉ (Auto-autorisé (LOW))
+2026-07-22 20:29:56 | ERROR    | src.agent.state_machine   | Transition invalide: OBSERVING -> EXECUTING
+2026-07-22 20:29:56 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> VALIDATING
+2026-07-22 20:29:56 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 20:29:56 | INFO     | src.agent.scheduler       | Tâche task_3f99ad terminée: succès
+2026-07-22 20:29:56 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> COMPLETED
+2026-07-22 20:29:56 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:29:56 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:29:57 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmprtjzormq.mp3
+2026-07-22 20:30:01 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:30:01 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:30:01 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:30:02 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:30:07 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:30:07 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:30:07 | INFO     | faster_whisper            | VAD filter removed 00:03.016 of audio
+2026-07-22 20:30:07 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir friday
+2026-07-22 20:30:07 | INFO     | src.agent.goal_manager    | Goal créé: f4423c0c - Bonsoir friday
+2026-07-22 20:30:07 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir friday
+2026-07-22 20:30:07 | ERROR    | src.agent.state_machine   | Transition invalide: COMPLETED -> UNDERSTANDING
+2026-07-22 20:30:07 | INFO     | src.agent.planner         | Création du plan pour: Bonsoir friday
+2026-07-22 20:30:07 | INFO     | src.agent.planner         | Plan créé avec 1 tâches
+2026-07-22 20:30:07 | ERROR    | src.agent.state_machine   | Transition invalide: COMPLETED -> PLANNING
+2026-07-22 20:30:07 | ERROR    | src.agent.state_machine   | Transition invalide: COMPLETED -> EXECUTING
+2026-07-22 20:30:07 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_31176c - Exécuter: Bonsoir friday
+2026-07-22 20:30:07 | INFO     | src.agent.execution_engine | Exécution tâche: Exécuter: Bonsoir friday
+2026-07-22 20:30:07 | INFO     | src.agent.scheduler       | Tâche task_31176c en cours d'exécution
+2026-07-22 20:30:07 | ERROR    | src.agent.state_machine   | Transition invalide: COMPLETED -> OBSERVING
+2026-07-22 20:30:08 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 20:30:08 | INFO     | src.security.manager      | Audit: execute_command -> AUTORISÉ (Auto-autorisé (LOW))
+2026-07-22 20:30:08 | ERROR    | src.agent.state_machine   | Transition invalide: COMPLETED -> EXECUTING
+2026-07-22 20:30:08 | ERROR    | src.agent.state_machine   | Transition invalide: COMPLETED -> VALIDATING
+2026-07-22 20:30:08 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 20:30:08 | INFO     | src.agent.scheduler       | Tâche task_31176c terminée: succès
+2026-07-22 20:30:08 | ERROR    | src.agent.state_machine   | Transition invalide: COMPLETED -> COMPLETED
+2026-07-22 20:30:08 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:30:08 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:30:08 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp0r0vdi46.mp3
+2026-07-22 20:30:13 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:30:13 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:30:13 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:30:14 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:30:19 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:30:19 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:30:19 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:30:20 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:30:20 | CRITICAL | src.security.manager      | 🛑 ARRÊT D'URGENCE ACTIVÉ
+2026-07-22 20:30:21 | CRITICAL | src.security.manager      | 🛑 ARRÊT D'URGENCE ACTIVÉ
+2026-07-22 20:40:24 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:40:24 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 20:40:24 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:40:24 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 20:40:24 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 20:40:24 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 20:40:24 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 20:40:24 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 20:40:24 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 20:40:24 | WARNING  | src.llm.openrouter_provider | Clé API OpenRouter non configurée
+2026-07-22 20:40:24 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 20:40:24 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 20:40:24 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 20:40:24 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 20:40:24 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 20:40:24 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 20:40:24 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 20:40:24 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 20:40:24 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 20:40:24 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 20:40:24 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 20:40:25 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 20:40:26 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 20:40:26 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 20:40:26 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:40:26 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 20:40:26 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 20:40:28 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:40:33 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:40:33 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:40:33 | INFO     | faster_whisper            | VAD filter removed 00:02.480 of audio
+2026-07-22 20:40:34 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir, Friday.
+2026-07-22 20:40:34 | INFO     | src.agent.goal_manager    | Goal créé: 112a4208 - Bonsoir, Friday.
+2026-07-22 20:40:34 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir, Friday.
+2026-07-22 20:40:34 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 20:40:34 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir, Friday.
+2026-07-22 20:40:34 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 20:40:34 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 20:40:34 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 20:40:34 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 20:40:34 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_eb480a - Répondre à: Bonsoir, Friday.
+2026-07-22 20:40:34 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir, Friday.
+2026-07-22 20:40:34 | INFO     | src.agent.scheduler       | Tâche conv_eb480a en cours d'exécution
+2026-07-22 20:40:34 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 20:40:34 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir, Friday.', 'context': ''}
+2026-07-22 20:40:34 | ERROR    | src.llm.openrouter_provider | Erreur API OpenRouter: 401 Client Error: Unauthorized for url: https://openrouter.ai/api/v1/chat/completions
+2026-07-22 20:40:34 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Erreur de communication avec le LLM: 401 Client Error: Unauthorized for url: https://openrouter.ai/a...
+2026-07-22 20:40:34 | INFO     | src.agent.scheduler       | Tâche conv_eb480a terminée: succès
+2026-07-22 20:40:34 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.37s
+2026-07-22 20:40:34 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 20:40:34 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:40:34 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:40:35 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpe_8to0gc.mp3
+2026-07-22 20:40:39 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:40:39 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:40:39 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:40:40 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:40:45 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:40:45 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:40:45 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:40:46 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:40:51 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:40:51 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:40:51 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:40:51 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:40:56 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:40:56 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:40:56 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:40:57 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:41:02 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:41:02 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:41:02 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:41:03 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:43:17 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:43:17 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 20:43:17 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:43:17 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 20:43:17 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 20:43:17 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 20:43:17 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 20:43:17 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 20:43:17 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 20:43:17 | WARNING  | src.llm.openrouter_provider | Clé API OpenRouter non configurée
+2026-07-22 20:43:17 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 20:43:17 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 20:43:17 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 20:43:17 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 20:43:17 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 20:43:17 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 20:43:17 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 20:43:17 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 20:43:17 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 20:43:17 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 20:43:17 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 20:43:18 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 20:43:18 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 20:43:18 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 20:43:18 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:43:19 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 20:43:19 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 20:43:21 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:43:26 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:43:26 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:43:26 | INFO     | faster_whisper            | VAD filter removed 00:04.528 of audio
+2026-07-22 20:43:27 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:43:32 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:43:32 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:43:32 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:43:33 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:43:38 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:43:38 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:43:38 | INFO     | faster_whisper            | VAD filter removed 00:02.608 of audio
+2026-07-22 20:43:39 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir friday
+2026-07-22 20:43:39 | INFO     | src.agent.goal_manager    | Goal créé: 838aedb4 - Bonsoir friday
+2026-07-22 20:43:39 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir friday
+2026-07-22 20:43:39 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 20:43:39 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir friday
+2026-07-22 20:43:39 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 20:43:39 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 20:43:39 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 20:43:39 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 20:43:39 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_3d083a - Répondre à: Bonsoir friday
+2026-07-22 20:43:39 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir friday
+2026-07-22 20:43:39 | INFO     | src.agent.scheduler       | Tâche conv_3d083a en cours d'exécution
+2026-07-22 20:43:39 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 20:43:39 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir friday', 'context': ''}
+2026-07-22 20:43:39 | ERROR    | src.llm.openrouter_provider | Erreur API OpenRouter: 401 Client Error: Unauthorized for url: https://openrouter.ai/api/v1/chat/completions
+2026-07-22 20:43:39 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Erreur de communication avec le LLM: 401 Client Error: Unauthorized for url: https://openrouter.ai/a...
+2026-07-22 20:43:39 | INFO     | src.agent.scheduler       | Tâche conv_3d083a terminée: succès
+2026-07-22 20:43:39 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.33s
+2026-07-22 20:43:39 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 20:43:39 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:43:39 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:43:39 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpq9iigzet.mp3
+2026-07-22 20:43:44 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:43:44 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:43:44 | INFO     | faster_whisper            | VAD filter removed 00:03.440 of audio
+2026-07-22 20:43:45 | INFO     | src.agent.conversation_manager | Nouvelle demande: alors j'étais le redumon
+2026-07-22 20:43:45 | INFO     | src.agent.goal_manager    | Goal créé: 01031637 - alors j'étais le redumon
+2026-07-22 20:43:45 | INFO     | src.agent.execution_engine | Début exécution goal: alors j'étais le redumon
+2026-07-22 20:43:45 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> UNDERSTANDING
+2026-07-22 20:43:45 | INFO     | src.agent.planner         | Analyse de l'intention pour: alors j'étais le redumon
+2026-07-22 20:43:45 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 20:43:45 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 20:43:45 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> PLANNING
+2026-07-22 20:43:45 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> EXECUTING
+2026-07-22 20:43:45 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_681910 - Répondre à: alors j'étais le redumon
+2026-07-22 20:43:45 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: alors j'étais le redumon
+2026-07-22 20:43:45 | INFO     | src.agent.scheduler       | Tâche conv_681910 en cours d'exécution
+2026-07-22 20:43:45 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 20:43:45 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': "alors j'étais le redumon", 'context': ''}
+2026-07-22 20:43:45 | ERROR    | src.llm.openrouter_provider | Erreur API OpenRouter: 401 Client Error: Unauthorized for url: https://openrouter.ai/api/v1/chat/completions
+2026-07-22 20:43:45 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Erreur de communication avec le LLM: 401 Client Error: Unauthorized for url: https://openrouter.ai/a...
+2026-07-22 20:43:45 | INFO     | src.agent.scheduler       | Tâche conv_681910 terminée: succès
+2026-07-22 20:43:45 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.36s
+2026-07-22 20:43:45 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 20:43:45 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:43:45 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:43:46 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp9akilxzw.mp3
+2026-07-22 20:43:50 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:43:50 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:43:50 | INFO     | faster_whisper            | VAD filter removed 00:02.672 of audio
+2026-07-22 20:43:51 | INFO     | src.agent.conversation_manager | Nouvelle demande: J'ai tout le rôle de monde. Bonsoir, Frédé.
+2026-07-22 20:43:51 | INFO     | src.agent.goal_manager    | Goal créé: 859e99b8 - J'ai tout le rôle de monde. Bonsoir, Frédé.
+2026-07-22 20:43:51 | INFO     | src.agent.execution_engine | Début exécution goal: J'ai tout le rôle de monde. Bonsoir, Frédé.
+2026-07-22 20:43:51 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> UNDERSTANDING
+2026-07-22 20:43:51 | INFO     | src.agent.planner         | Analyse de l'intention pour: J'ai tout le rôle de monde. Bonsoir, Frédé.
+2026-07-22 20:43:51 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 20:43:51 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 20:43:51 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> PLANNING
+2026-07-22 20:43:51 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> EXECUTING
+2026-07-22 20:43:51 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_461e00 - Répondre à: J'ai tout le rôle de monde. Bonsoir, Frédé.
+2026-07-22 20:43:51 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: J'ai tout le rôle de monde. Bonsoir, Frédé.
+2026-07-22 20:43:51 | INFO     | src.agent.scheduler       | Tâche conv_461e00 en cours d'exécution
+2026-07-22 20:43:51 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 20:43:51 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': "J'ai tout le rôle de monde. Bonsoir, Frédé.", 'context': ''}
+2026-07-22 20:43:51 | ERROR    | src.llm.openrouter_provider | Erreur API OpenRouter: 401 Client Error: Unauthorized for url: https://openrouter.ai/api/v1/chat/completions
+2026-07-22 20:43:51 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Erreur de communication avec le LLM: 401 Client Error: Unauthorized for url: https://openrouter.ai/a...
+2026-07-22 20:43:51 | INFO     | src.agent.scheduler       | Tâche conv_461e00 terminée: succès
+2026-07-22 20:43:51 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.25s
+2026-07-22 20:43:51 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 20:43:51 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:43:51 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:43:52 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpjqv2zjdj.mp3
+2026-07-22 20:43:56 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:43:56 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:43:56 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:43:57 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:44:02 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:44:02 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:44:02 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:44:03 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:44:08 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:44:08 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:44:08 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:45:52 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:45:52 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 20:45:52 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:45:52 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 20:45:52 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 20:45:52 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 20:45:52 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 20:45:52 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 20:45:52 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 20:45:52 | WARNING  | src.llm.openrouter_provider | Clé API OpenRouter non configurée
+2026-07-22 20:45:52 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 20:45:52 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 20:45:52 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 20:45:52 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 20:45:52 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 20:45:52 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 20:45:52 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 20:45:52 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 20:45:52 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 20:45:52 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 20:45:52 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 20:45:53 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 20:45:54 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 20:45:54 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 20:45:54 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 20:45:54 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 20:45:54 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 20:45:56 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:46:01 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:46:01 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:46:01 | INFO     | faster_whisper            | VAD filter removed 00:03.304 of audio
+2026-07-22 20:46:02 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir friday
+2026-07-22 20:46:02 | INFO     | src.agent.goal_manager    | Goal créé: 654e4823 - Bonsoir friday
+2026-07-22 20:46:02 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir friday
+2026-07-22 20:46:02 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 20:46:02 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir friday
+2026-07-22 20:46:02 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 20:46:02 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 20:46:02 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 20:46:02 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 20:46:02 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_9956cb - Répondre à: Bonsoir friday
+2026-07-22 20:46:02 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir friday
+2026-07-22 20:46:02 | INFO     | src.agent.scheduler       | Tâche conv_9956cb en cours d'exécution
+2026-07-22 20:46:02 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 20:46:02 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir friday', 'context': ''}
+2026-07-22 20:46:02 | ERROR    | src.llm.openrouter_provider | Erreur API OpenRouter: 401 Client Error: Unauthorized for url: https://openrouter.ai/api/v1/chat/completions
+2026-07-22 20:46:02 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Erreur de communication avec le LLM: 401 Client Error: Unauthorized for url: https://openrouter.ai/a...
+2026-07-22 20:46:02 | INFO     | src.agent.scheduler       | Tâche conv_9956cb terminée: succès
+2026-07-22 20:46:02 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.31s
+2026-07-22 20:46:02 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 20:46:02 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:46:02 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:46:03 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpn8kllz6c.mp3
+2026-07-22 20:46:07 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:46:07 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:46:07 | INFO     | faster_whisper            | VAD filter removed 00:02.128 of audio
+2026-07-22 20:46:08 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir, friday
+2026-07-22 20:46:08 | INFO     | src.agent.goal_manager    | Goal créé: e626e35a - Bonsoir, friday
+2026-07-22 20:46:08 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir, friday
+2026-07-22 20:46:08 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> UNDERSTANDING
+2026-07-22 20:46:08 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir, friday
+2026-07-22 20:46:08 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 20:46:08 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 20:46:08 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> PLANNING
+2026-07-22 20:46:08 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> EXECUTING
+2026-07-22 20:46:08 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_0b93d2 - Répondre à: Bonsoir, friday
+2026-07-22 20:46:08 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir, friday
+2026-07-22 20:46:08 | INFO     | src.agent.scheduler       | Tâche conv_0b93d2 en cours d'exécution
+2026-07-22 20:46:08 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 20:46:08 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir, friday', 'context': ''}
+2026-07-22 20:46:08 | ERROR    | src.llm.openrouter_provider | Erreur API OpenRouter: 401 Client Error: Unauthorized for url: https://openrouter.ai/api/v1/chat/completions
+2026-07-22 20:46:08 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Erreur de communication avec le LLM: 401 Client Error: Unauthorized for url: https://openrouter.ai/a...
+2026-07-22 20:46:08 | INFO     | src.agent.scheduler       | Tâche conv_0b93d2 terminée: succès
+2026-07-22 20:46:08 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.33s
+2026-07-22 20:46:08 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 20:46:08 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 20:46:08 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:46:09 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp1cg83lra.mp3
+2026-07-22 20:46:13 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:46:14 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:46:14 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 20:46:14 | INFO     | src.voice.manager         | 🎤 Écoute pendant 5.0s...
+2026-07-22 20:46:19 | INFO     | src.voice.manager         | 🎤 Écoute terminée, transcription...
+2026-07-22 20:46:19 | INFO     | faster_whisper            | Processing audio with duration 00:05.000
+2026-07-22 20:46:19 | INFO     | faster_whisper            | VAD filter removed 00:05.000 of audio
+2026-07-22 21:18:03 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:18:03 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 21:18:03 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:18:03 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 21:18:03 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 21:18:03 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 21:18:03 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 21:18:03 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 21:18:03 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 21:18:03 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 21:18:03 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 21:18:03 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 21:18:03 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 21:18:03 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 21:18:03 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 21:18:03 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 21:18:03 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 21:18:03 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 21:18:03 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 21:18:03 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 21:18:04 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 21:18:05 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 21:18:05 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-22 21:18:05 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 21:18:05 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:18:06 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 21:18:06 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 21:18:08 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:18:40 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-22 21:18:40 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:31:07 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:31:07 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 21:31:07 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:31:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 21:31:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 21:31:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 21:31:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 21:31:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 21:31:07 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 21:31:07 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 21:31:07 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 21:31:07 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 21:31:07 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 21:31:07 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 21:31:07 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 21:31:07 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 21:31:07 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 21:31:07 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 21:31:07 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 21:31:09 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 21:31:10 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 21:31:11 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 21:31:11 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-22 21:31:11 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 21:31:11 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:31:12 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 21:31:12 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 21:31:14 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:31:16 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 21:31:18 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 21:31:46 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.1s), transcription...
+2026-07-22 21:31:46 | INFO     | faster_whisper            | Processing audio with duration 00:03.090
+2026-07-22 21:31:46 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 21:31:47 | INFO     | src.agent.conversation_manager | Nouvelle demande: On soit frais d'eux.
+2026-07-22 21:31:47 | INFO     | src.agent.goal_manager    | Goal créé: 61ac74cd - On soit frais d'eux.
+2026-07-22 21:31:47 | INFO     | src.agent.execution_engine | Début exécution goal: On soit frais d'eux.
+2026-07-22 21:31:47 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 21:31:47 | INFO     | src.agent.planner         | Analyse de l'intention pour: On soit frais d'eux.
+2026-07-22 21:31:47 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 21:31:47 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 21:31:47 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 21:31:47 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 21:31:47 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_91e6af - Répondre à: On soit frais d'eux.
+2026-07-22 21:31:47 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: On soit frais d'eux.
+2026-07-22 21:31:47 | INFO     | src.agent.scheduler       | Tâche conv_91e6af en cours d'exécution
+2026-07-22 21:31:47 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 21:31:47 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': "On soit frais d'eux.", 'context': ''}
+2026-07-22 21:31:47 | ERROR    | src.llm.openrouter_provider | ❌ ERREUR 400: {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_id":"user_3Gc4CkjmthKOn1JO00smtHMcnVx"}
+2026-07-22 21:31:47 | ERROR    | src.tools.conversation_tool | Erreur API propagée: Erreur client (400). {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_i
+2026-07-22 21:31:47 | INFO     | src.agent.scheduler       | Tâche conv_91e6af terminée: échec
+2026-07-22 21:31:47 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.49s
+2026-07-22 21:31:47 | ERROR    | src.agent.execution_engine | Erreur API détectée, arrêt: {'error': 'Erreur client (400). {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_i', 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:31:47 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> FAILED
+2026-07-22 21:31:47 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. {'error': 'Erreur client (400). {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_i', 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:31:47 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:31:48 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpwar1jbzq.mp3
+2026-07-22 21:31:56 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 21:31:59 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 21:32:19 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.0s), transcription...
+2026-07-22 21:32:19 | INFO     | faster_whisper            | Processing audio with duration 00:03.030
+2026-07-22 21:32:19 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 21:32:20 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir friday
+2026-07-22 21:32:20 | INFO     | src.agent.goal_manager    | Goal créé: 29272878 - Bonsoir friday
+2026-07-22 21:32:20 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir friday
+2026-07-22 21:32:20 | ERROR    | src.agent.state_machine   | Transition invalide: FAILED -> UNDERSTANDING
+2026-07-22 21:32:20 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir friday
+2026-07-22 21:32:20 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 21:32:20 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 21:32:20 | ERROR    | src.agent.state_machine   | Transition invalide: FAILED -> PLANNING
+2026-07-22 21:32:20 | ERROR    | src.agent.state_machine   | Transition invalide: FAILED -> EXECUTING
+2026-07-22 21:32:20 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_10dbc2 - Répondre à: Bonsoir friday
+2026-07-22 21:32:20 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir friday
+2026-07-22 21:32:20 | INFO     | src.agent.scheduler       | Tâche conv_10dbc2 en cours d'exécution
+2026-07-22 21:32:20 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 21:32:20 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir friday', 'context': ''}
+2026-07-22 21:32:20 | ERROR    | src.llm.openrouter_provider | ❌ ERREUR 400: {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_id":"user_3Gc4CkjmthKOn1JO00smtHMcnVx"}
+2026-07-22 21:32:20 | ERROR    | src.tools.conversation_tool | Erreur API propagée: Erreur client (400). {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_i
+2026-07-22 21:32:20 | INFO     | src.agent.scheduler       | Tâche conv_10dbc2 terminée: échec
+2026-07-22 21:32:20 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.27s
+2026-07-22 21:32:20 | ERROR    | src.agent.execution_engine | Erreur API détectée, arrêt: {'error': 'Erreur client (400). {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_i', 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:32:20 | ERROR    | src.agent.state_machine   | Transition invalide: FAILED -> FAILED
+2026-07-22 21:32:20 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. {'error': 'Erreur client (400). {"error":{"message":"anthropic/claude-sonnet-4-20250514 is not a valid model ID","code":400},"user_i', 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:32:20 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:32:23 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp6t3xzppu.mp3
+2026-07-22 21:41:07 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:41:07 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 21:41:07 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:41:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 21:41:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 21:41:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 21:41:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 21:41:07 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 21:41:07 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 21:41:07 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 21:41:07 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 21:41:07 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 21:41:07 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 21:41:07 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 21:41:07 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 21:41:07 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 21:41:07 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 21:41:07 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 21:41:07 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 21:41:07 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 21:41:08 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 21:41:09 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 21:41:09 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-22 21:41:09 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 21:41:09 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:41:09 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 21:41:09 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 21:41:11 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:41:14 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 21:41:16 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 21:41:34 | INFO     | src.core.status           | System status: processing
+2026-07-22 21:41:34 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir Friday
+2026-07-22 21:41:34 | INFO     | src.agent.goal_manager    | Goal créé: 4939e506 - Bonsoir Friday
+2026-07-22 21:41:34 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir Friday
+2026-07-22 21:41:34 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 21:41:34 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir Friday
+2026-07-22 21:41:34 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 21:41:34 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 21:41:34 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 21:41:34 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 21:41:34 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_2b54b2 - Répondre à: Bonsoir Friday
+2026-07-22 21:41:34 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir Friday
+2026-07-22 21:41:34 | INFO     | src.agent.scheduler       | Tâche conv_2b54b2 en cours d'exécution
+2026-07-22 21:41:34 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 21:41:34 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir Friday', 'context': ''}
+2026-07-22 21:41:35 | ERROR    | src.llm.openrouter_provider | ❌ ERREUR 404: {"error":{"message":"No endpoints found for anthropic/claude-3.5-sonnet.","code":404},"user_id":"user_3Gc4CkjmthKOn1JO00smtHMcnVx"}
+2026-07-22 21:41:35 | ERROR    | src.tools.conversation_tool | Erreur API propagée: Erreur client (404). {"error":{"message":"No endpoints found for anthropic/claude-3.5-sonnet.","code":404},"user_id":"use
+2026-07-22 21:41:35 | INFO     | src.agent.scheduler       | Tâche conv_2b54b2 terminée: échec
+2026-07-22 21:41:35 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.50s
+2026-07-22 21:41:35 | ERROR    | src.agent.execution_engine | Erreur API détectée, arrêt: {'error': 'Erreur client (404). {"error":{"message":"No endpoints found for anthropic/claude-3.5-sonnet.","code":404},"user_id":"use', 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:41:35 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> FAILED
+2026-07-22 21:41:35 | INFO     | src.core.status           | System status: idle
+2026-07-22 21:41:43 | INFO     | src.voice.manager         | 🎤 Écoute terminée (2.9s), transcription...
+2026-07-22 21:41:43 | INFO     | faster_whisper            | Processing audio with duration 00:02.910
+2026-07-22 21:41:43 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 21:41:44 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir, Freide.
+2026-07-22 21:41:44 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (FAILED), réinitialisation vers IDLE
+2026-07-22 21:41:44 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: FAILED -> IDLE
+2026-07-22 21:41:44 | INFO     | src.agent.goal_manager    | Goal créé: 8e2b9c05 - Bonsoir, Freide.
+2026-07-22 21:41:44 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir, Freide.
+2026-07-22 21:41:44 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 21:41:44 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir, Freide.
+2026-07-22 21:41:44 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 21:41:44 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 21:41:44 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 21:41:44 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 21:41:44 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_32f552 - Répondre à: Bonsoir, Freide.
+2026-07-22 21:41:44 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir, Freide.
+2026-07-22 21:41:44 | INFO     | src.agent.scheduler       | Tâche conv_32f552 en cours d'exécution
+2026-07-22 21:41:44 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 21:41:44 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir, Freide.', 'context': ''}
+2026-07-22 21:41:44 | ERROR    | src.llm.openrouter_provider | ❌ ERREUR 404: {"error":{"message":"No endpoints found for anthropic/claude-3.5-sonnet.","code":404},"user_id":"user_3Gc4CkjmthKOn1JO00smtHMcnVx"}
+2026-07-22 21:41:44 | ERROR    | src.tools.conversation_tool | Erreur API propagée: Erreur client (404). {"error":{"message":"No endpoints found for anthropic/claude-3.5-sonnet.","code":404},"user_id":"use
+2026-07-22 21:41:44 | INFO     | src.agent.scheduler       | Tâche conv_32f552 terminée: échec
+2026-07-22 21:41:44 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.37s
+2026-07-22 21:41:44 | ERROR    | src.agent.execution_engine | Erreur API détectée, arrêt: {'error': 'Erreur client (404). {"error":{"message":"No endpoints found for anthropic/claude-3.5-sonnet.","code":404},"user_id":"use', 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:41:44 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> FAILED
+2026-07-22 21:41:44 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. {'error': 'Erreur client (404). {"error":{"message":"No endpoints found for anthropic/claude-3.5-sonnet.","code":404},"user_id":"use', 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:41:44 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:41:46 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpb2v7uxva.mp3
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: openai/gpt-4o-mini
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    anthropic/claude-3.5-sonnet
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         anthropic/claude-3.5-sonnet, google/gemini-2.5-flash-preview
+2026-07-22 21:53:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 21:53:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 21:53:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 21:53:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 21:53:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 21:53:31 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: openai/gpt-4o-mini
+2026-07-22 21:53:31 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision: anthropic/claude-3.5-sonnet
+2026-07-22 21:53:31 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks: anthropic/claude-3.5-sonnet, google/gemini-2.5-flash-preview
+2026-07-22 21:53:31 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 21:53:31 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 21:53:31 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 21:53:31 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 21:53:31 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 21:53:31 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 21:53:31 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 21:53:31 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 21:53:31 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 21:53:31 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 21:53:32 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 21:53:54 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 21:53:54 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 21:53:54 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-22 21:53:54 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 21:53:54 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:53:55 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 21:53:55 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 21:53:57 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:54:00 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 21:54:03 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 21:54:29 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.1s), transcription...
+2026-07-22 21:54:29 | INFO     | faster_whisper            | Processing audio with duration 00:03.150
+2026-07-22 21:54:29 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 21:54:29 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir, hyde.
+2026-07-22 21:54:29 | INFO     | src.agent.goal_manager    | Goal créé: 48baee4a - Bonsoir, hyde.
+2026-07-22 21:54:29 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir, hyde.
+2026-07-22 21:54:29 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 21:54:29 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir, hyde.
+2026-07-22 21:54:29 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 21:54:29 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 21:54:29 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 21:54:29 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 21:54:29 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_db2eac - Répondre à: Bonsoir, hyde.
+2026-07-22 21:54:29 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir, hyde.
+2026-07-22 21:54:29 | INFO     | src.agent.scheduler       | Tâche conv_db2eac en cours d'exécution
+2026-07-22 21:54:29 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 21:54:29 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir, hyde.', 'context': ''}
+2026-07-22 21:54:30 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:54:30 | ERROR    | src.llm.openrouter_provider | ❌ ERREUR 400 Bad Request: {"error":{"message":"google/gemini-2.5-flash-preview is not a valid model ID","code":400},"user_id":"user_3Gc4CkjmthKOn1JO00smtHMcnVx"}
+2026-07-22 21:54:30 | ERROR    | src.tools.conversation_tool | Erreur API propagée: Modèle invalide 'openai/gpt-4o-mini'. Vérifie le modèle dans .env. Modèles valides: openai/gpt-4o, anthropic/claude-3.5-sonnet, google/gemini-2.5-flash
+2026-07-22 21:54:30 | INFO     | src.agent.scheduler       | Tâche conv_db2eac terminée: échec
+2026-07-22 21:54:30 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.51s
+2026-07-22 21:54:30 | ERROR    | src.agent.execution_engine | Erreur API détectée, arrêt: {'error': "Modèle invalide 'openai/gpt-4o-mini'. Vérifie le modèle dans .env. Modèles valides: openai/gpt-4o, anthropic/claude-3.5-sonnet, google/gemini-2.5-flash", 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:54:30 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> FAILED
+2026-07-22 21:54:30 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. {'error': "Modèle invalide 'openai/gpt-4o-mini'. Vérifie le modèle dans .env. Modèles valides: openai/gpt-4o, anthropic/claude-3.5-sonnet, google/gemini-2.5-flash", 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:54:32 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpfl68p8ov.mp3
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage Complet (Phases 1-12)
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: openai/gpt-4o-mini
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    google/gemini-2.5-flash
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         anthropic/claude-3.5-sonnet, google/gemini-2.5-flash-preview
+2026-07-22 21:57:49 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 21:57:49 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 21:57:49 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 21:57:49 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 21:57:49 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 21:57:49 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: openai/gpt-4o-mini
+2026-07-22 21:57:49 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision: google/gemini-2.5-flash
+2026-07-22 21:57:49 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks: anthropic/claude-3.5-sonnet, google/gemini-2.5-flash-preview
+2026-07-22 21:57:49 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 21:57:49 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 21:57:49 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 21:57:49 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 21:57:49 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 21:57:49 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 21:57:49 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 21:57:49 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 21:57:49 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 21:57:49 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 21:57:49 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 21:57:50 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 21:57:51 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 21:57:51 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-22 21:57:51 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 21:57:51 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 21:57:51 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 21:57:51 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 21:57:53 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:57:56 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 21:57:59 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 21:58:25 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.1s), transcription...
+2026-07-22 21:58:25 | INFO     | faster_whisper            | Processing audio with duration 00:03.120
+2026-07-22 21:58:25 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 21:58:26 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir, Freide.
+2026-07-22 21:58:26 | INFO     | src.agent.goal_manager    | Goal créé: fbd12421 - Bonsoir, Freide.
+2026-07-22 21:58:26 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir, Freide.
+2026-07-22 21:58:26 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 21:58:26 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir, Freide.
+2026-07-22 21:58:26 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 21:58:26 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 21:58:26 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 21:58:26 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 21:58:26 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_3aac11 - Répondre à: Bonsoir, Freide.
+2026-07-22 21:58:26 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir, Freide.
+2026-07-22 21:58:26 | INFO     | src.agent.scheduler       | Tâche conv_3aac11 en cours d'exécution
+2026-07-22 21:58:26 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 21:58:26 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir, Freide.', 'context': ''}
+2026-07-22 21:58:26 | ERROR    | src.llm.openrouter_provider | ❌ ERREUR 400 Bad Request: {"error":{"message":"google/gemini-2.5-flash-preview is not a valid model ID","code":400},"user_id":"user_3Gc4CkjmthKOn1JO00smtHMcnVx"}
+2026-07-22 21:58:26 | ERROR    | src.tools.conversation_tool | Erreur API propagée: Modèle invalide 'openai/gpt-4o-mini'. Vérifie le modèle dans .env. Modèles valides: openai/gpt-4o, anthropic/claude-3.5-sonnet, google/gemini-2.5-flash
+2026-07-22 21:58:26 | INFO     | src.agent.scheduler       | Tâche conv_3aac11 terminée: échec
+2026-07-22 21:58:26 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.48s
+2026-07-22 21:58:26 | ERROR    | src.agent.execution_engine | Erreur API détectée, arrêt: {'error': "Modèle invalide 'openai/gpt-4o-mini'. Vérifie le modèle dans .env. Modèles valides: openai/gpt-4o, anthropic/claude-3.5-sonnet, google/gemini-2.5-flash", 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:58:26 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> FAILED
+2026-07-22 21:58:26 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. {'error': "Modèle invalide 'openai/gpt-4o-mini'. Vérifie le modèle dans .env. Modèles valides: openai/gpt-4o, anthropic/claude-3.5-sonnet, google/gemini-2.5-flash", 'response': "Désolé, j'ai rencontré un problème de connexion."}
+2026-07-22 21:58:26 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 21:58:27 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp780q5fo6.mp3
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    google/gemini-2.5-flash-lite
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-22 22:14:51 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 22:14:51 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 22:14:51 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 22:14:51 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 22:14:51 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 22:14:51 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-22 22:14:51 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-22 22:14:51 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-22 22:14:51 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 22:14:51 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 22:14:51 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 22:14:51 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 22:14:51 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 22:14:51 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 22:14:51 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 22:14:51 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 22:14:51 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 22:14:51 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 22:14:53 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 22:14:54 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 22:14:55 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 22:14:55 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-22 22:14:55 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 22:14:55 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 22:14:56 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 22:14:56 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 22:14:58 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 22:14:59 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 22:15:00 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 22:15:27 | INFO     | src.core.status           | System status: processing
+2026-07-22 22:15:27 | INFO     | src.agent.conversation_manager | Nouvelle demande: bonsoir Friday
+2026-07-22 22:15:27 | INFO     | src.agent.goal_manager    | Goal créé: 3e8cae3f - bonsoir Friday
+2026-07-22 22:15:27 | INFO     | src.agent.execution_engine | Début exécution goal: bonsoir Friday
+2026-07-22 22:15:27 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 22:15:27 | INFO     | src.agent.planner         | Analyse de l'intention pour: bonsoir Friday
+2026-07-22 22:15:27 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 22:15:27 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 22:15:27 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 22:15:27 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 22:15:27 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_71f020 - Répondre à: bonsoir Friday
+2026-07-22 22:15:27 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: bonsoir Friday
+2026-07-22 22:15:27 | INFO     | src.agent.scheduler       | Tâche conv_71f020 en cours d'exécution
+2026-07-22 22:15:27 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 22:15:27 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'bonsoir Friday', 'context': ''}
+2026-07-22 22:15:28 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Bonsoir. Comment puis-je vous aider ce soir ?...
+2026-07-22 22:15:28 | INFO     | src.agent.scheduler       | Tâche conv_71f020 terminée: succès
+2026-07-22 22:15:28 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 1.70s
+2026-07-22 22:15:28 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 22:15:28 | INFO     | src.core.status           | System status: idle
+2026-07-22 22:15:30 | INFO     | src.voice.manager         | 🎤 Écoute terminée (2.1s), transcription...
+2026-07-22 22:15:30 | INFO     | faster_whisper            | Processing audio with duration 00:02.070
+2026-07-22 22:15:30 | INFO     | faster_whisper            | VAD filter removed 00:02.070 of audio
+2026-07-22 22:15:31 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 22:16:03 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-22 22:16:03 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 22:16:11 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 22:16:14 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 22:16:35 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.1s), transcription...
+2026-07-22 22:16:35 | INFO     | faster_whisper            | Processing audio with duration 00:03.060
+2026-07-22 22:16:35 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 22:16:36 | INFO     | src.agent.conversation_manager | Nouvelle demande: Comment tu vas à fraider?
+2026-07-22 22:16:36 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> IDLE
+2026-07-22 22:16:36 | WARNING  | src.agent.conversation_manager | Impossible de revenir à IDLE depuis EXECUTING, force reset
+2026-07-22 22:16:36 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: EXECUTING -> IDLE
+2026-07-22 22:16:36 | INFO     | src.agent.goal_manager    | Goal créé: 00c4b4f7 - Comment tu vas à fraider?
+2026-07-22 22:16:36 | INFO     | src.agent.execution_engine | Début exécution goal: Comment tu vas à fraider?
+2026-07-22 22:16:36 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 22:16:36 | INFO     | src.agent.planner         | Analyse de l'intention pour: Comment tu vas à fraider?
+2026-07-22 22:16:36 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 22:16:36 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 22:16:36 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 22:16:36 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 22:16:36 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_395242 - Répondre à: Comment tu vas à fraider?
+2026-07-22 22:16:36 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Comment tu vas à fraider?
+2026-07-22 22:16:36 | INFO     | src.agent.scheduler       | Tâche conv_395242 en cours d'exécution
+2026-07-22 22:16:36 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 22:16:36 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Comment tu vas à fraider?', 'context': ''}
+2026-07-22 22:16:36 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 22:16:38 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Ça va très bien, merci. Et toi, quoi de prévu aujourd'hui ?...
+2026-07-22 22:16:38 | INFO     | src.agent.scheduler       | Tâche conv_395242 terminée: succès
+2026-07-22 22:16:38 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 2.58s
+2026-07-22 22:16:38 | ERROR    | src.agent.state_machine   | Transition invalide: EXECUTING -> COMPLETED
+2026-07-22 22:16:38 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 22:16:39 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpldoavjyg.mp3
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    google/gemini-2.5-flash-lite
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-22 23:28:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v1.0)
+2026-07-22 23:28:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-22 23:28:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-22 23:28:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-22 23:28:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-22 23:28:46 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-22 23:28:46 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-22 23:28:46 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-22 23:28:46 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-22 23:28:46 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-22 23:28:46 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-22 23:28:46 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-22 23:28:46 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-22 23:28:46 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-22 23:28:46 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-22 23:28:46 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-22 23:28:46 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-22 23:28:46 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-22 23:28:48 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-22 23:28:50 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-22 23:28:51 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-22 23:28:52 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-22 23:28:52 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-22 23:28:52 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-22 23:28:53 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-22 23:28:54 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-22 23:28:55 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 23:28:59 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 23:29:02 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 23:29:28 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.7s), transcription...
+2026-07-22 23:29:28 | INFO     | faster_whisper            | Processing audio with duration 00:03.660
+2026-07-22 23:29:28 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 23:29:29 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonjour, frais-dé.
+2026-07-22 23:29:29 | INFO     | src.agent.goal_manager    | Goal créé: 0dbb0f0b - Bonjour, frais-dé.
+2026-07-22 23:29:29 | INFO     | src.agent.execution_engine | Début exécution goal: Bonjour, frais-dé.
+2026-07-22 23:29:29 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 23:29:29 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonjour, frais-dé.
+2026-07-22 23:29:29 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-22 23:29:29 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-22 23:29:29 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 23:29:29 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 23:29:29 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_76fbb2 - Répondre à: Bonjour, frais-dé.
+2026-07-22 23:29:29 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonjour, frais-dé.
+2026-07-22 23:29:29 | INFO     | src.agent.scheduler       | Tâche conv_76fbb2 en cours d'exécution
+2026-07-22 23:29:29 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-22 23:29:29 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonjour, frais-dé.', 'context': ''}
+2026-07-22 23:29:30 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 23:29:31 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Bonjour ! Comment puis-je vous aider aujourd'hui ?...
+2026-07-22 23:29:31 | INFO     | src.agent.scheduler       | Tâche conv_76fbb2 terminée: succès
+2026-07-22 23:29:31 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 2.07s
+2026-07-22 23:29:31 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> COMPLETED
+2026-07-22 23:29:31 | INFO     | src.agent.execution_engine | 🗣️ Goal terminé en mode conversation — propagation du texte LLM
+2026-07-22 23:29:31 | INFO     | src.voice.manager         | 🔊 Friday dit: Bonjour ! Comment puis-je vous aider aujourd'hui ?
+2026-07-22 23:29:32 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmplor6mgs_.mp3
+2026-07-22 23:29:41 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-22 23:29:51 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-22 23:30:02 | INFO     | src.voice.manager         | 🎤 Écoute terminée (10.9s), transcription...
+2026-07-22 23:30:02 | INFO     | faster_whisper            | Processing audio with duration 00:10.920
+2026-07-22 23:30:02 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-22 23:30:02 | INFO     | src.agent.conversation_manager | Nouvelle demande: J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et dans la barre de recherche de YouTube, tu cherches Squeezie.
+2026-07-22 23:30:02 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (COMPLETED), réinitialisation vers IDLE
+2026-07-22 23:30:02 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: COMPLETED -> IDLE
+2026-07-22 23:30:02 | INFO     | src.agent.goal_manager    | Goal créé: 254b491a - J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et dans la barre de recherche de YouTube, tu cherches Squeezie.
+2026-07-22 23:30:02 | INFO     | src.agent.execution_engine | Début exécution goal: J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et dans la barre de recherche de YouTube, tu cherches Squeezie.
+2026-07-22 23:30:02 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 23:30:02 | INFO     | src.agent.planner         | Analyse de l'intention pour: J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et dans la barre de recherche de YouTube, tu cherches Squeezie.
+2026-07-22 23:30:02 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-22 23:30:02 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [action]
+2026-07-22 23:30:02 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 23:30:02 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 23:30:02 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_26f4f5 - Effectuer la recherche demandée
+2026-07-22 23:30:02 | INFO     | src.agent.execution_engine | Exécution tâche: Effectuer la recherche demandée
+2026-07-22 23:30:02 | INFO     | src.agent.scheduler       | Tâche task_26f4f5 en cours d'exécution
+2026-07-22 23:30:02 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-22 23:30:03 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 23:30:03 | INFO     | src.security.manager      | Audit: internet -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-22 23:30:03 | ERROR    | src.agent.state_machine   | Transition invalide: OBSERVING -> EXECUTING
+2026-07-22 23:30:03 | INFO     | src.tools.base_tool       | Exécution outil: internet avec {'action': 'search', 'query': "J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et dans la barre de recherche de YouTube, tu cherches Squeezie."}
+2026-07-22 23:30:03 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 23:30:04 | INFO     | primp                     | response: https://www.bing.com/search?q=J%27aimerais+que+tu+ouvres+Chrome+et+que+donc+Chrome%2C+tu+cherches+YouTube+et+dans+la+barre+de+recherche+de+YouTube%2C+tu+cherches+Squeezie. 200
+2026-07-22 23:30:04 | INFO     | src.tools.internet_tool   | Recherche effectuée: J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et dans la barre de recherche de YouTube, tu cherches Squeezie.
+2026-07-22 23:30:04 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> VALIDATING
+2026-07-22 23:30:04 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 23:30:04 | INFO     | src.agent.scheduler       | Tâche task_26f4f5 terminée: succès
+2026-07-22 23:30:04 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> COMPLETED
+2026-07-22 23:30:04 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-22 23:30:05 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpa3q4b2eg.mp3
+2026-07-22 23:30:35 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-22 23:30:35 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 23:31:07 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-22 23:31:08 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 23:31:12 | INFO     | src.core.status           | System status: processing
+2026-07-22 23:31:12 | INFO     | src.agent.conversation_manager | Nouvelle demande: non sa n'a pas ete accompis ! reessaie
+2026-07-22 23:31:12 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (COMPLETED), réinitialisation vers IDLE
+2026-07-22 23:31:12 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: COMPLETED -> IDLE
+2026-07-22 23:31:12 | INFO     | src.agent.goal_manager    | Goal créé: 64d1792b - non sa n'a pas ete accompis ! reessaie
+2026-07-22 23:31:12 | INFO     | src.agent.execution_engine | Début exécution goal: non sa n'a pas ete accompis ! reessaie
+2026-07-22 23:31:12 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 23:31:12 | INFO     | src.agent.planner         | Analyse de l'intention pour: non sa n'a pas ete accompis ! reessaie
+2026-07-22 23:31:12 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-22 23:31:12 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [action]
+2026-07-22 23:31:12 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 23:31:12 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 23:31:12 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_10599d - Exécuter: non sa n'a pas ete accompis ! reessaie
+2026-07-22 23:31:12 | INFO     | src.agent.execution_engine | Exécution tâche: Exécuter: non sa n'a pas ete accompis ! reessaie
+2026-07-22 23:31:12 | INFO     | src.agent.scheduler       | Tâche task_10599d en cours d'exécution
+2026-07-22 23:31:12 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-22 23:31:12 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 23:31:12 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-22 23:31:12 | ERROR    | src.agent.state_machine   | Transition invalide: OBSERVING -> EXECUTING
+2026-07-22 23:31:12 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'action': 'launch_program', 'name': 'notepad'}
+2026-07-22 23:31:12 | INFO     | src.tools.system_tool     | Programme lancé: notepad
+2026-07-22 23:31:12 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> VALIDATING
+2026-07-22 23:31:12 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 23:31:12 | INFO     | src.agent.scheduler       | Tâche task_10599d terminée: succès
+2026-07-22 23:31:12 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> COMPLETED
+2026-07-22 23:31:12 | INFO     | src.core.status           | System status: idle
+2026-07-22 23:31:40 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-22 23:31:40 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 23:32:13 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-22 23:32:13 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-22 23:32:25 | INFO     | src.core.status           | System status: processing
+2026-07-22 23:32:25 | INFO     | src.agent.conversation_manager | Nouvelle demande: ouvre chrome
+2026-07-22 23:32:25 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (COMPLETED), réinitialisation vers IDLE
+2026-07-22 23:32:25 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: COMPLETED -> IDLE
+2026-07-22 23:32:25 | INFO     | src.agent.goal_manager    | Goal créé: e3d04d3d - ouvre chrome
+2026-07-22 23:32:25 | INFO     | src.agent.execution_engine | Début exécution goal: ouvre chrome
+2026-07-22 23:32:25 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-22 23:32:25 | INFO     | src.agent.planner         | Analyse de l'intention pour: ouvre chrome
+2026-07-22 23:32:25 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-22 23:32:25 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [action]
+2026-07-22 23:32:25 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-22 23:32:25 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-22 23:32:25 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_d018a0 - Exécuter: ouvre chrome
+2026-07-22 23:32:25 | INFO     | src.agent.execution_engine | Exécution tâche: Exécuter: ouvre chrome
+2026-07-22 23:32:25 | INFO     | src.agent.scheduler       | Tâche task_d018a0 en cours d'exécution
+2026-07-22 23:32:25 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-22 23:32:25 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 23:32:25 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-22 23:32:25 | ERROR    | src.agent.state_machine   | Transition invalide: OBSERVING -> EXECUTING
+2026-07-22 23:32:25 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'action': 'launch_program', 'name': 'notepad'}
+2026-07-22 23:32:25 | INFO     | src.tools.system_tool     | Programme lancé: notepad
+2026-07-22 23:32:25 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> VALIDATING
+2026-07-22 23:32:26 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-22 23:32:26 | INFO     | src.agent.scheduler       | Tâche task_d018a0 terminée: succès
+2026-07-22 23:32:26 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> COMPLETED
+2026-07-22 23:32:26 | INFO     | src.core.status           | System status: idle
