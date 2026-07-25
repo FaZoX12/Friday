@@ -57,11 +57,17 @@ def bootstrap_v2(database_path: Path, prompts_dir: Path, plugins_dir: Path) -> T
     logger.info("🤖 Friday V2 — Démarrage")
     logger.info("=" * 60)
 
-    logger.info(f"🧠 Modèle Principal: {config.llm.model}")
-    logger.info(f"👁️  Modèle Vision:    {config.llm.vision_model}")
-    logger.info(f"🔄 Fallbacks:         {', '.join(config.llm.fallback_models)}")
+    logger.info(f"🧠 Modèle Principal (planification): {config.llm.model}")
+    logger.info(f"⚡ Modèle Rapide (conversation):       {config.llm.fast_model}")
+    logger.info(f"👁️  Modèle Vision:                     {config.llm.vision_model}")
+    logger.info(f"🔄 Fallbacks:                          {', '.join(config.llm.fallback_models)}")
     if not config.llm.api_key:
         logger.warning("⚠️  Aucune clé API détectée! Crée un fichier .env")
+    if not config.voice.groq_api_key:
+        logger.warning(
+            "⚠️  Aucune clé Groq (FRIDAY_STT_GROQ_API_KEY) — STT en mode local uniquement, "
+            "plus lent. Clé gratuite sur https://console.groq.com"
+        )
 
     container = Container()
     event_bus = EventBus()
@@ -86,14 +92,18 @@ def bootstrap_v2(database_path: Path, prompts_dir: Path, plugins_dir: Path) -> T
     screen_state_builder = ScreenStateBuilder()
     vision_system = VisionSystem(screen_capture, screen_state_builder)
 
-    tool_registry = ToolRegistry()
+    tool_registry = ToolRegistry(llm_provider=llm_provider)
     tool_registry.register(MouseTool())
     tool_registry.register(KeyboardTool())
-    tool_registry.register(BrowserTool())
+
+    browser_tool = BrowserTool()
+    tool_registry.register(browser_tool)
+
     tool_registry.register(InternetTool())
     tool_registry.register(SystemTool())
 
-    conversation_tool = ConversationTool(llm_provider)
+    # ========== CORRECTION v2.3: modèle rapide dédié pour la conversation ==========
+    conversation_tool = ConversationTool(llm_provider, fast_model=config.llm.fast_model)
     tool_registry.register(conversation_tool)
 
     plugin_manager = PluginManager(plugins_dir, container)
@@ -110,7 +120,7 @@ def bootstrap_v2(database_path: Path, prompts_dir: Path, plugins_dir: Path) -> T
 
     state_machine = StateMachine()
     scheduler = Scheduler()
-    validation_engine = ValidationEngine()
+    validation_engine = ValidationEngine(browser_tool=browser_tool)
 
     execution_engine = ExecutionEngine(
         state_machine=state_machine,
@@ -119,6 +129,8 @@ def bootstrap_v2(database_path: Path, prompts_dir: Path, plugins_dir: Path) -> T
         tool_registry=tool_registry,
         security_manager=security_manager,
         validator=validation_engine,
+        llm_provider=llm_provider,
+        prompt_loader=prompt_loader,
     )
 
     goal_manager = GoalManager()
@@ -128,14 +140,23 @@ def bootstrap_v2(database_path: Path, prompts_dir: Path, plugins_dir: Path) -> T
         execution_engine=execution_engine,
     )
 
+    # ========== CORRECTION v2.3: STT Groq + beam_size local réduit ==========
     stt_engine = STTEngine(
         model_size=config.voice.stt_model,
         language=config.voice.stt_language,
+        groq_api_key=config.voice.groq_api_key,
+        groq_model=config.voice.groq_stt_model,
+        vocabulary_hint=config.voice.stt_vocabulary_hint,
+        stt_provider=config.voice.stt_provider,
+        local_beam_size=config.voice.local_stt_beam_size,
     )
     tts_engine = TTSEngine(
         voice=config.voice.tts_voice,
     )
-    voice_manager = VoiceManager(stt_engine, tts_engine)
+    # ========== CORRECTION v2.3: silence_timeout configurable ==========
+    voice_manager = VoiceManager(
+        stt_engine, tts_engine, silence_timeout=config.voice.silence_timeout
+    )
 
     container.register(FridayConfig, config)
     container.register(EventBus, event_bus)

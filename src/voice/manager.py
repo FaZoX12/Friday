@@ -2,6 +2,10 @@
 
 Responsabilité unique : coordonner reconnaissance et synthèse vocale.
 L'enregistrement s'arrête quand l'utilisateur arrête de parler (VAD).
+
+CORRECTION v2.3 — latence: silence_timeout devient configurable (au lieu
+d'être figé à 1.5s en dur), pour permettre de le réduire légèrement et
+gagner en réactivité perçue.
 """
 
 import logging
@@ -22,13 +26,14 @@ class VoiceManager:
     """Gestionnaire vocal complet avec VAD (Voice Activity Detection).
 
     L'enregistrement démarre quand l'utilisateur parle
-    et s'arrête après un silence de 1.5 secondes.
+    et s'arrête après un silence configurable (par défaut 1.2s).
     """
 
     def __init__(
         self,
         stt_engine: Optional[STTEngine] = None,
         tts_engine: Optional[TTSEngine] = None,
+        silence_timeout: float = 1.2,
     ) -> None:
         self._stt = stt_engine
         self._tts = tts_engine or TTSEngine()
@@ -39,7 +44,8 @@ class VoiceManager:
         # Paramètres VAD
         self._vad_frame_duration = 0.03  # 30ms par frame
         self._vad_threshold = 0.015  # Seuil d'amplitude (ajustable)
-        self._silence_timeout = 1.5  # Secondes de silence avant arrêt
+        # ========== CORRECTION v2.3: configurable (était figé à 1.5) ==========
+        self._silence_timeout = silence_timeout
         self._max_duration = 30.0  # Durée max de sécurité (30s)
         self._pre_buffer_seconds = 0.5  # Buffer avant détection voix
 
@@ -47,7 +53,7 @@ class VoiceManager:
         """Écoute avec VAD et transcrit.
 
         L'enregistrement commence quand l'utilisateur parle
-        et s'arrête après un silence de 1.5s (ou 30s max).
+        et s'arrête après le silence configuré (ou 30s max).
 
         Args:
             duration: Ignoré (conservé pour compatibilité API).
@@ -63,7 +69,6 @@ class VoiceManager:
             logger.info("🎤 En attente de la voix... (parle maintenant)")
             self._recording = True
 
-            # Enregistrement avec VAD
             audio_data = self._record_with_vad()
             self._recording = False
 
@@ -91,8 +96,6 @@ class VoiceManager:
         """
         import sounddevice as sd
 
-        # ========== VARIABLES PARTAGÉES AVEC LE CALLBACK ==========
-        # Ces variables sont modifiées par le callback via 'nonlocal'
         audio_buffer = []
         pre_buffer = []
         is_speaking = False
@@ -104,31 +107,22 @@ class VoiceManager:
         stream_stopped = False
 
         def callback(indata, frames, time_info, status):
-            """Callback appelé pour chaque bloc audio par sounddevice.
-
-            Utilise 'nonlocal' pour modifier les variables du scope parent.
-            """
-            # ========== CORRECTION CRITIQUE: nonlocal ==========
             nonlocal is_speaking, silence_start, stream_stopped
 
             if status:
                 logger.debug(f"Status audio: {status}")
 
-            # Calculer l'amplitude RMS du bloc
-            block = indata[:, 0].copy()  # Mono
+            block = indata[:, 0].copy()
             rms = np.sqrt(np.mean(block**2))
 
-            # Stocker dans le pre-buffer (son avant détection)
             pre_buffer.append(block)
             if len(pre_buffer) > pre_buffer_samples // block_size:
                 pre_buffer.pop(0)
 
-            # Détection VAD
             if rms > self._vad_threshold:
                 if not is_speaking:
                     logger.info("🎤 Voix détectée!")
                     is_speaking = True
-                    # Ajouter le pre-buffer pour ne pas couper le début
                     for b in pre_buffer:
                         audio_buffer.append(b)
                     pre_buffer.clear()
@@ -136,7 +130,6 @@ class VoiceManager:
                 audio_buffer.append(block)
 
             elif is_speaking:
-                # L'utilisateur a arrêté de parler (mais peut reprendre)
                 audio_buffer.append(block)
                 if silence_start is None:
                     silence_start = time.time()
@@ -145,7 +138,6 @@ class VoiceManager:
                     stream_stopped = True
                     raise sd.CallbackStop()
 
-            # Sécurité: durée max
             total_samples = sum(len(b) for b in audio_buffer)
             if total_samples >= max_samples:
                 logger.warning("🎤 Durée max atteinte, arrêt forcé")
@@ -160,7 +152,6 @@ class VoiceManager:
                 blocksize=block_size,
                 callback=callback,
             ):
-                # Attendre la fin (CallbackStop ou timeout max)
                 timeout = self._max_duration + 2.0
                 sd.sleep(int(timeout * 1000))
 
@@ -172,7 +163,6 @@ class VoiceManager:
         if not audio_buffer:
             return None
 
-        # Concaténer tous les blocs
         return np.concatenate(audio_buffer)
 
     def speak(self, text: str) -> None:

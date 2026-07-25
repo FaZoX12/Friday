@@ -15,9 +15,11 @@ class ToolRegistry:
     Chaque outil possède une responsabilité unique.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, llm_provider: Optional[Any] = None) -> None:
         self._tools: Dict[str, Tool] = {}
         self._risk_levels: Dict[str, RiskLevel] = {}
+        # ========== CORRECTION: get_llm_provider() renvoyait toujours None ==========
+        self._llm_provider: Optional[Any] = llm_provider
 
     def register(self, tool: Tool) -> None:
         """Enregistre un outil dans le registre.
@@ -64,7 +66,11 @@ class ToolRegistry:
             for tool in self._tools.values()
         ]
 
-    def get_llm_provider(self) -> Any:
+    def set_llm_provider(self, llm_provider: Any) -> None:
+        """Enregistre le provider LLM à utiliser par le planner et les outils."""
+        self._llm_provider = llm_provider
+        logger.info("LLM provider enregistré dans ToolRegistry")
+
+    def get_llm_provider(self) -> Optional[Any]:
         """Retourne le provider LLM si disponible."""
-        # Sera injecté via le container
-        return None
+        return self._llm_provider

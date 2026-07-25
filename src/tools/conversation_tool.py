@@ -2,15 +2,31 @@
 
 Cet outil est le SEUL qui ne touche pas à l'OS.
 Il génère une réponse texte/vocale via le LLM.
+
+CORRECTION v2.3 — latence:
+- Utilise désormais un modèle LLM RAPIDE dédié (fast_model) pour les
+  réponses conversationnelles, distinct du modèle "principal" utilisé pour
+  la planification (qui peut se permettre plus de latence, c'est un calcul
+  en arrière-plan avant l'action, pas une interaction vocale directe).
+  Sans ce découplage — et sans la correction du bug de fallback dans
+  OpenRouterProvider — Friday utilisait systématiquement un modèle gratuit
+  "ultra" 550B en tête de routage, d'où les ~11s observées.
+- max_tokens réduit à 180 (au lieu de 512): une réponse vocale de 2-3
+  phrases n'a jamais besoin d'autant de tokens, et générer moins de tokens
+  réduit mécaniquement le temps de réponse.
 """
 
 import logging
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from ..agent.interfaces import ExecutionResult, RiskLevel
 from .base_tool import BaseTool
 
 logger = logging.getLogger(__name__)
+
+# Assez pour 2-3 phrases naturelles à l'oral ; au-delà, ça n'a plus de sens
+# pour du vocal et ça ralentit la génération pour rien.
+CONVERSATION_MAX_TOKENS = 180
 
 
 class ConversationTool(BaseTool):
@@ -24,13 +40,18 @@ class ConversationTool(BaseTool):
     description = "Répond à l'utilisateur par conversation texte/vocale sans action physique"
     risk_level = RiskLevel.LOW
 
-    def __init__(self, llm_provider: Any = None) -> None:
+    def __init__(self, llm_provider: Any = None, fast_model: Optional[str] = None) -> None:
         super().__init__()
         self._llm = llm_provider
+        self._fast_model = fast_model
 
     def set_llm(self, llm_provider: Any) -> None:
         """Injecte le provider LLM après initialisation."""
         self._llm = llm_provider
+
+    def set_fast_model(self, fast_model: str) -> None:
+        """Permet de configurer/changer le modèle rapide après coup."""
+        self._fast_model = fast_model
 
     def _execute_impl(self, params: Dict[str, Any]) -> ExecutionResult:
         """Génère une réponse conversationnelle."""
@@ -58,8 +79,16 @@ Utilisateur: {user_input}
 
 Friday:"""
 
+        generate_kwargs: Dict[str, Any] = {
+            "temperature": 0.7,
+            "max_tokens": CONVERSATION_MAX_TOKENS,
+        }
+        # ========== CORRECTION latence: force le modèle rapide s'il est configuré ==========
+        if self._fast_model:
+            generate_kwargs["model"] = self._fast_model
+
         try:
-            response = self._llm.generate(prompt, temperature=0.7, max_tokens=512)
+            response = self._llm.generate(prompt, **generate_kwargs)
             response = response.strip()
 
             # ========== DÉTECTION ERREUR API ==========
@@ -81,17 +110,14 @@ Friday:"""
                 )
 
             # ========== NETTOYAGE AGRESSIF DES ARTEFACTS ==========
-            # Supprimer le préfixe "Friday:" si le LLM l'a généré malgré l'instruction
             if response.lower().startswith("friday:"):
                 response = response[7:].strip()
 
-            # Supprimer les guillemets englobants
             if response.startswith('"') and response.endswith('"') and len(response) > 2:
                 response = response[1:-1].strip()
             if response.startswith("'") and response.endswith("'") and len(response) > 2:
                 response = response[1:-1].strip()
 
-            # Supprimer les balises markdown courantes
             for prefix in ("**", "*", "```", "`"):
                 if response.startswith(prefix):
                     response = response[len(prefix):].strip()

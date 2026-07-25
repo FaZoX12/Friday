@@ -3,6 +3,18 @@
 Modèles par défaut:
 - Principal: nvidia/nemotron-3-ultra-550b-a55b:free
 - Vision: google/gemini-2.5-flash-lite
+
+CORRECTION v2.3 — latence:
+1. BUG CORRIGÉ: `payload["models"]` (liste de fallback OpenRouter) était
+   TOUJOURS construite comme `[self._model] + fallback_models`, même quand
+   l'appelant demandait explicitement un autre modèle via `generate(...,
+   model=...)`. Résultat concret: ConversationTool a beau demander un modèle
+   rapide pour les réponses vocales, OpenRouter recevait quand même le
+   modèle principal (lent, "ultra" 550B, tier gratuit) en tête de liste de
+   routage — l'override n'avait donc aucun effet réel sur la latence.
+   Désormais le modèle explicitement demandé est toujours placé en tête.
+2. `requests.Session()` réutilisée au lieu d'une connexion neuve à chaque
+   appel (évite le handshake TCP/TLS répété).
 """
 
 import json
@@ -41,6 +53,8 @@ class OpenRouterProvider(LLMProvider):
             "nvidia/nemotron-3-ultra-550b-a55b:free",
             "google/gemini-2.5-flash-lite",
         ]
+        # ========== CORRECTION latence: connexion HTTP réutilisée (keep-alive) ==========
+        self._session = requests.Session()
 
         logger.info(f"🧠 LLM Principal: {self._model}")
         logger.info(f"👁️  LLM Vision:    {self._vision_model}")
@@ -94,22 +108,29 @@ class OpenRouterProvider(LLMProvider):
             "X-Title": "Friday V2",
         }
 
+        # ========== CORRECTION: le modèle explicitement demandé passe en tête ==========
+        # Avant: payload["models"] ignorait toujours l'override "model" de l'appelant.
+        requested_model = kwargs.get("model", self._model)
+
         payload = {
-            "model": kwargs.get("model", self._model),
+            "model": requested_model,
             "messages": messages,
             "max_tokens": kwargs.get("max_tokens", self._max_tokens),
             "temperature": kwargs.get("temperature", self._temperature),
         }
 
         if self._fallback_models:
-            payload["models"] = [self._model] + self._fallback_models
+            ordered_fallbacks = [requested_model] + [
+                m for m in self._fallback_models if m != requested_model
+            ]
+            payload["models"] = ordered_fallbacks
 
         try:
-            response = requests.post(
+            response = self._session.post(
                 f"{self.BASE_URL}/chat/completions",
                 headers=headers,
                 json=payload,
-                timeout=self._timeout,
+                timeout=kwargs.get("timeout", self._timeout),
             )
 
             if response.status_code == 400:
@@ -120,11 +141,11 @@ class OpenRouterProvider(LLMProvider):
                     msg = err_json.get("error", {}).get("message", "Requête invalide")
                     if "not a valid model ID" in msg:
                         return (
-                            f"ERREUR_API: Modèle invalide '{self._model}'. "
+                            f"ERREUR_API: Modèle invalide '{requested_model}'. "
                             f"Vérifie l'ID sur https://openrouter.ai/models"
                         )
                     return f"ERREUR_API: {msg}"
-                except:
+                except Exception:
                     return f"ERREUR_API: Requête invalide (400). {error_detail}"
 
             if response.status_code == 401:
@@ -150,7 +171,7 @@ class OpenRouterProvider(LLMProvider):
                 return "ERREUR_API: Réponse invalide du serveur"
 
             content = data["choices"][0]["message"]["content"]
-            logger.debug(f"Réponse reçue ({len(content)} chars)")
+            logger.debug(f"Réponse reçue ({len(content)} chars) via {requested_model}")
             return content
 
         except requests.exceptions.Timeout:
@@ -159,7 +180,7 @@ class OpenRouterProvider(LLMProvider):
             return "ERREUR_API: Pas de connexion Internet"
         except requests.exceptions.RequestException as e:
             return f"ERREUR_API: Problème réseau — {str(e)}"
-        except (KeyError, IndexError) as e:
+        except (KeyError, IndexError):
             return "ERREUR_API: Format de réponse inattendu"
 
     def generate_with_image(self, prompt: str, image_path: str, **kwargs: Any) -> str:

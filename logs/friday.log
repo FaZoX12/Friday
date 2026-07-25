@@ -960,3 +960,882 @@
 2026-07-22 23:32:26 | INFO     | src.agent.scheduler       | Tâche task_d018a0 terminée: succès
 2026-07-22 23:32:26 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> COMPLETED
 2026-07-22 23:32:26 | INFO     | src.core.status           | System status: idle
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    google/gemini-2.5-flash-lite
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 03:12:37 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner (v2.0)
+2026-07-24 03:12:37 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-24 03:12:37 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-24 03:12:37 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-24 03:12:37 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner', 'recovery', 'system', 'tools', 'vision']
+2026-07-24 03:12:37 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 03:12:37 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-24 03:12:37 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 03:12:37 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-24 03:12:37 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-24 03:12:37 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-24 03:12:37 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-24 03:12:37 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-24 03:12:37 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-24 03:12:37 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-24 03:12:37 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-24 03:12:37 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-24 03:12:37 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-24 03:12:39 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper: base
+2026-07-24 03:12:41 | INFO     | src.voice.stt_engine      | Modèle Whisper chargé avec succès
+2026-07-24 03:12:42 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-24 03:12:42 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-24 03:12:42 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-24 03:12:42 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 03:12:43 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-24 03:12:44 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-24 03:12:45 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 03:12:52 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-24 03:12:54 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-24 03:13:17 | INFO     | src.voice.manager         | 🎤 Écoute terminée (2.3s), transcription...
+2026-07-24 03:13:17 | INFO     | faster_whisper            | Processing audio with duration 00:02.310
+2026-07-24 03:13:18 | INFO     | faster_whisper            | VAD filter removed 00:00.000 of audio
+2026-07-24 03:13:18 | INFO     | src.agent.conversation_manager | Nouvelle demande: Un soir, frais-dé.
+2026-07-24 03:13:18 | INFO     | src.agent.goal_manager    | Goal créé: 346e1ca7 - Un soir, frais-dé.
+2026-07-24 03:13:18 | INFO     | src.agent.execution_engine | Début exécution goal: Un soir, frais-dé.
+2026-07-24 03:13:18 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-24 03:13:18 | INFO     | src.agent.planner         | Analyse de l'intention pour: Un soir, frais-dé.
+2026-07-24 03:13:18 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-24 03:13:18 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-24 03:13:18 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-24 03:13:18 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-24 03:13:18 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_3ea7aa - Répondre à: Un soir, frais-dé.
+2026-07-24 03:13:18 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Un soir, frais-dé.
+2026-07-24 03:13:18 | INFO     | src.agent.scheduler       | Tâche conv_3ea7aa en cours d'exécution
+2026-07-24 03:13:18 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-24 03:13:18 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Un soir, frais-dé.', 'context': ''}
+2026-07-24 03:13:19 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 03:13:25 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Bonsoir. Comment puis-je vous aider ce soir ?...
+2026-07-24 03:13:25 | INFO     | src.agent.scheduler       | Tâche conv_3ea7aa terminée: succès
+2026-07-24 03:13:25 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 6.54s
+2026-07-24 03:13:25 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> COMPLETED
+2026-07-24 03:13:25 | INFO     | src.agent.execution_engine | 🗣️ Goal terminé en mode conversation — propagation du texte LLM
+2026-07-24 03:13:25 | INFO     | src.voice.manager         | 🔊 Friday dit: Bonsoir. Comment puis-je vous aider ce soir ?
+2026-07-24 03:13:26 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpqp2i0dlv.mp3
+2026-07-24 03:13:32 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-24 03:13:35 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-24 03:13:51 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.7s), transcription...
+2026-07-24 03:13:51 | INFO     | faster_whisper            | Processing audio with duration 00:03.660
+2026-07-24 03:13:51 | INFO     | faster_whisper            | VAD filter removed 00:00.080 of audio
+2026-07-24 03:13:51 | INFO     | src.agent.conversation_manager | Nouvelle demande: Et j'en j'aimerais savoir comment tu vas.
+2026-07-24 03:13:51 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (COMPLETED), réinitialisation vers IDLE
+2026-07-24 03:13:51 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: COMPLETED -> IDLE
+2026-07-24 03:13:51 | INFO     | src.agent.goal_manager    | Goal créé: 0ffd2f5f - Et j'en j'aimerais savoir comment tu vas.
+2026-07-24 03:13:51 | INFO     | src.agent.execution_engine | Début exécution goal: Et j'en j'aimerais savoir comment tu vas.
+2026-07-24 03:13:51 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-24 03:13:51 | INFO     | src.agent.planner         | Analyse de l'intention pour: Et j'en j'aimerais savoir comment tu vas.
+2026-07-24 03:13:51 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-24 03:13:51 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-24 03:13:51 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-24 03:13:51 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-24 03:13:51 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_fefc9c - Répondre à: Et j'en j'aimerais savoir comment tu vas.
+2026-07-24 03:13:51 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Et j'en j'aimerais savoir comment tu vas.
+2026-07-24 03:13:51 | INFO     | src.agent.scheduler       | Tâche conv_fefc9c en cours d'exécution
+2026-07-24 03:13:51 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-24 03:13:51 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': "Et j'en j'aimerais savoir comment tu vas.", 'context': ''}
+2026-07-24 03:13:52 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 03:13:53 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Je fonctionne parfaitement, merci de demander. Tous mes systèmes sont opérationnels et prêts à vous ...
+2026-07-24 03:13:53 | INFO     | src.agent.scheduler       | Tâche conv_fefc9c terminée: succès
+2026-07-24 03:13:53 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 1.64s
+2026-07-24 03:13:53 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> COMPLETED
+2026-07-24 03:13:53 | INFO     | src.agent.execution_engine | 🗣️ Goal terminé en mode conversation — propagation du texte LLM
+2026-07-24 03:13:53 | INFO     | src.voice.manager         | 🔊 Friday dit: Je fonctionne parfaitement, merci de demander. Tous mes systèmes sont opérationnels et prêts à vous assister. Et vous, comment allez-vous aujourd'hui ?
+2026-07-24 03:13:54 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpaev5ucxa.mp3
+2026-07-24 03:14:05 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-24 03:14:16 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-24 03:14:24 | INFO     | src.voice.manager         | 🎤 Écoute terminée (11.6s), transcription...
+2026-07-24 03:14:24 | INFO     | faster_whisper            | Processing audio with duration 00:11.640
+2026-07-24 03:14:24 | INFO     | faster_whisper            | VAD filter removed 00:00.016 of audio
+2026-07-24 03:14:25 | INFO     | src.agent.conversation_manager | Nouvelle demande: Je vais très bien. J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et que dans la barre de recherche de YouTube, tu cherches Squeez-y.
+2026-07-24 03:14:25 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (COMPLETED), réinitialisation vers IDLE
+2026-07-24 03:14:25 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: COMPLETED -> IDLE
+2026-07-24 03:14:25 | INFO     | src.agent.goal_manager    | Goal créé: 22e424bf - Je vais très bien. J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et que dans la barre de recherche de YouTube, tu cherches Squeez-y.
+2026-07-24 03:14:25 | INFO     | src.agent.execution_engine | Début exécution goal: Je vais très bien. J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et que dans la barre de recherche de YouTube, tu cherches Squeez-y.
+2026-07-24 03:14:25 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-24 03:14:25 | INFO     | src.agent.planner         | Analyse de l'intention pour: Je vais très bien. J'aimerais que tu ouvres Chrome et que donc Chrome, tu cherches YouTube et que dans la barre de recherche de YouTube, tu cherches Squeez-y.
+2026-07-24 03:14:25 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-24 03:14:25 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 03:14:47 | INFO     | src.agent.planner         | Plan créé avec 3 tâche(s) [action]
+2026-07-24 03:14:47 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-24 03:14:47 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-24 03:14:47 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_73263d - Lancer Google Chrome
+2026-07-24 03:14:47 | INFO     | src.agent.execution_engine | Exécution tâche: Lancer Google Chrome
+2026-07-24 03:14:47 | INFO     | src.agent.scheduler       | Tâche task_73263d en cours d'exécution
+2026-07-24 03:14:47 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-24 03:14:47 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-24 03:14:47 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-24 03:14:47 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-24 03:14:47 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'action': 'launch_program', 'program': 'chrome'}
+2026-07-24 03:14:47 | INFO     | src.tools.system_tool     | Programme lancé: 
+2026-07-24 03:14:47 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-24 03:14:47 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-24 03:14:47 | INFO     | src.agent.scheduler       | Tâche task_73263d terminée: succès
+2026-07-24 03:14:47 | INFO     | src.agent.execution_engine | ⏳ Attente post-action: 2.0s (Lancer Google Chrome)
+2026-07-24 03:14:49 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_75bfe0 - Ouvrir YouTube dans Chrome
+2026-07-24 03:14:49 | INFO     | src.agent.execution_engine | Exécution tâche: Ouvrir YouTube dans Chrome
+2026-07-24 03:14:49 | INFO     | src.agent.scheduler       | Tâche task_75bfe0 en cours d'exécution
+2026-07-24 03:14:49 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> EXECUTING
+2026-07-24 03:14:49 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-24 03:14:49 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-24 03:14:49 | INFO     | src.security.manager      | Audit: browser -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-24 03:14:49 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-24 03:14:49 | INFO     | src.tools.base_tool       | Exécution outil: browser avec {'action': 'open_url', 'url': 'https://www.youtube.com'}
+2026-07-24 03:14:54 | INFO     | src.tools.browser_tool    | Page ouverte: YouTube
+2026-07-24 03:14:54 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-24 03:14:55 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-24 03:14:55 | INFO     | src.agent.scheduler       | Tâche task_75bfe0 terminée: succès
+2026-07-24 03:14:55 | INFO     | src.agent.execution_engine | ⏳ Attente post-action: 2.0s (Ouvrir YouTube dans Chrome)
+2026-07-24 03:14:57 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_50a4ad - Rechercher 'Squeez-y' sur YouTube
+2026-07-24 03:14:57 | INFO     | src.agent.execution_engine | Exécution tâche: Rechercher 'Squeez-y' sur YouTube
+2026-07-24 03:14:57 | INFO     | src.agent.scheduler       | Tâche task_50a4ad en cours d'exécution
+2026-07-24 03:14:57 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> EXECUTING
+2026-07-24 03:14:57 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-24 03:14:57 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-24 03:14:57 | INFO     | src.security.manager      | Audit: browser -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-24 03:14:57 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-24 03:14:57 | INFO     | src.tools.base_tool       | Exécution outil: browser avec {'action': 'search', 'query': 'Squeez-y'}
+2026-07-24 03:14:57 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-24 03:14:58 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 03:14:58 | INFO     | src.tools.browser_tool    | Page ouverte: https://www.google.com/search?q=Squeez-y&sei=ocpiaqHtPNuWi-gPldOj8AY
+2026-07-24 03:14:58 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-24 03:14:58 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-24 03:14:58 | INFO     | src.agent.scheduler       | Tâche task_50a4ad terminée: succès
+2026-07-24 03:14:58 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> COMPLETED
+2026-07-24 03:14:58 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-24 03:14:59 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmphyn5azp1.mp3
+2026-07-24 03:15:30 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-24 03:15:30 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 03:16:02 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-24 03:16:03 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    google/gemini-2.5-flash-lite
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 20:51:44 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-24 20:51:44 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-24 20:51:44 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-24 20:51:44 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-24 20:51:44 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-24 20:51:44 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 20:51:44 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-24 20:51:44 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 20:51:44 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-24 20:51:44 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-24 20:51:44 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-24 20:51:44 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-24 20:51:44 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-24 20:51:44 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-24 20:51:44 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-24 20:51:44 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-24 20:51:44 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-24 20:51:44 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-24 20:54:46 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 20:54:46 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-24 20:54:46 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 20:54:46 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 20:54:46 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    google/gemini-2.5-flash-lite
+2026-07-24 20:54:46 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 20:54:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-24 20:54:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-24 20:54:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-24 20:54:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-24 20:54:46 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-24 20:54:46 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-24 20:54:46 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 20:54:46 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-24 20:54:46 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 20:54:47 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-24 20:54:47 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-24 20:54:47 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-24 20:54:47 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-24 20:54:47 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-24 20:54:47 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-24 20:54:47 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-24 20:54:47 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-24 20:54:47 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-24 20:54:47 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-24 20:54:47 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-24 20:54:48 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-24 20:54:49 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-24 20:54:49 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-24 20:54:49 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 20:54:50 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-24 20:54:51 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-24 20:54:52 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 20:54:58 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-24 20:55:00 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-24 20:55:25 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.0s), transcription...
+2026-07-24 20:55:25 | WARNING  | src.voice.stt_engine      | Groq STT indisponible (Error opening 'C:\\Users\\pc\\AppData\\Local\\Temp\\tmpv9oa24my.wav': System error.) — repli local
+2026-07-24 20:55:28 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper local (secours): small
+2026-07-24 20:55:31 | INFO     | src.voice.stt_engine      | Modèle Whisper local chargé avec succès
+2026-07-24 20:55:32 | INFO     | faster_whisper            | Processing audio with duration 00:03.000
+2026-07-24 20:55:32 | INFO     | faster_whisper            | VAD filter removed 00:00.048 of audio
+2026-07-24 20:55:34 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir Friday
+2026-07-24 20:55:34 | INFO     | src.agent.goal_manager    | Goal créé: 1462e9f1 - Bonsoir Friday
+2026-07-24 20:55:34 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir Friday
+2026-07-24 20:55:34 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-24 20:55:34 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir Friday
+2026-07-24 20:55:34 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-24 20:55:34 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-24 20:55:34 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-24 20:55:34 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-24 20:55:34 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_8bfe71 - Répondre à: Bonsoir Friday
+2026-07-24 20:55:34 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir Friday
+2026-07-24 20:55:34 | INFO     | src.agent.scheduler       | Tâche conv_8bfe71 en cours d'exécution
+2026-07-24 20:55:34 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-24 20:55:34 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir Friday', 'context': ''}
+2026-07-24 20:55:34 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 20:55:45 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Bonsoir. Comment puis-je vous être utile ce soir ? J'espère que votre journée s'est bien déroulée....
+2026-07-24 20:55:45 | INFO     | src.agent.scheduler       | Tâche conv_8bfe71 terminée: succès
+2026-07-24 20:55:45 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 11.71s
+2026-07-24 20:55:45 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> COMPLETED
+2026-07-24 20:55:45 | INFO     | src.agent.execution_engine | 🗣️ Goal terminé en mode conversation — propagation du texte LLM
+2026-07-24 20:55:45 | INFO     | src.voice.manager         | 🔊 Friday dit: Bonsoir. Comment puis-je vous être utile ce soir ? J'espère que votre journée s'est bien déroulée.
+2026-07-24 20:55:46 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpz4mbnzui.mp3
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:    google/gemini-2.5-flash-lite
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:         nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 21:02:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-24 21:02:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-24 21:02:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-24 21:02:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-24 21:02:31 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-24 21:02:31 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-24 21:02:31 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-24 21:02:31 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-24 21:02:31 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-24 21:02:31 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-24 21:02:31 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-24 21:02:31 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-24 21:02:31 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-24 21:02:31 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-24 21:02:31 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-24 21:02:31 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-24 21:02:31 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-24 21:02:31 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-24 21:02:31 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-24 21:02:32 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-24 21:02:32 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-24 21:02:32 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-24 21:02:32 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-24 21:02:32 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-24 21:02:33 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-24 21:02:34 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 21:02:39 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-24 21:02:49 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-24 21:03:07 | INFO     | src.voice.manager         | 🎤 Écoute terminée (10.3s), transcription...
+2026-07-24 21:03:07 | WARNING  | src.voice.stt_engine      | Groq STT indisponible (Error opening 'C:\\Users\\pc\\AppData\\Local\\Temp\\tmpwudjxyhe.wav': System error.) — repli local
+2026-07-24 21:03:07 | INFO     | src.voice.stt_engine      | Chargement modèle Whisper local (secours): small
+2026-07-24 21:03:09 | INFO     | src.voice.stt_engine      | Modèle Whisper local chargé avec succès
+2026-07-24 21:03:09 | INFO     | faster_whisper            | Processing audio with duration 00:10.260
+2026-07-24 21:03:09 | INFO     | faster_whisper            | VAD filter removed 00:00.080 of audio
+2026-07-24 21:03:11 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir Friday, j'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et dans YouTube tu cherches Squeezie.
+2026-07-24 21:03:11 | INFO     | src.agent.goal_manager    | Goal créé: 6b8a4bc4 - Bonsoir Friday, j'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et dans YouTube tu cherches Squeezie.
+2026-07-24 21:03:11 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir Friday, j'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et dans YouTube tu cherches Squeezie.
+2026-07-24 21:03:11 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-24 21:03:11 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir Friday, j'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et dans YouTube tu cherches Squeezie.
+2026-07-24 21:03:11 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-24 21:03:12 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 21:03:27 | INFO     | src.agent.planner         | Plan créé avec 3 tâche(s) [action]
+2026-07-24 21:03:27 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-24 21:03:27 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-24 21:03:27 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_67bea3 - Ouvrir le navigateur Chrome
+2026-07-24 21:03:27 | INFO     | src.agent.execution_engine | Exécution tâche: Ouvrir le navigateur Chrome
+2026-07-24 21:03:27 | INFO     | src.agent.scheduler       | Tâche task_67bea3 en cours d'exécution
+2026-07-24 21:03:27 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-24 21:03:28 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-24 21:03:28 | INFO     | src.security.manager      | Audit: browser -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-24 21:03:28 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-24 21:03:28 | INFO     | src.tools.base_tool       | Exécution outil: browser avec {'action': 'open'}
+2026-07-24 21:03:28 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-24 21:03:28 | INFO     | src.agent.scheduler       | Tâche task_67bea3 terminée: échec
+2026-07-24 21:03:28 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> FAILED
+2026-07-24 21:03:28 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. None
+2026-07-24 21:03:28 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp_t94sm23.mp3
+2026-07-24 21:03:44 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-24 21:03:44 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-24 21:04:16 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-24 21:04:17 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:31:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-25 02:31:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 02:31:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 02:31:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 02:31:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 02:31:26 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:31:26 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 02:31:26 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:31:26 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 02:31:26 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 02:31:26 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 02:31:26 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 02:31:26 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 02:31:26 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 02:31:26 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 02:31:26 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 02:31:26 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 02:31:26 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:36:47 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-25 02:36:47 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 02:36:47 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 02:36:47 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 02:36:47 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 02:36:47 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:36:47 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 02:36:47 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:36:47 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 02:36:47 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 02:36:47 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 02:36:47 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 02:36:47 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 02:36:47 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 02:36:47 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 02:36:47 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 02:36:47 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 02:36:47 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:43:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-25 02:43:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 02:43:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 02:43:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 02:43:26 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 02:43:26 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:43:26 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 02:43:26 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:43:26 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 02:43:26 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 02:43:26 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 02:43:26 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 02:43:26 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 02:43:26 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 02:43:26 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 02:43:26 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 02:43:26 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 02:43:26 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 02:43:26 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-25 02:43:28 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-25 02:43:29 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:48:39 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-25 02:48:39 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 02:48:39 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 02:48:39 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 02:48:39 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 02:48:39 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:48:39 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 02:48:39 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:48:39 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 02:48:39 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 02:48:39 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 02:48:39 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 02:48:39 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 02:48:39 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 02:48:39 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 02:48:39 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 02:48:39 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 02:48:39 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 02:48:39 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-25 02:48:40 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-25 02:48:40 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-25 02:48:40 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-25 02:48:40 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:48:41 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-25 02:48:42 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-25 02:48:43 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:48:55 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-25 02:48:57 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-25 02:49:16 | INFO     | src.voice.manager         | 🎤 Écoute terminée (2.7s), transcription...
+2026-07-25 02:49:17 | INFO     | src.agent.conversation_manager | Nouvelle demande: Bonsoir, Friday
+2026-07-25 02:49:17 | INFO     | src.agent.goal_manager    | Goal créé: 4290bfe7 - Bonsoir, Friday
+2026-07-25 02:49:17 | INFO     | src.agent.execution_engine | Début exécution goal: Bonsoir, Friday
+2026-07-25 02:49:17 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 02:49:17 | INFO     | src.agent.planner         | Analyse de l'intention pour: Bonsoir, Friday
+2026-07-25 02:49:17 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-25 02:49:17 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-25 02:49:17 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 02:49:17 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 02:49:17 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_118f25 - Répondre à: Bonsoir, Friday
+2026-07-25 02:49:17 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Bonsoir, Friday
+2026-07-25 02:49:17 | INFO     | src.agent.scheduler       | Tâche conv_118f25 en cours d'exécution
+2026-07-25 02:49:17 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-25 02:49:17 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Bonsoir, Friday', 'context': ''}
+2026-07-25 02:49:18 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:49:19 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Bonsoir. Je suis à votre disposition. Que puis-je faire pour vous ce soir ?...
+2026-07-25 02:49:19 | INFO     | src.agent.scheduler       | Tâche conv_118f25 terminée: succès
+2026-07-25 02:49:19 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 1.77s
+2026-07-25 02:49:19 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> COMPLETED
+2026-07-25 02:49:19 | INFO     | src.agent.execution_engine | 🗣️ Goal terminé en mode conversation — propagation du texte LLM
+2026-07-25 02:49:19 | INFO     | src.voice.manager         | 🔊 Friday dit: Bonsoir. Je suis à votre disposition. Que puis-je faire pour vous ce soir ?
+2026-07-25 02:49:20 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp4uz9b7f1.mp3
+2026-07-25 02:49:37 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-25 02:49:49 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-25 02:49:50 | INFO     | src.voice.manager         | 🎤 Écoute terminée (12.0s), transcription...
+2026-07-25 02:49:51 | INFO     | src.agent.conversation_manager | Nouvelle demande: J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et que tu cliques sur le lien de YouTube et que dans YouTube tu cherches Squeezie.
+2026-07-25 02:49:51 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (COMPLETED), réinitialisation vers IDLE
+2026-07-25 02:49:51 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: COMPLETED -> IDLE
+2026-07-25 02:49:51 | INFO     | src.agent.goal_manager    | Goal créé: 2c2de88c - J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et que tu cliques sur le lien de YouTube et que dans YouTube tu cherches Squeezie.
+2026-07-25 02:49:51 | INFO     | src.agent.execution_engine | Début exécution goal: J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et que tu cliques sur le lien de YouTube et que dans YouTube tu cherches Squeezie.
+2026-07-25 02:49:51 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 02:49:51 | INFO     | src.agent.planner         | Analyse de l'intention pour: J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube et que tu cliques sur le lien de YouTube et que dans YouTube tu cherches Squeezie.
+2026-07-25 02:49:51 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-25 02:49:51 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:50:03 | INFO     | src.agent.planner         | Plan créé avec 4 tâche(s) [action]
+2026-07-25 02:50:03 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 02:50:03 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 02:50:03 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_9d4846 - Lancer Google Chrome
+2026-07-25 02:50:03 | INFO     | src.agent.execution_engine | Exécution tâche: Lancer Google Chrome
+2026-07-25 02:50:03 | INFO     | src.agent.scheduler       | Tâche task_9d4846 en cours d'exécution
+2026-07-25 02:50:03 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 02:50:03 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-25 02:50:04 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 02:50:04 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 02:50:04 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'action': 'launch', 'application': 'chrome'}
+2026-07-25 02:50:04 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 02:50:04 | INFO     | src.agent.scheduler       | Tâche task_9d4846 terminée: échec
+2026-07-25 02:50:04 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> FAILED
+2026-07-25 02:50:04 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. None
+2026-07-25 02:50:04 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpe1uzeo5c.mp3
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:56:45 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-25 02:56:45 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 02:56:45 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 02:56:45 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 02:56:45 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 02:56:45 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:56:45 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 02:56:45 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:56:45 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 02:56:45 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 02:56:45 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 02:56:45 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 02:56:45 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 02:56:45 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 02:56:45 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 02:56:45 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 02:56:45 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 02:56:45 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 02:56:45 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-25 02:56:46 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-25 02:56:46 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-25 02:56:46 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-25 02:56:46 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:56:46 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-25 02:56:47 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-25 02:56:48 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:56:55 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-25 02:57:00 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-25 02:57:20 | INFO     | src.voice.manager         | 🎤 Écoute terminée (5.5s), transcription...
+2026-07-25 02:57:21 | INFO     | src.agent.conversation_manager | Nouvelle demande: et que tu ouvres Chrome et que dans Chrome tu recherches
+2026-07-25 02:57:21 | INFO     | src.agent.goal_manager    | Goal créé: 93c09dcd - et que tu ouvres Chrome et que dans Chrome tu recherches
+2026-07-25 02:57:21 | INFO     | src.agent.execution_engine | Début exécution goal: et que tu ouvres Chrome et que dans Chrome tu recherches
+2026-07-25 02:57:21 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 02:57:21 | INFO     | src.agent.planner         | Analyse de l'intention pour: et que tu ouvres Chrome et que dans Chrome tu recherches
+2026-07-25 02:57:21 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-25 02:57:21 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:57:40 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-25 02:57:40 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 02:57:40 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 02:57:40 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 02:57:40 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 02:57:40 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 02:57:40 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 02:57:40 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 02:57:40 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 02:57:40 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 02:57:40 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 02:57:40 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 02:57:40 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 02:57:40 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 02:57:40 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 02:57:40 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 02:57:40 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 02:57:40 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-25 02:57:40 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-25 02:57:40 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-25 02:57:40 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 02:57:40 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-25 02:57:41 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-25 02:57:42 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:57:48 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-25 02:57:57 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-25 02:58:15 | INFO     | src.voice.manager         | 🎤 Écoute terminée (10.0s), transcription...
+2026-07-25 02:58:15 | INFO     | src.agent.conversation_manager | Nouvelle demande: Tu ouvres Chrome, que dans Chrome tu recherches YouTube, tu cliques sur le lien de YouTube et dans YouTube cherche Squeezie
+2026-07-25 02:58:15 | INFO     | src.agent.goal_manager    | Goal créé: da6dfb20 - Tu ouvres Chrome, que dans Chrome tu recherches YouTube, tu cliques sur le lien de YouTube et dans YouTube cherche Squeezie
+2026-07-25 02:58:15 | INFO     | src.agent.execution_engine | Début exécution goal: Tu ouvres Chrome, que dans Chrome tu recherches YouTube, tu cliques sur le lien de YouTube et dans YouTube cherche Squeezie
+2026-07-25 02:58:15 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 02:58:15 | INFO     | src.agent.planner         | Analyse de l'intention pour: Tu ouvres Chrome, que dans Chrome tu recherches YouTube, tu cliques sur le lien de YouTube et dans YouTube cherche Squeezie
+2026-07-25 02:58:15 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-25 02:58:16 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 02:58:30 | INFO     | src.agent.planner         | Plan créé avec 4 tâche(s) [action]
+2026-07-25 02:58:30 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 02:58:30 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 02:58:30 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_c82b90 - Lancer Google Chrome
+2026-07-25 02:58:30 | INFO     | src.agent.execution_engine | Exécution tâche: Lancer Google Chrome
+2026-07-25 02:58:30 | INFO     | src.agent.scheduler       | Tâche task_c82b90 en cours d'exécution
+2026-07-25 02:58:30 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 02:58:30 | WARNING  | src.vision.screen_state   | OCR indisponible: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-07-25 02:58:30 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 02:58:30 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 02:58:30 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'action': 'launch', 'target': 'chrome'}
+2026-07-25 02:58:30 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 02:58:30 | INFO     | src.agent.scheduler       | Tâche task_c82b90 terminée: échec
+2026-07-25 02:58:30 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> FAILED
+2026-07-25 02:58:30 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. None
+2026-07-25 02:58:31 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpw142onrt.mp3
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 03:02:53 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v2 (v2.1)
+2026-07-25 03:02:53 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 03:02:53 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 03:02:53 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 03:02:53 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v2', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 03:02:53 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 03:02:53 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 03:02:53 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 03:02:53 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 03:02:53 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 03:02:53 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 03:02:53 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 03:02:53 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 03:02:53 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 03:02:53 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 03:02:53 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 03:02:53 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 03:02:53 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 03:02:53 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-25 03:02:54 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-25 03:02:54 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-25 03:02:54 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-25 03:02:54 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 03:02:54 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-25 03:02:55 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-25 03:02:56 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:03:00 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-25 03:03:10 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-25 03:03:28 | INFO     | src.voice.manager         | 🎤 Écoute terminée (10.6s), transcription...
+2026-07-25 03:03:29 | INFO     | src.agent.conversation_manager | Nouvelle demande: J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube puis tu cliques sur le lien de YouTube et dans YouTube tu recherches Squeezie
+2026-07-25 03:03:29 | INFO     | src.agent.goal_manager    | Goal créé: c8090437 - J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube puis tu cliques sur le lien de YouTube et dans YouTube tu recherches Squeezie
+2026-07-25 03:03:29 | INFO     | src.agent.execution_engine | Début exécution goal: J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube puis tu cliques sur le lien de YouTube et dans YouTube tu recherches Squeezie
+2026-07-25 03:03:29 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 03:03:29 | INFO     | src.agent.planner         | Analyse de l'intention pour: J'aimerais que tu ouvres Chrome et que dans Chrome tu cherches YouTube puis tu cliques sur le lien de YouTube et dans YouTube tu recherches Squeezie
+2026-07-25 03:03:29 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-25 03:03:29 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:03:41 | INFO     | src.agent.planner         | Plan créé avec 4 tâche(s) [action]
+2026-07-25 03:03:41 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 03:03:41 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 03:03:41 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_40a3a0 - Ouvrir Google Chrome
+2026-07-25 03:03:41 | INFO     | src.agent.execution_engine | Exécution tâche: Ouvrir Google Chrome
+2026-07-25 03:03:41 | INFO     | src.agent.scheduler       | Tâche task_40a3a0 en cours d'exécution
+2026-07-25 03:03:41 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 03:03:44 | INFO     | src.security.manager      | Audit: browser -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 03:03:44 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 03:03:44 | INFO     | src.tools.base_tool       | Exécution outil: browser avec {'action': 'open_app', 'app_name': 'chrome'}
+2026-07-25 03:03:44 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 03:03:44 | INFO     | src.agent.scheduler       | Tâche task_40a3a0 terminée: échec
+2026-07-25 03:03:44 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> FAILED
+2026-07-25 03:03:44 | INFO     | src.voice.manager         | 🔊 Friday dit: Échec. None
+2026-07-25 03:03:44 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmpn2cnzec0.mp3
+2026-07-25 03:04:01 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:04:02 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:04:34 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:04:34 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:05:06 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:05:07 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:05:39 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:05:39 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:06:11 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:06:12 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:06:44 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:06:44 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:07:03 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-25 03:07:06 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-25 03:07:16 | INFO     | src.voice.manager         | 🎤 Écoute terminée (3.5s), transcription...
+2026-07-25 03:07:17 | INFO     | src.agent.conversation_manager | Nouvelle demande: Sous-titrage Société Radio-Canada
+2026-07-25 03:07:17 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (FAILED), réinitialisation vers IDLE
+2026-07-25 03:07:17 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: FAILED -> IDLE
+2026-07-25 03:07:17 | INFO     | src.agent.goal_manager    | Goal créé: d42a93cb - Sous-titrage Société Radio-Canada
+2026-07-25 03:07:17 | INFO     | src.agent.execution_engine | Début exécution goal: Sous-titrage Société Radio-Canada
+2026-07-25 03:07:17 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 03:07:17 | INFO     | src.agent.planner         | Analyse de l'intention pour: Sous-titrage Société Radio-Canada
+2026-07-25 03:07:17 | INFO     | src.agent.planner         | Intention détectée: conversation
+2026-07-25 03:07:17 | INFO     | src.agent.planner         | Plan créé avec 1 tâche(s) [conversation]
+2026-07-25 03:07:17 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 03:07:17 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 03:07:17 | INFO     | src.agent.scheduler       | Tâche sélectionnée: conv_46eeea - Répondre à: Sous-titrage Société Radio-Canada
+2026-07-25 03:07:17 | INFO     | src.agent.execution_engine | Exécution tâche: Répondre à: Sous-titrage Société Radio-Canada
+2026-07-25 03:07:17 | INFO     | src.agent.scheduler       | Tâche conv_46eeea en cours d'exécution
+2026-07-25 03:07:17 | INFO     | src.agent.execution_engine | 🗣️ Mode conversation — exécution directe
+2026-07-25 03:07:17 | INFO     | src.tools.base_tool       | Exécution outil: conversation avec {'text': 'Sous-titrage Société Radio-Canada', 'context': ''}
+2026-07-25 03:07:17 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:07:18 | INFO     | src.tools.conversation_tool | 💬 Réponse conversation: Bien sûr, je peux vous aider avec cela. Pour le sous-titrage de la Société Radio-Canada, recherchez ...
+2026-07-25 03:07:18 | INFO     | src.agent.scheduler       | Tâche conv_46eeea terminée: succès
+2026-07-25 03:07:18 | INFO     | src.agent.execution_engine | 💬 Réponse conversation en 0.81s
+2026-07-25 03:07:18 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> COMPLETED
+2026-07-25 03:07:18 | INFO     | src.agent.execution_engine | 🗣️ Goal terminé en mode conversation — propagation du texte LLM
+2026-07-25 03:07:18 | INFO     | src.voice.manager         | 🔊 Friday dit: Bien sûr, je peux vous aider avec cela. Pour le sous-titrage de la Société Radio-Canada, recherchez les options de sous-titrage sur le lecteur vidéo ou sur la page du contenu. Vous devriez trouver une icône représentant une bulle de dialogue ou un carré avec des lignes dedans.
+2026-07-25 03:07:19 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmp35a9xdpe.mp3
+2026-07-25 03:07:49 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:07:50 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:08:22 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:08:22 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:08:54 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:08:55 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:09:27 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:09:27 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:09:59 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:10:00 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:10:32 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:10:33 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:11:05 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:11:05 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:11:37 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:11:38 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:12:10 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:12:10 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:12:42 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:12:43 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:13:15 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:13:15 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:13:47 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:13:48 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:14:20 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:14:20 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:14:52 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:14:53 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:15:25 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:15:26 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:15:58 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:15:58 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:16:30 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:16:31 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:17:03 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:17:03 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:17:35 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:17:36 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 03:18:08 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 03:18:08 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | 🤖 Friday V2 — Démarrage
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | 🧠 Modèle Principal (planification): nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | ⚡ Modèle Rapide (conversation):       google/gemini-2.5-flash-lite
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | 👁️  Modèle Vision:                     google/gemini-2.5-flash-lite
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | 🔄 Fallbacks:                          nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 19:55:20 | INFO     | src.llm.prompt_loader     | Prompt chargé: planner_v4 (v2.1)
+2026-07-25 19:55:20 | INFO     | src.llm.prompt_loader     | Prompt chargé: recovery (v1.0)
+2026-07-25 19:55:20 | INFO     | src.llm.prompt_loader     | Prompt chargé: system (v1.0)
+2026-07-25 19:55:20 | INFO     | src.llm.prompt_loader     | Prompt chargé: tools (v1.0)
+2026-07-25 19:55:20 | INFO     | src.llm.prompt_loader     | Prompt chargé: vision (v1.0)
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | 📋 Prompts chargés: ['planner_v4', 'recovery', 'system', 'tools', 'vision']
+2026-07-25 19:55:20 | INFO     | src.llm.openrouter_provider | 🧠 LLM Principal: nvidia/nemotron-3-ultra-550b-a55b:free
+2026-07-25 19:55:20 | INFO     | src.llm.openrouter_provider | 👁️  LLM Vision:    google/gemini-2.5-flash-lite
+2026-07-25 19:55:20 | INFO     | src.llm.openrouter_provider | 🔄 Fallbacks:      nvidia/nemotron-3-ultra-550b-a55b:free, google/gemini-2.5-flash-lite
+2026-07-25 19:55:20 | INFO     | src.memory.long_term_memory | Base de données mémoire initialisée
+2026-07-25 19:55:20 | INFO     | src.tools.registry        | Outil enregistré: mouse (low)
+2026-07-25 19:55:20 | INFO     | src.tools.registry        | Outil enregistré: keyboard (medium)
+2026-07-25 19:55:20 | INFO     | src.tools.registry        | Outil enregistré: browser (medium)
+2026-07-25 19:55:20 | INFO     | src.tools.registry        | Outil enregistré: internet (medium)
+2026-07-25 19:55:20 | INFO     | src.tools.registry        | Outil enregistré: system (medium)
+2026-07-25 19:55:20 | INFO     | src.tools.registry        | Outil enregistré: conversation (low)
+2026-07-25 19:55:20 | ERROR    | src.plugins.manager       | Erreur chargement plugin example: No module named 'friday'
+2026-07-25 19:55:20 | INFO     | src.plugins.manager       | 0 plugins chargés
+2026-07-25 19:55:20 | INFO     | src.bootstrap.bootstrap_v2 | 🔌 Plugins chargés: 0
+2026-07-25 19:55:20 | INFO     | src.voice.stt_engine      | 🎙️ STT primaire: Groq (whisper-large-v3-turbo) — repli local si indisponible
+2026-07-25 19:55:20 | INFO     | src.voice.tts_engine      | Edge-TTS disponible
+2026-07-25 19:55:21 | INFO     | src.voice.tts_engine      | Pygame mixer initialisé pour lecture audio
+2026-07-25 19:55:21 | INFO     | src.bootstrap.bootstrap_v2 | ✅ Bootstrap V2 terminé — Friday V2 est prêt!
+2026-07-25 19:55:21 | INFO     | src.bootstrap.bootstrap_v2 | ============================================================
+2026-07-25 19:55:22 | INFO     | src.ui.customtkinter_window | Démarrage interface graphique
+2026-07-25 19:55:23 | INFO     | src.security.manager      | Fonction de confirmation configurée
+2026-07-25 19:55:24 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 19:55:33 | INFO     | src.voice.manager         | 🎤 Voix détectée!
+2026-07-25 19:55:42 | INFO     | src.voice.manager         | 🎤 Silence détecté, arrêt...
+2026-07-25 19:55:57 | INFO     | src.voice.manager         | 🎤 Écoute terminée (9.9s), transcription...
+2026-07-25 19:55:58 | INFO     | src.agent.conversation_manager | Nouvelle demande: J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:55:58 | INFO     | src.agent.goal_manager    | Goal créé: 1611a6fd - J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:55:58 | INFO     | src.agent.execution_engine | Début exécution goal: J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:55:58 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 19:55:58 | INFO     | src.agent.planner         | Analyse de l'intention pour: J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:55:58 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-25 19:55:58 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 19:56:14 | INFO     | src.agent.planner         | Plan créé avec 3 tâche(s) [action]
+2026-07-25 19:56:14 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 19:56:14 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 19:56:14 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_e02d59 - Lancer Google Chrome
+2026-07-25 19:56:14 | INFO     | src.agent.execution_engine | Exécution tâche: Lancer Google Chrome
+2026-07-25 19:56:14 | INFO     | src.agent.scheduler       | Tâche task_e02d59 en cours d'exécution
+2026-07-25 19:56:14 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 19:56:16 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 19:56:16 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 19:56:16 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'action': 'launch_program', 'program': 'chrome'}
+2026-07-25 19:56:16 | INFO     | src.tools.system_tool     | Programme lancé: 
+2026-07-25 19:56:16 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 19:56:17 | INFO     | src.validation.engine     | Validation fenêtre: '' trouvé dans 'friday v2 - file explorer'
+2026-07-25 19:56:17 | INFO     | src.agent.scheduler       | Tâche task_e02d59 terminée: succès
+2026-07-25 19:56:17 | INFO     | src.agent.execution_engine | ⏳ Attente post-action: 5.0s (Lancer Google Chrome)
+2026-07-25 19:56:22 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_8162c6 - Ouvrir YouTube dans Chrome
+2026-07-25 19:56:22 | INFO     | src.agent.execution_engine | Exécution tâche: Ouvrir YouTube dans Chrome
+2026-07-25 19:56:22 | INFO     | src.agent.scheduler       | Tâche task_8162c6 en cours d'exécution
+2026-07-25 19:56:22 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> EXECUTING
+2026-07-25 19:56:22 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 19:56:22 | INFO     | src.security.manager      | Audit: browser -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 19:56:22 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 19:56:22 | INFO     | src.tools.base_tool       | Exécution outil: browser avec {'action': 'open_url', 'url': 'https://www.youtube.com'}
+2026-07-25 19:56:29 | INFO     | src.tools.browser_tool    | Page ouverte: YouTube (https://www.youtube.com/)
+2026-07-25 19:56:29 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 19:56:29 | INFO     | src.validation.engine     | Validation navigateur: domaine 'youtube.com' confirmé
+2026-07-25 19:56:29 | INFO     | src.agent.scheduler       | Tâche task_8162c6 terminée: succès
+2026-07-25 19:56:29 | INFO     | src.agent.execution_engine | ⏳ Attente post-action: 3.0s (Ouvrir YouTube dans Chrome)
+2026-07-25 19:56:30 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 19:56:31 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 19:56:32 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_7be733 - Rechercher Squeezie sur YouTube
+2026-07-25 19:56:32 | INFO     | src.agent.execution_engine | Exécution tâche: Rechercher Squeezie sur YouTube
+2026-07-25 19:56:32 | INFO     | src.agent.scheduler       | Tâche task_7be733 en cours d'exécution
+2026-07-25 19:56:32 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> EXECUTING
+2026-07-25 19:56:32 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 19:56:32 | INFO     | src.security.manager      | Audit: browser -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 19:56:32 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 19:56:32 | INFO     | src.tools.base_tool       | Exécution outil: browser avec {'action': 'search_in_page', 'query': 'Squeezie'}
+2026-07-25 19:56:32 | INFO     | src.tools.browser_tool    | Recherche 'Squeezie' effectuée dans la page via sélecteur '[role='search'] input' -> https://www.youtube.com/results?search_query=Squeezie
+2026-07-25 19:56:32 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 19:56:32 | INFO     | src.validation.engine     | Validation navigateur: requête 'squeezie' reflétée dans le titre/URL courant
+2026-07-25 19:56:32 | INFO     | src.agent.scheduler       | Tâche task_7be733 terminée: succès
+2026-07-25 19:56:32 | INFO     | src.agent.execution_engine | ⏳ Attente post-action: 2.0s (Rechercher Squeezie sur YouTube)
+2026-07-25 19:56:34 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> COMPLETED
+2026-07-25 19:56:34 | INFO     | src.voice.manager         | 🔊 Friday dit: Tâche accomplie avec succès.
+2026-07-25 19:56:35 | INFO     | src.voice.tts_engine      | Audio synthétisé: C:\Users\pc\AppData\Local\Temp\tmplb8gxg0b.mp3
+2026-07-25 19:57:03 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 19:57:04 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 19:57:10 | INFO     | src.core.status           | System status: processing
+2026-07-25 19:57:10 | INFO     | src.agent.conversation_manager | Nouvelle demande: refait la meme chose J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:57:10 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (COMPLETED), réinitialisation vers IDLE
+2026-07-25 19:57:10 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: COMPLETED -> IDLE
+2026-07-25 19:57:10 | INFO     | src.agent.goal_manager    | Goal créé: 853c4500 - refait la meme chose J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:57:10 | INFO     | src.agent.execution_engine | Début exécution goal: refait la meme chose J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:57:10 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 19:57:10 | INFO     | src.agent.planner         | Analyse de l'intention pour: refait la meme chose J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:57:10 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-25 19:57:23 | INFO     | src.agent.planner         | Plan créé avec 3 tâche(s) [action]
+2026-07-25 19:57:23 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 19:57:23 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 19:57:23 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_aa7d57 - Ouvrir le navigateur Chrome
+2026-07-25 19:57:23 | INFO     | src.agent.execution_engine | Exécution tâche: Ouvrir le navigateur Chrome
+2026-07-25 19:57:23 | INFO     | src.agent.scheduler       | Tâche task_aa7d57 en cours d'exécution
+2026-07-25 19:57:23 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 19:57:25 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 19:57:25 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 19:57:25 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'program': 'chrome.exe'}
+2026-07-25 19:57:25 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 19:57:25 | INFO     | src.agent.scheduler       | Tâche task_aa7d57 terminée: échec
+2026-07-25 19:57:25 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> FAILED
+2026-07-25 19:57:25 | INFO     | src.core.status           | System status: idle
+2026-07-25 19:57:36 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 19:57:36 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 19:58:01 | INFO     | src.core.status           | System status: processing
+2026-07-25 19:58:01 | INFO     | src.agent.conversation_manager | Nouvelle demande: J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:58:01 | INFO     | src.agent.conversation_manager | 🔄 État bloqué (FAILED), réinitialisation vers IDLE
+2026-07-25 19:58:01 | INFO     | src.agent.state_machine   | 🔄 RESET forcé: FAILED -> IDLE
+2026-07-25 19:58:01 | INFO     | src.agent.goal_manager    | Goal créé: 3dff749d - J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:58:01 | INFO     | src.agent.execution_engine | Début exécution goal: J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:58:01 | INFO     | src.agent.state_machine   | Transition: IDLE -> UNDERSTANDING
+2026-07-25 19:58:01 | INFO     | src.agent.planner         | Analyse de l'intention pour: J'aimerais que tu ouvres Chrome et que dans Chrome tu recherches YouTube et que dans YouTube tu cherches Squeezie
+2026-07-25 19:58:01 | INFO     | src.agent.planner         | Intention détectée: action
+2026-07-25 19:58:08 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 19:58:09 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)
+2026-07-25 19:58:11 | INFO     | src.agent.planner         | Plan créé avec 3 tâche(s) [action]
+2026-07-25 19:58:11 | INFO     | src.agent.state_machine   | Transition: UNDERSTANDING -> PLANNING
+2026-07-25 19:58:11 | INFO     | src.agent.state_machine   | Transition: PLANNING -> EXECUTING
+2026-07-25 19:58:11 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_b1dd9a - Lancer Google Chrome
+2026-07-25 19:58:11 | INFO     | src.agent.execution_engine | Exécution tâche: Lancer Google Chrome
+2026-07-25 19:58:11 | INFO     | src.agent.scheduler       | Tâche task_b1dd9a en cours d'exécution
+2026-07-25 19:58:11 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 19:58:13 | INFO     | src.security.manager      | Audit: system -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 19:58:13 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 19:58:13 | INFO     | src.tools.base_tool       | Exécution outil: system avec {'action': 'launch_program', 'program': 'chrome'}
+2026-07-25 19:58:13 | INFO     | src.tools.system_tool     | Programme lancé: 
+2026-07-25 19:58:13 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 19:58:15 | INFO     | src.validation.engine     | Validation fenêtre: '' trouvé dans 'friday v2 - file explorer'
+2026-07-25 19:58:15 | INFO     | src.agent.scheduler       | Tâche task_b1dd9a terminée: succès
+2026-07-25 19:58:15 | INFO     | src.agent.execution_engine | ⏳ Attente post-action: 6.0s (Lancer Google Chrome)
+2026-07-25 19:58:21 | INFO     | src.agent.scheduler       | Tâche sélectionnée: task_0199e6 - Ouvrir YouTube dans Chrome
+2026-07-25 19:58:21 | INFO     | src.agent.execution_engine | Exécution tâche: Ouvrir YouTube dans Chrome
+2026-07-25 19:58:21 | INFO     | src.agent.scheduler       | Tâche task_0199e6 en cours d'exécution
+2026-07-25 19:58:21 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> EXECUTING
+2026-07-25 19:58:21 | INFO     | src.agent.state_machine   | Transition: EXECUTING -> OBSERVING
+2026-07-25 19:58:21 | INFO     | src.security.manager      | Audit: browser -> AUTORISÉ (Auto-autorisé (MEDIUM))
+2026-07-25 19:58:21 | INFO     | src.agent.state_machine   | Transition: OBSERVING -> ACTING
+2026-07-25 19:58:21 | INFO     | src.tools.base_tool       | Exécution outil: browser avec {'action': 'open_url', 'url': 'https://www.youtube.com'}
+2026-07-25 19:58:21 | INFO     | src.agent.state_machine   | Transition: ACTING -> VALIDATING
+2026-07-25 19:58:21 | INFO     | src.agent.scheduler       | Tâche task_0199e6 terminée: échec
+2026-07-25 19:58:21 | INFO     | src.agent.state_machine   | Transition: VALIDATING -> FAILED
+2026-07-25 19:58:21 | INFO     | src.core.status           | System status: idle
+2026-07-25 19:58:41 | INFO     | src.voice.manager         | 🎤 Aucune voix détectée
+2026-07-25 19:58:41 | INFO     | src.voice.manager         | 🎤 En attente de la voix... (parle maintenant)

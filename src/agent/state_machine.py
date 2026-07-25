@@ -1,4 +1,10 @@
-"""State Machine - Gère les états du runtime."""
+"""State Machine - Gère les états du runtime.
+
+CORRECTION v2.1: séparation macro/micro (voir interfaces.py::RuntimeState).
+Le cycle Observer -> Agir -> Valider d'une tâche physique utilise désormais
+OBSERVING -> ACTING -> VALIDATING, complètement dissocié de l'état EXECUTING
+qui représente uniquement "la boucle du plan tourne".
+"""
 
 import logging
 from typing import Callable, Dict, List, Optional
@@ -26,18 +32,33 @@ class StateMachine:
             RuntimeState.EXECUTING, RuntimeState.FAILED, RuntimeState.INTERRUPTED
         ],
         RuntimeState.EXECUTING: [
+            # Début d'un cycle de tâche physique (Observer d'abord)
             RuntimeState.OBSERVING,
-            RuntimeState.COMPLETED,   # ← AJOUT: fin directe (conversation)
-            RuntimeState.IDLE,        # ← AJOUT: reset propre
+            # Fin directe (tâche de conversation, aucune action physique)
+            RuntimeState.COMPLETED,
+            # Reset propre demandé par le ConversationManager
+            RuntimeState.IDLE,
             RuntimeState.FAILED,
-            RuntimeState.INTERRUPTED
+            RuntimeState.INTERRUPTED,
         ],
         RuntimeState.OBSERVING: [
-            RuntimeState.VALIDATING, RuntimeState.FAILED, RuntimeState.INTERRUPTED
+            # L'outil physique va maintenant s'exécuter réellement
+            RuntimeState.ACTING,
+            RuntimeState.FAILED,
+            RuntimeState.INTERRUPTED,
+        ],
+        RuntimeState.ACTING: [
+            RuntimeState.VALIDATING,
+            RuntimeState.FAILED,
+            RuntimeState.INTERRUPTED,
         ],
         RuntimeState.VALIDATING: [
-            RuntimeState.EXECUTING, RuntimeState.COMPLETED,
-            RuntimeState.RECOVERING, RuntimeState.FAILED, RuntimeState.INTERRUPTED
+            # Retour à EXECUTING = la boucle macro reprend pour la tâche suivante
+            RuntimeState.EXECUTING,
+            RuntimeState.COMPLETED,
+            RuntimeState.RECOVERING,
+            RuntimeState.FAILED,
+            RuntimeState.INTERRUPTED,
         ],
         RuntimeState.RECOVERING: [
             RuntimeState.EXECUTING, RuntimeState.FAILED, RuntimeState.INTERRUPTED
@@ -79,6 +100,11 @@ class StateMachine:
         Returns:
             True si la transition a réussi, False sinon.
         """
+        # Idempotence: rester dans le même état n'est jamais une erreur
+        # (utile pour le premier appel EXECUTING au début d'une tâche).
+        if new_state == self._state:
+            return True
+
         if not self.can_transition_to(new_state):
             logger.error(
                 f"Transition invalide: {self._state.name} -> {new_state.name}"

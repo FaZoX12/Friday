@@ -20,12 +20,19 @@ class TaskState(Enum):
 
 
 class RuntimeState(Enum):
-    """États du runtime agent."""
+    """États du runtime agent.
+
+    IMPORTANT — distinction EXECUTING vs ACTING (correction bug v2.1):
+    - EXECUTING = état MACRO: la boucle du plan est en cours.
+    - ACTING = état MICRO: un outil physique est en train de s'exécuter pour
+      UNE tâche précise.
+    """
     IDLE = auto()
     UNDERSTANDING = auto()
     PLANNING = auto()
     EXECUTING = auto()
     OBSERVING = auto()
+    ACTING = auto()
     VALIDATING = auto()
     RECOVERING = auto()
     COMPLETED = auto()
@@ -44,10 +51,7 @@ class RiskLevel(Enum):
 
 @dataclass(frozen=True)
 class Goal:
-    """Objectif immuable d'une session.
-
-    Le Goal reste présent durant toute la session et ne disparaît jamais.
-    """
+    """Objectif immuable d'une session."""
     id: str
     description: str
     created_at: float = field(default_factory=lambda: __import__('time').time())
@@ -72,6 +76,14 @@ class Task:
     dependencies: List[str] = field(default_factory=list)
     tool_name: Optional[str] = None
     tool_params: Dict[str, Any] = field(default_factory=dict)
+    # Délai d'attente APRÈS exécution réussie, avant que la tâche SUIVANTE
+    # ne commence (laisser le temps à une fenêtre/page de s'ouvrir).
+    post_delay_seconds: float = 0.0
+    # ========== AJOUT v2.4: attente de stabilisation pour LA validation
+    # de CETTE tâche elle-même (corrige la race condition ACTING->VALIDATING).
+    # Ex: lancer Chrome peut prendre plusieurs secondes avant que la fenêtre
+    # n'apparaisse — la validation retente jusqu'à ce délai avant d'échouer.
+    validation_timeout_seconds: float = 2.0
 
     def is_ready(self) -> bool:
         """Vérifie si la tâche est prête à être exécutée."""
@@ -103,10 +115,7 @@ class Plan:
 
 @dataclass
 class ExecutionResult:
-    """Résultat structuré d'une exécution.
-
-    Jamais de texte libre. Toujours structuré.
-    """
+    """Résultat structuré d'une exécution."""
     success: bool
     code: str
     task_id: Optional[str] = None
@@ -145,11 +154,7 @@ class ExecutionResult:
 
 @dataclass
 class ScreenState:
-    """État structuré de l'écran.
-
-    Le Vision System ne prend jamais de décision.
-    Il observe uniquement.
-    """
+    """État structuré de l'écran."""
     timestamp: float
     resolution: tuple[int, int] = (1920, 1080)
     active_window: Optional[Dict[str, Any]] = None
@@ -179,11 +184,7 @@ class ScreenState:
 
 @dataclass
 class ExecutionContext:
-    """Contexte partagé entre les modules durant l'exécution.
-
-    Contient tout ce dont les modules ont besoin pour communiquer
-    sans dépendance directe.
-    """
+    """Contexte partagé entre les modules durant l'exécution."""
     goal: Optional[Goal] = None
     plan: Optional[Plan] = None
     current_task: Optional[Task] = None
@@ -214,15 +215,12 @@ class LLMProvider(Protocol):
     """Interface pour les providers LLM."""
 
     def generate(self, prompt: str, **kwargs: Any) -> str:
-        """Génère une réponse texte."""
         ...
 
     def generate_structured(self, prompt: str, schema: Dict[str, Any], **kwargs: Any) -> Dict[str, Any]:
-        """Génère une réponse structurée selon un schéma JSON."""
         ...
 
     def supports_vision(self) -> bool:
-        """Indique si le provider supporte l'analyse d'images."""
         ...
 
 
@@ -231,11 +229,9 @@ class VisionProvider(Protocol):
     """Interface pour le système de vision."""
 
     def capture_screen(self) -> ScreenState:
-        """Capture l'écran et retourne un ScreenState."""
         ...
 
     def capture_region(self, x: int, y: int, width: int, height: int) -> ScreenState:
-        """Capture une région spécifique."""
         ...
 
 
@@ -248,11 +244,9 @@ class Tool(Protocol):
     risk_level: RiskLevel
 
     def execute(self, params: Dict[str, Any]) -> ExecutionResult:
-        """Exécute l'outil avec les paramètres donnés."""
         ...
 
     def validate_params(self, params: Dict[str, Any]) -> bool:
-        """Valide les paramètres avant exécution."""
         ...
 
 
@@ -261,17 +255,13 @@ class MemoryRepository(Protocol):
     """Interface pour les repositories de mémoire."""
 
     def get(self, key: str) -> Optional[Any]:
-        """Récupère une valeur."""
         ...
 
     def set(self, key: str, value: Any) -> None:
-        """Définit une valeur."""
         ...
 
     def delete(self, key: str) -> None:
-        """Supprime une valeur."""
         ...
 
     def search(self, query: str, limit: int = 10) -> List[Dict[str, Any]]:
-        """Recherche dans la mémoire."""
         ...
