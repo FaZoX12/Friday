@@ -74,6 +74,7 @@ class Task:
     max_retries: int = 3
     retry_count: int = 0
     dependencies: List[str] = field(default_factory=list)
+    strict_dependencies: bool = True
     tool_name: Optional[str] = None
     tool_params: Dict[str, Any] = field(default_factory=dict)
     # Délai d'attente APRÈS exécution réussie, avant que la tâche SUIVANTE

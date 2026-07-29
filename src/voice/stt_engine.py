@@ -144,8 +144,8 @@ class _LocalWhisperBackend:
     def __init__(
         self,
         model_size: str = "small",
-        device: str = "cpu",
-        compute_type: str = "int8",
+        device: str = "cuda",
+        compute_type: str = "float16",
         language: str = "fr",
         beam_size: int = 1,
     ) -> None:
@@ -239,8 +239,8 @@ class STTEngine:
     def __init__(
         self,
         model_size: str = "small",
-        device: str = "cpu",
-        compute_type: str = "int8",
+        device: str = "cuda",
+        compute_type: str = "float16",
         language: str = "fr",
         groq_api_key: str = "",
         groq_model: str = "whisper-large-v3-turbo",
@@ -248,6 +248,7 @@ class STTEngine:
         stt_provider: str = "auto",
         local_beam_size: int = 1,
     ) -> None:
+        logger.info(f"🚀 INFO: Moteur local Whisper configuré pour utiliser l'accélération GPU ({device}, {compute_type})")
         self._local = _LocalWhisperBackend(model_size, device, compute_type, language, local_beam_size)
 
         use_groq = bool(groq_api_key) and stt_provider in ("auto", "groq")

@@ -3,9 +3,9 @@
 Ce plugin montre comment créer un plugin pour Friday V2.
 """
 
-from friday.plugins import FridayPlugin
-from friday.tools.base_tool import BaseTool
-from friday.agent.interfaces import ExecutionResult, RiskLevel
+from src.plugins.base import FridayPlugin
+from src.tools.base_tool import BaseTool
+from src.agent.interfaces import ExecutionResult, RiskLevel
 
 
 class ExampleTool(BaseTool):

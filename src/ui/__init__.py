@@ -1,5 +1,5 @@
 """Module UI de Friday V2."""
 
-from .customtkinter_window import CustomTkinterWindow
+from .hud_window import HUDWindow
 
-__all__ = ["CustomTkinterWindow"]
+__all__ = ["HUDWindow"]

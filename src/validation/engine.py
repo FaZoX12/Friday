@@ -75,12 +75,16 @@ class ValidationEngine:
 
     def _validate_browser(self, task: Task) -> bool:
         """Valide une action navigateur via l'état réel de la page (DOM)."""
+        action = task.tool_params.get("action", "")
+
         info = self._browser_tool.get_page_info()
         if info is None:
+            if action == "close_browser":
+                logger.info("Validation navigateur: aucune page ouverte, ce qui est le résultat attendu pour 'close_browser'. Succès.")
+                return True
             logger.warning("Validation navigateur: aucune page ouverte à vérifier")
             return False
 
-        action = task.tool_params.get("action", "")
         current_url = info.get("url", "").lower()
         current_title = info.get("title", "").lower()
 
@@ -90,6 +94,15 @@ class ValidationEngine:
             if expected_domain and expected_domain in current_url:
                 logger.info(f"Validation navigateur: domaine '{expected_domain}' confirmé")
                 return True
+            
+            # Fallback pour les redirections courantes (ex: mail.google.com -> workspace.google.com/gmail)
+            domain_parts = expected_domain.split('.')
+            if len(domain_parts) >= 2:
+                base_domain = f"{domain_parts[-2]}.{domain_parts[-1]}"
+                if base_domain in current_url:
+                    logger.info(f"Validation navigateur: domaine de base '{base_domain}' confirmé (redirection acceptée)")
+                    return True
+
             logger.warning(
                 f"Validation navigateur: domaine attendu '{expected_domain}' "
                 f"absent de l'URL courante '{current_url}'"
@@ -157,17 +170,47 @@ class ValidationEngine:
 
     def _validate_window(self, before: ScreenState, after: ScreenState, task: Task) -> bool:
         """Valide l'ouverture d'une fenêtre (system / launch_program)."""
-        expected = task.tool_params.get("name", "").lower()
-        after_title = (after.active_window or {}).get("title", "").lower()
+        expected = task.tool_params.get(
+            "name", task.tool_params.get("program", task.tool_params.get("app", ""))
+        )
 
-        if expected in after_title:
-            logger.info(f"Validation fenêtre: '{expected}' trouvé dans '{after_title}'")
+        if not expected:
+            logger.warning("Validation fenêtre: aucun nom de fenêtre attendu fourni (valeur vide)")
+            return False
+            
+        if task.tool_params.get("_embedded_hwnd"):
+            logger.info("Validation fenêtre: l'application a été encapsulée dans la Sandbox. Validation immédiate.")
             return True
+            
+        # 1. Rendre le nom attendu insensible à la casse et sans extension
+        expected_lower = expected.lower().strip()
+        if expected_lower.endswith('.exe'):
+            expected_lower = expected_lower[:-4]
 
-        for window in after.windows:
-            if expected in window.get("title", "").lower():
-                logger.info(f"Validation fenêtre: '{expected}' trouvé")
+        # 2. Vérification EXHAUSTIVE via l'OS (toutes les fenêtres)
+        try:
+            import pyautogui
+            all_windows = pyautogui.getAllWindows()
+            for w in all_windows:
+                if w.title:
+                    win_title = w.title.lower()
+                    if expected_lower in win_title:
+                        logger.info(f"Validation fenêtre: '{expected}' trouvé dans '{w.title}'")
+                        return True
+        except Exception as e:
+            logger.warning(f"Validation fenêtre: erreur pyautogui ({e}), fallback sur ScreenState")
+            
+            # Fallback sur l'état de l'écran capturé (ScreenState)
+            after_title = (after.active_window or {}).get("title", "").lower()
+            if expected_lower in after_title:
+                logger.info(f"Validation fenêtre (fallback): '{expected}' trouvé dans la fenêtre active '{after_title}'")
                 return True
+
+            for window in after.windows:
+                win_title = window.get("title", "").lower()
+                if expected_lower in win_title:
+                    logger.info(f"Validation fenêtre (fallback): '{expected}' trouvé dans '{win_title}'")
+                    return True
 
         logger.warning(f"Validation fenêtre: '{expected}' non trouvé (pour l'instant)")
         return False

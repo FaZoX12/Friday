@@ -133,7 +133,7 @@ class PluginManager:
 
         # Charger le module dynamiquement
         spec = importlib.util.spec_from_file_location(
-            f"friday.plugins.{plugin_dir.name}", entry_file
+            f"plugins.{plugin_dir.name}", entry_file
         )
         if not spec or not spec.loader:
             return None

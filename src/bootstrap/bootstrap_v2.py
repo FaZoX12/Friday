@@ -100,7 +100,7 @@ def bootstrap_v2(database_path: Path, prompts_dir: Path, plugins_dir: Path) -> T
     tool_registry.register(browser_tool)
 
     tool_registry.register(InternetTool())
-    tool_registry.register(SystemTool())
+    tool_registry.register(SystemTool(llm_provider=llm_provider))
 
     # ========== CORRECTION v2.3: modèle rapide dédié pour la conversation ==========
     conversation_tool = ConversationTool(llm_provider, fast_model=config.llm.fast_model)

@@ -25,7 +25,7 @@ class TTSEngine:
 
     def __init__(
         self,
-        voice: str = "fr-FR-HenriNeural",
+        voice: str = "fr-FR-DeniseNeural",
         rate: str = "+0%",
         volume: str = "+0%",
     ) -> None:
@@ -34,7 +34,13 @@ class TTSEngine:
         self._volume = volume
         self._available = False
         self._pygame_available = False
+        self._is_speaking = False
         self._check_availability()
+
+    @property
+    def is_speaking(self) -> bool:
+        """Retourne True si le TTS est en train de prononcer un texte."""
+        return self._is_speaking
 
     def _check_availability(self) -> None:
         """Vérifie si edge-tts et pygame sont disponibles."""
@@ -152,12 +158,15 @@ class TTSEngine:
 
                 def play_thread():
                     try:
+                        self._is_speaking = True
                         pygame.mixer.music.load(path)
                         pygame.mixer.music.play()
 
                         # Attendre la fin de la lecture
                         while pygame.mixer.music.get_busy():
                             time.sleep(0.1)
+
+                        self._is_speaking = False
 
                         # Supprimer le fichier temporaire
                         try:
@@ -167,6 +176,7 @@ class TTSEngine:
                             pass
                     except Exception as e:
                         logger.error(f"Erreur lecture pygame: {e}")
+                        self._is_speaking = False
                         # Fallback: tenter suppression même en cas d'erreur
                         try:
                             os.remove(path)
@@ -185,8 +195,10 @@ class TTSEngine:
 
             def play_fallback():
                 try:
+                    self._is_speaking = True
                     playsound(path, block=True)
                 finally:
+                    self._is_speaking = False
                     try:
                         os.remove(path)
                     except OSError:

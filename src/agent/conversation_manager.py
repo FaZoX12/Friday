@@ -59,8 +59,22 @@ class ConversationManager:
         # Créer une session
         self._current_session_id = str(uuid.uuid4())[:8]
 
-        # Créer le goal
-        goal = self._goal_manager.create_goal(user_input)
+        # Extraire l'historique récent (les 3 derniers échanges)
+        recent_history = self.get_history(limit=3)
+        history_context = []
+        for h in recent_history:
+            history_context.append(f"User: {h['input']}")
+            if h['result'] and h['result'].output and isinstance(h['result'].output, dict):
+                resp = h['result'].output.get('response')
+                if resp:
+                    history_context.append(f"Friday: {resp}")
+        history_str = "\n".join(history_context) if history_context else "Aucun historique."
+
+        # Créer le goal en lui passant l'historique dans les métadonnées
+        goal = self._goal_manager.create_goal(
+            user_input, 
+            metadata={"history": history_str}
+        )
 
         # Exécuter
         result = self._execution_engine.execute_goal(goal)

@@ -42,7 +42,7 @@ import threading
 import time
 
 from src.bootstrap.bootstrap_v2 import bootstrap_v2
-from src.ui.customtkinter_window import CustomTkinterWindow
+from src.ui.hud_window import HUDWindow
 
 
 def main() -> None:
@@ -75,37 +75,59 @@ def main() -> None:
         traceback.print_exc()
         sys.exit(1)
 
-    # 2. Build the CustomTkinter Window
-    window = CustomTkinterWindow(
+    # 2. Build the HUD Window
+    from PySide6.QtWidgets import QApplication
+    from PySide6.QtCore import Qt
+    
+    # === OPTIMISATION GPU: Forcer l'accélération matérielle OpenGL/DirectX ===
+    os.environ["QT_QUICK_BACKEND"] = "opengl"
+    
+    # Forcer le backend RHI à utiliser OpenGL (accélération GPU stricte)
+    os.environ["QSG_RHI_BACKEND"] = "opengl"
+    
+    # === CORRECTION DPI: Éviter le crash SetProcessDpiAwarenessContext ===
+    os.environ["QT_ENABLE_HIGHDPI_SCALING"] = "0"
+    os.environ["QT_DPI_AWARENESS"] = "system"
+    
+    # Activer l'accélération matérielle stricte (Desktop OpenGL) si disponible
+    if hasattr(Qt, 'AA_UseDesktopOpenGL'):
+        QApplication.setAttribute(Qt.AA_UseDesktopOpenGL)
+    
+    QApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
+    print("🚀 INFO: Accélération matérielle GPU (OpenGL) activée pour le rendu PySide6.")
+    
+    app = QApplication.instance() or QApplication(sys.argv)
+
+    window = HUDWindow(
         conversation=conversation_manager,
         status=status_provider,
         kill_switch=confirmation_handler.emergency_stop,
-        title="Friday V2 — Assistant Personnel IA",
+        title="Friday V2 — J.A.R.V.I.S. HUD",
+        voice_manager=voice_manager,
     )
 
     # 3. Configure the GUI Confirmation dialog callback
-    def make_gui_confirmation(app: any) -> any:
-        from tkinter import messagebox
-
+    def make_gui_confirmation(app_window: any) -> any:
         def confirm_action(task: any, risk: any) -> bool:
             result_holder = {"allowed": False}
             event = threading.Event()
 
             def ask_gui() -> None:
                 task_desc = getattr(task, "description", str(task))
-                ans = messagebox.askyesno(
+                # Utiliser la boite de dialogue sécurisée du HUD
+                ans = app_window.show_security_prompt(
                     title=f"Alerte de Sécurité ({risk.value.upper()})",
                     message=(
                         f"Friday souhaite exécuter l'action risquée suivante :\n\n"
                         f"\"{task_desc}\"\n\n"
                         f"Niveau de risque : {risk.value.upper()}\n\n"
                         f"Autorisez-vous cette action ?"
-                    ),
+                    )
                 )
                 result_holder["allowed"] = ans
                 event.set()
 
-            app.after(0, ask_gui)
+            app_window._schedule(ask_gui)
             event.wait()
             return result_holder["allowed"]
 
@@ -115,7 +137,7 @@ def main() -> None:
     def inject_confirm_hook() -> None:
         if window._application is not None:
             confirmation_handler.set_confirm_fn(
-                make_gui_confirmation(window._application)
+                make_gui_confirmation(window)
             )
             window._append_log("✅ Security Manager initialisé avec confirmation GUI")
 
@@ -145,6 +167,10 @@ def main() -> None:
 
     # 7. Background Voice Loop
     stop_voice_event = threading.Event()
+    
+    import concurrent.futures
+    # Moteur d'exécution unique: garantit que Playwright et Friday tournent toujours sur le même thread
+    worker_executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="friday-worker")
 
     def voice_listener_loop() -> None:
         time.sleep(2.0)
@@ -188,6 +214,10 @@ def main() -> None:
                                         or res.output.get("text")
                                         or res.output.get("message")
                                         or res.output.get("content")
+                                        or res.output.get("vision_analysis")
+                                        or res.output.get("analysis")
+                                        or res.output.get("summary")
+                                        or res.output.get("search_results")
                                     )
                                 elif isinstance(res.output, str):
                                     response_text = res.output
@@ -237,12 +267,12 @@ def main() -> None:
                                 )
                             )
 
-                    threading.Thread(
-                        target=run_v_conv,
-                        args=(text,),
-                        name="friday-voice-worker",
-                        daemon=True,
-                    ).start()
+                    # Exécution séquentielle sur le worker dédié
+                    if not stop_voice_event.is_set():
+                        try:
+                            worker_executor.submit(run_v_conv, text)
+                        except Exception:
+                            pass # Ignorer silencieusement si fermé ou erreur
 
             time.sleep(0.5)
 
@@ -258,6 +288,11 @@ def main() -> None:
         window.run()
     finally:
         stop_voice_event.set()
+        try:
+            worker_executor.shutdown(wait=False, cancel_futures=True)
+        except TypeError:
+            # Fallback for older Python versions
+            worker_executor.shutdown(wait=False)
         voice_thread.join(timeout=1.0)
 
         # Shutdown plugins

@@ -43,8 +43,8 @@ from .scheduler import Scheduler
 
 logger = logging.getLogger(__name__)
 
-MAX_POST_DELAY_SECONDS = 8.0
-MAX_VALIDATION_TIMEOUT_SECONDS = 12.0  # garde-fou contre une valeur hallucinée par le LLM
+MAX_POST_DELAY_SECONDS = 10.0
+MAX_VALIDATION_TIMEOUT_SECONDS = 20.0  # garde-fou contre une valeur hallucinée par le LLM
 VALIDATION_POLL_INTERVAL_SECONDS = 0.35
 
 
@@ -99,7 +99,7 @@ class ExecutionEngine:
         self._state_machine.transition_to(RuntimeState.PLANNING)
         self._state_machine.transition_to(RuntimeState.EXECUTING)
 
-        last_task_result: Optional[ExecutionResult] = None
+        conversation_result: Optional[ExecutionResult] = None
 
         while not self._scheduler.is_plan_complete(plan):
             if self._state_machine.current_state == RuntimeState.INTERRUPTED:
@@ -114,6 +114,8 @@ class ExecutionEngine:
 
             result = self._execute_single_task(task)
             last_task_result = result
+            if result.code == "CONVERSATION_REPLY":
+                conversation_result = result
 
             if not result.success:
                 if result.code in ("API_ERROR", "LLM_ERROR", "CONVERSATION_ERROR"):
@@ -121,9 +123,24 @@ class ExecutionEngine:
                     self._state_machine.transition_to(RuntimeState.FAILED)
                     return result
 
-                if not task.can_retry():
+                # ========== CORRECTION: Ne pas retenter une application absente ==========
+                if result.code == "APP_NOT_FOUND":
+                    logger.warning(f"Tâche {task.id} impossible (Application absente). Aucune récupération possible, on ignore la tâche.")
+                    self._scheduler.mark_task_completed(task, False)
+                    self._scheduler.cascade_failures(plan, task)
+                    continue
+
+                if task.can_retry():
+                    logger.info(f"Tentative de récupération pour la tâche {task.id} (Essai {task.retry_count + 1}/{task.max_retries})")
+                    self._state_machine.transition_to(RuntimeState.RECOVERING)
+                    plan = self._planner.replan(plan, task, result.error or "Erreur inconnue")
+                    self._context.plan = plan
+                    self._state_machine.transition_to(RuntimeState.EXECUTING)
+                    continue
+                else:
                     logger.error(f"Tâche {task.id} échouée définitivement: {result.error}")
-                    break
+                    self._scheduler.cascade_failures(plan, task)
+                    continue
 
         success = not self._scheduler.has_failed_tasks(plan)
         final_state = RuntimeState.COMPLETED if success else RuntimeState.FAILED
@@ -132,16 +149,60 @@ class ExecutionEngine:
             logger.warning(f"Transition vers {final_state.name} échouée, force reset")
             self._state_machine.force_reset()
 
-        if last_task_result and last_task_result.code == "CONVERSATION_REPLY":
-            logger.info("🗣️ Goal terminé en mode conversation — propagation du texte LLM")
-            return last_task_result
+        # Priorité absolue à la réponse vocale s'il y en a eu une dans le cycle
+        if conversation_result:
+            logger.info("🗣️ Goal contient une réponse conversationnelle — propagation du texte LLM")
+            return conversation_result
+
+        # ========== CORRECTION: Rattrapage vocal en cas d'échec total du plan ==========
+        if not success and self._tools.has_tool("conversation"):
+            logger.info("🗣️ Le plan a échoué. Déclenchement du fallback vocal de sécurité.")
+            tool = self._tools.get_tool("conversation")
+            
+            # Lister les raisons d'échec
+            failed_reasons = []
+            for res in self._context.tool_results:
+                if not res.success:
+                    msg = getattr(res, "error", res.code)
+                    failed_reasons.append(str(msg))
+            
+            reasons_str = ", ".join(failed_reasons) if failed_reasons else "Raison inconnue"
+            auto_res = tool.execute({
+                "text": "Ton plan a échoué. Annonce-le vocalement à l'utilisateur de manière concise.",
+                "context": f"L'exécution a été interrompue à cause d'erreurs : {reasons_str}"
+            })
+            if auto_res.success:
+                return auto_res
+
+        # Auto-génération d'une réponse vocale si des infos ont été récoltées mais oubliées par le planificateur
+        gathered_info = []
+        for res in self._context.tool_results:
+            if res.output and isinstance(res.output, dict):
+                for key, val in res.output.items():
+                    if key in ("result", "vision_analysis", "analysis", "search_results", "text", "content", "summary", "answer"):
+                        gathered_info.append(f"[{res.code}] {val}")
+        
+        if gathered_info and self._tools.has_tool("conversation"):
+            logger.info("🗣️ Résultats collectés mais aucune conversation planifiée : Synthèse automatique.")
+            auto_context = "=== RÉSULTATS DES ACTIONS PRÉCÉDENTES ===\n" + "\n".join(gathered_info)
+            tool = self._tools.get_tool("conversation")
+            auto_res = tool.execute({
+                "text": "Voici les résultats de ce que j'ai trouvé. Fais-en un résumé vocal direct à l'utilisateur.",
+                "context": auto_context
+            })
+            if auto_res.success:
+                return auto_res
 
         output: Dict[str, Any] = {"goal_id": goal.id, "tasks_count": len(plan.tasks)}
-        if last_task_result and hasattr(last_task_result, "output") and last_task_result.output:
-            if isinstance(last_task_result.output, dict):
-                output.update(last_task_result.output)
-            else:
-                output["result"] = str(last_task_result.output)
+        # Consolidation de tous les outputs pour ne rien perdre (ex: analyse visuelle suivie d'un kill_process)
+        for res in self._context.tool_results:
+            if res.success and res.output:
+                if isinstance(res.output, dict):
+                    for k, v in res.output.items():
+                        if k not in output or k in ("result", "vision_analysis", "analysis", "search_results", "text", "content", "summary", "answer"):
+                            output[k] = v
+                else:
+                    output["result"] = str(res.output)
 
         return ExecutionResult(
             success=success,
@@ -167,6 +228,25 @@ class ExecutionEngine:
 
         try:
             if self._tools.has_tool("conversation"):
+                # ======== INJECTION DU CONTEXTE D'EXÉCUTION ========
+                # On récupère tous les outputs pertinents des tâches précédentes
+                # (vision, web search, etc.) pour enrichir le contexte dynamiquement.
+                gathered_info = []
+                for res in self._context.tool_results:
+                    if res.output and isinstance(res.output, dict):
+                        for key, val in res.output.items():
+                            if key in ("result", "vision_analysis", "analysis", "search_results", "text", "content", "summary", "answer"):
+                                gathered_info.append(f"[{res.code}] {val}")
+                    elif res.output and isinstance(res.output, str):
+                        gathered_info.append(f"[{res.code}] {res.output}")
+
+                if gathered_info:
+                    existing_context = task.tool_params.get("context", "")
+                    injected_context = existing_context + "\n\n=== RÉSULTATS DES ACTIONS PRÉCÉDENTES ===\n" + "\n".join(gathered_info)
+                    task.tool_params["context"] = injected_context
+                    logger.info(f"Injecté {len(gathered_info)} résultat(s) dans le contexte conversationnel.")
+                # ===================================================
+
                 tool = self._tools.get_tool("conversation")
                 result = tool.execute(task.tool_params)
             else:

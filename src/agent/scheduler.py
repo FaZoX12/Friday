@@ -59,10 +59,17 @@ class Scheduler:
                 continue
 
             # Vérifier les dépendances
-            deps_satisfied = all(
-                task_map.get(dep_id, Task(id="", description="")).state == TaskState.SUCCESS
-                for dep_id in task.dependencies
-            )
+            if task.strict_dependencies:
+                deps_satisfied = all(
+                    task_map.get(dep_id, Task(id="", description="")).state == TaskState.SUCCESS
+                    for dep_id in task.dependencies
+                )
+            else:
+                terminal_states = {TaskState.SUCCESS, TaskState.FAILED, TaskState.CANCELLED, TaskState.SKIPPED}
+                deps_satisfied = all(
+                    task_map.get(dep_id, Task(id="", description="")).state in terminal_states
+                    for dep_id in task.dependencies
+                )
 
             if deps_satisfied:
                 task.state = TaskState.READY
@@ -77,6 +84,21 @@ class Scheduler:
         """Marque une tâche comme terminée."""
         task.state = TaskState.SUCCESS if success else TaskState.FAILED
         logger.info(f"Tâche {task.id} terminée: {'succès' if success else 'échec'}")
+
+    def cascade_failures(self, plan: Plan, failed_task: Task) -> None:
+        """Marque en SKIPPED toutes les tâches qui dépendent strictement d'une tâche échouée."""
+        changed = True
+        failed_or_skipped = {t.id for t in plan.tasks if t.state in (TaskState.FAILED, TaskState.SKIPPED)}
+        
+        while changed:
+            changed = False
+            for task in plan.tasks:
+                if task.state == TaskState.PENDING and task.strict_dependencies:
+                    if any(dep_id in failed_or_skipped for dep_id in task.dependencies):
+                        task.state = TaskState.SKIPPED
+                        failed_or_skipped.add(task.id)
+                        changed = True
+                        logger.info(f"Tâche {task.id} marquée SKIPPED (dépendance échouée)")
 
     def is_plan_complete(self, plan: Plan) -> bool:
         """Vérifie si toutes les tâches sont terminées."""

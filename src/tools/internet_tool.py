@@ -53,7 +53,7 @@ class InternetTool(BaseTool):
 
             logger.info(f"Recherche effectuée: {query}")
             return ExecutionResult.success_result(
-                "SEARCH_SUCCESS", "", {"results": formatted, "query": query}
+                "SEARCH_SUCCESS", "", {"search_results": formatted, "query": query}
             )
 
         except ImportError:

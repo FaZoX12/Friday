@@ -3,16 +3,29 @@
 Responsabilité unique : coordonner reconnaissance et synthèse vocale.
 L'enregistrement s'arrête quand l'utilisateur arrête de parler (VAD).
 
-CORRECTION v2.3 — latence: silence_timeout devient configurable (au lieu
-d'être figé à 1.5s en dur), pour permettre de le réduire légèrement et
-gagner en réactivité perçue.
+CORRECTION v3.0 — latence quasi-instantanée:
+Le bug critique venait de `sd.sleep(int(timeout * 1000))` qui bloquait
+le thread principal pendant ~32 secondes MÊME APRÈS que le callback audio
+ait levé `sd.CallbackStop()`. `sd.sleep()` ne sait pas que le stream est
+terminé — il attend bêtement l'expiration du timeout.
+
+Le correctif remplace `sd.sleep()` par un `threading.Event` (`_stop_event`):
+- Le callback audio signale `_stop_event.set()` juste avant de lever
+  `sd.CallbackStop()`.
+- La boucle principale fait `_stop_event.wait(timeout=0.05)` et sort
+  IMMÉDIATEMENT quand l'event est signalé.
+- Résultat: la transition "Silence détecté" → "Écoute terminée" passe
+  de ~32s à < 100ms.
+
+silence_timeout réduit à 0.8s (était 1.2s) pour une réactivité accrue.
+max_duration réduit à 15s (était 30s) — plus raisonnable pour une commande
+vocale courte.
 """
 
 import logging
-import queue
 import threading
 import time
-from typing import Callable, Optional
+from typing import Optional
 
 import numpy as np
 
@@ -26,14 +39,14 @@ class VoiceManager:
     """Gestionnaire vocal complet avec VAD (Voice Activity Detection).
 
     L'enregistrement démarre quand l'utilisateur parle
-    et s'arrête après un silence configurable (par défaut 1.2s).
+    et s'arrête après un silence configurable (par défaut 0.8s).
     """
 
     def __init__(
         self,
         stt_engine: Optional[STTEngine] = None,
         tts_engine: Optional[TTSEngine] = None,
-        silence_timeout: float = 1.2,
+        silence_timeout: float = 0.8,
     ) -> None:
         self._stt = stt_engine
         self._tts = tts_engine or TTSEngine()
@@ -44,16 +57,15 @@ class VoiceManager:
         # Paramètres VAD
         self._vad_frame_duration = 0.03  # 30ms par frame
         self._vad_threshold = 0.015  # Seuil d'amplitude (ajustable)
-        # ========== CORRECTION v2.3: configurable (était figé à 1.5) ==========
         self._silence_timeout = silence_timeout
-        self._max_duration = 30.0  # Durée max de sécurité (30s)
+        self._max_duration = 15.0  # Durée max de sécurité (15s)
         self._pre_buffer_seconds = 0.5  # Buffer avant détection voix
 
     def listen_once(self, duration: Optional[float] = None) -> Optional[Transcript]:
         """Écoute avec VAD et transcrit.
 
         L'enregistrement commence quand l'utilisateur parle
-        et s'arrête après le silence configuré (ou 30s max).
+        et s'arrête après le silence configuré (ou 15s max).
 
         Args:
             duration: Ignoré (conservé pour compatibilité API).
@@ -91,6 +103,9 @@ class VoiceManager:
     def _record_with_vad(self) -> Optional[np.ndarray]:
         """Enregistre l'audio avec détection d'activité vocale.
 
+        CORRECTION v3.0: utilise un threading.Event au lieu de sd.sleep()
+        pour une sortie quasi-instantanée dès que le silence est détecté.
+
         Returns:
             Audio numpy array ou None si pas de voix.
         """
@@ -100,14 +115,15 @@ class VoiceManager:
         pre_buffer = []
         is_speaking = False
         silence_start = None
-        start_time = time.time()
         max_samples = int(self._max_duration * self._sample_rate)
         pre_buffer_samples = int(self._pre_buffer_seconds * self._sample_rate)
         block_size = int(self._sample_rate * self._vad_frame_duration)
-        stream_stopped = False
+
+        # ========== CORRECTION v3.0: Event pour sortie instantanée ==========
+        stop_event = threading.Event()
 
         def callback(indata, frames, time_info, status):
-            nonlocal is_speaking, silence_start, stream_stopped
+            nonlocal is_speaking, silence_start
 
             if status:
                 logger.debug(f"Status audio: {status}")
@@ -135,13 +151,13 @@ class VoiceManager:
                     silence_start = time.time()
                 elif time.time() - silence_start > self._silence_timeout:
                     logger.info("🎤 Silence détecté, arrêt...")
-                    stream_stopped = True
+                    stop_event.set()  # ← Signal instantané au thread principal
                     raise sd.CallbackStop()
 
             total_samples = sum(len(b) for b in audio_buffer)
             if total_samples >= max_samples:
                 logger.warning("🎤 Durée max atteinte, arrêt forcé")
-                stream_stopped = True
+                stop_event.set()  # ← Signal instantané au thread principal
                 raise sd.CallbackStop()
 
         try:
@@ -152,8 +168,16 @@ class VoiceManager:
                 blocksize=block_size,
                 callback=callback,
             ):
-                timeout = self._max_duration + 2.0
-                sd.sleep(int(timeout * 1000))
+                # ========== CORRECTION v3.0: polling léger au lieu de sd.sleep() ==========
+                # sd.sleep() bloquait pendant ~32s même après CallbackStop.
+                # Maintenant on attend l'Event avec un timeout court en boucle.
+                deadline = time.time() + self._max_duration + 2.0
+                while not stop_event.is_set():
+                    remaining = deadline - time.time()
+                    if remaining <= 0:
+                        break
+                    # Attend au max 50ms avant de re-vérifier — sortie quasi-instantanée
+                    stop_event.wait(timeout=min(0.05, remaining))
 
         except sd.CallbackStop:
             pass

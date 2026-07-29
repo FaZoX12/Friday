@@ -43,20 +43,30 @@ KNOWN_SITES = {
     "gmail": "https://mail.google.com",
 }
 
+# Applications de messagerie connues (heuristique de repli)
+MESSAGING_APPS = {
+    "discord": "Discord",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "teams": "Microsoft Teams",
+    "signal": "Signal",
+}
+
 # Utilisé uniquement si aucun PromptLoader n'est fourni (mode dégradé).
 _FALLBACK_PLANNER_PROMPT = """Tu es le Planner de Friday V2, un agent d'automatisation Windows.
 Tu ne contrôles JAMAIS Windows directement. Tu réfléchis et tu décomposes.
 
 Règles:
 - Décompose l'objectif en tâches ATOMIQUES et SÉQUENTIELLES (une seule intention par tâche).
-- Pour ouvrir une application puis interagir dedans, prévois un délai (post_delay_seconds)
-  après le lancement pour laisser le temps à la fenêtre de s'ouvrir avant l'étape suivante.
-- IMPORTANT: pour rechercher un terme DANS un site déjà ouvert (YouTube, Amazon...),
-  utilise tool_name="browser" avec action="search_in_page" (jamais une URL Google
-  construite à la main). N'utilise action="search" (Google générique) que si aucun
-  site précis n'a été demandé.
+- IMPORTANT: Ne lance JAMAIS un navigateur web (Chrome, Edge, Firefox) via l'outil 'system'. Pour toute navigation web (ouvrir une URL, chercher), utilise EXCLUSIVEMENT l'outil 'browser'.
+- RECHERCHE WEB : Pour toute requête générale (ex: "carte du Canada", "infos"), utilise tool_name="browser" avec action="search" et query="ta recherche".
+- DÉCOMPOSITION : Pour interagir avec un site précis (ex: chercher sur YouTube ou Amazon), tu DOIS générer DEUX tâches : 1) action="open_url" vers l'URL racine, puis 2) action="search_in_page" avec le mot-clé.
+- RÈGLE DE FERMETURE: Si on te demande de fermer une appli, prévois DEUX tâches : 1) `browser` avec action="close_browser" 2) `system` avec action="kill_process".
+- CONSULTATION SILENCIEUSE: Si l'utilisateur demande de VÉRIFIER ou CONSULTER quelque chose (messages, notifications), n'utilise JAMAIS le navigateur pour chercher comment faire. Ouvre l'application locale concernée (system/launch_program), analyse l'écran (system/analyze_screen), ferme l'appli (system/kill_process), puis rapporte le résultat (conversation). EXCEPTION: pour les emails, ouvre Gmail via browser/open_url.
 - N'invente jamais d'outil qui n'est pas dans la liste autorisée.
 - Ne donne jamais de coordonnées exactes en pixels.
+- L'outil system (launch_program) prend en paramètre "name" (le nom du programme).
+- L'outil system (analyze_screen) prend en paramètre "question" (la question à poser au modèle de vision).
 - Réponds UNIQUEMENT avec un JSON valide, sans texte autour.
 """
 
@@ -113,7 +123,7 @@ class TaskPlanner:
         """Crée un plan à partir d'un objectif."""
         logger.info(f"Analyse de l'intention pour: {goal.description}")
 
-        intention = self._detect_intention(goal.description)
+        intention = self._detect_intention(goal.description, goal)
         logger.info(f"Intention détectée: {intention}")
 
         if intention == "conversation":
@@ -125,22 +135,29 @@ class TaskPlanner:
         logger.info(f"Plan créé avec {len(tasks)} tâche(s) [{intention}]")
         return plan
 
-    def _detect_intention(self, text: str) -> str:
+    def _detect_intention(self, text: str, goal: Goal = None) -> str:
         """Détecte si la demande est conversationnelle ou actionnelle."""
         text_lower = text.lower().strip()
 
+        # Si un mot clé explicite de conversation est présent
         for keyword in self.CONVERSATION_KEYWORDS:
             if keyword in text_lower:
                 has_action = any(a in text_lower for a in self.ACTION_KEYWORDS)
                 if not has_action:
                     return "conversation"
 
+        # Si un mot clé explicite d'action est présent
         for keyword in self.ACTION_KEYWORDS:
             if keyword in text_lower:
                 return "action"
 
+        # Pour les phrases très courtes (ex: "et pour WhatsApp"), on vérifie si l'historique suggère de continuer une action
         words = text_lower.split()
-        if len(words) <= 4 and not any(a in text_lower for a in self.ACTION_KEYWORDS):
+        if len(words) <= 5 and not any(a in text_lower for a in self.ACTION_KEYWORDS):
+            # Si on a de l'historique, il s'agit probablement d'un changement de contexte pour la même action (ex: "Ai-je reçu des messages ?" -> "et pour WhatsApp")
+            if goal and goal.metadata and "history" in goal.metadata and goal.metadata["history"] != "Aucun historique.":
+                logger.info("Phrase courte mais historique présent : on laisse le LLM planifier (probablement une action en cascade).")
+                return "action"
             return "conversation"
 
         return "action"
@@ -187,9 +204,13 @@ class TaskPlanner:
             base_prompt = _FALLBACK_PLANNER_PROMPT
 
         tools_desc = ", ".join(self._valid_tool_names)
+        
+        history = goal.metadata.get("history", "Aucun historique.")
 
         return (
             f"{base_prompt}\n\n"
+            f"## Historique récent de la conversation (utilise cela pour comprendre le contexte si la demande est incomplète, ex: 'et pour WhatsApp' veut dire de répéter l'action précédente sur WhatsApp)\n"
+            f"{history}\n\n"
             f"## Objectif utilisateur\n{goal.description}\n\n"
             f"## Outils autorisés (n'en utilise aucun autre)\n{tools_desc}\n\n"
             f"## Format de sortie EXACT (JSON uniquement, aucun texte autour)\n"
@@ -209,12 +230,28 @@ class TaskPlanner:
             '  "reasoning": "explication courte du plan"\n'
             "}\n"
             "\n"
-            "## Guide pour validation_timeout_seconds\n"
-            "- Lancer une application (system/launch_program): 5 à 8 secondes "
-            "(le temps qu'une fenêtre s'affiche varie beaucoup selon la machine)\n"
-            "- Ouvrir une URL (browser/open_url): 2 à 3 secondes\n"
-            "- Rechercher dans une page (browser/search_in_page): 2 secondes\n"
-            "- Clic, frappe clavier: 1 à 2 secondes (défaut raisonnable)\n"
+            "## Directives Navigation Web\n"
+            "- RECHERCHE WEB : Pour toute requête générale (ex: \"carte du Canada\"), utilise action=\"search\" avec le mot-clé. N'invente jamais d'URL Google complexe.\n"
+            "- DÉCOMPOSITION : Pour un site précis (YouTube, Amazon), génère DEUX tâches : 1) open_url vers la racine, puis 2) search_in_page.\n"
+            "- RÈGLE DE FERMETURE : Pour fermer une appli, génère DEUX tâches : 1) browser/close_browser, 2) system/kill_process.\n"
+            "\n"
+            "## Directives Consultation Silencieuse\n"
+            "- Si l'utilisateur demande de VÉRIFIER/CONSULTER/CHECKER quelque chose (messages, notifications, statut), n'utilise JAMAIS le navigateur pour chercher comment faire.\n"
+            "- Ouvre l'application locale (system/launch_program), analyse l'écran (system/analyze_screen avec une question précise), ferme l'appli (system/kill_process), puis rapporte via conversation.\n"
+            "- Messages → Discord/WhatsApp/Telegram. Emails → browser/open_url vers https://mail.google.com\n"
+            "- L'action analyze_screen prend un paramètre 'question' qui est envoyé au modèle de vision IA.\n"
+            "- NETTOYAGE OBLIGATOIRE: toute consultation DOIT se terminer par la fermeture de l'appli ouverte.\n"
+            "\n"
+            "## Directives de Fermeture de Friday\n"
+            "- Si l'utilisateur demande explicitement d'éteindre ou fermer FRIDAY l'assistant (ex: \"ferme-toi\", \"dors\", \"extinction\", \"à demain\"), utilise l'outil `system` avec action=\"shutdown_agent\".\n"
+            "\n"
+            "## Guide validation_timeout_seconds\n"
+            "- Lancer une application: 5 à 8s\n"
+            "- Analyser l'écran: 1s\n"
+            "- Tuer un processus / fermer navigateur: 1s\n"
+            "- Ouvrir une URL: 2 à 3s\n"
+            "- Recherche dans une page: 2s\n"
+            "- Clic, frappe: 1 à 2s\n"
         )
 
     def _create_llm_action_plan(self, goal: Goal) -> Optional[List[Task]]:
@@ -291,11 +328,18 @@ class TaskPlanner:
             )
             built.append(task)
 
-        for raw, task in zip(raw_tasks, built):
+        for i, (raw, task) in enumerate(zip(raw_tasks, built)):
             if task is None:
                 continue
             raw_deps = raw.get("dependencies") or []
-            task.dependencies = [id_map[d] for d in raw_deps if d in id_map]
+            task.dependencies = [id_map[str(d)] for d in raw_deps if str(d) in id_map]
+            
+            # Forcer la séquentialité stricte si aucune dépendance (sécurité)
+            if not task.dependencies and i > 0:
+                prev_task = built[i-1]
+                if prev_task:
+                    task.dependencies = [prev_task.id]
+
             if not task.dependencies:
                 task.state = TaskState.READY
 
@@ -325,7 +369,7 @@ class TaskPlanner:
                 tool_params={"action": "launch_program", "name": "Discord"},
                 dependencies=[tasks[-1].id],
                 post_delay_seconds=2.0,
-                validation_timeout_seconds=6.0,  # lancer une app peut prendre plusieurs secondes
+                validation_timeout_seconds=15.0,  # lancer une app peut prendre plusieurs secondes
             ))
 
         # ========== CORRECTION v2.2: site connu -> open_url + search_in_page ==========
@@ -368,6 +412,168 @@ class TaskPlanner:
                 description="Régler le volume",
                 tool_name="system",
                 tool_params={"action": "volume", "level": 50},
+            ))
+
+        # ========== Consultation Silencieuse (messages, notifications) ==========
+        consultation_keywords = ["vérifie", "verifie", "consulte", "check", "regarde si", "messages", "notifications"]
+        is_consultation = any(kw in description for kw in consultation_keywords)
+
+        if is_consultation:
+            # Cas spécial: emails → Gmail (web)
+            is_email = any(kw in description for kw in ["email", "mail", "courrier", "gmail"])
+
+            if is_email:
+                # Flux Gmail (web)
+                open_task = Task(
+                    id=f"task_{uuid.uuid4().hex[:6]}",
+                    description="Ouvrir Gmail",
+                    tool_name="browser",
+                    tool_params={"action": "open_url", "url": "https://mail.google.com"},
+                    post_delay_seconds=3.0,
+                    validation_timeout_seconds=8.0,
+                )
+                tasks.append(open_task)
+
+                analyze_task = Task(
+                    id=f"task_{uuid.uuid4().hex[:6]}",
+                    description="Analyser l'écran pour détecter les emails non lus",
+                    tool_name="system",
+                    tool_params={"action": "analyze_screen", "question": "Y a-t-il des emails non lus sur cette page Gmail ? Combien et de qui ?"},
+                    dependencies=[open_task.id],
+                    validation_timeout_seconds=1.0,
+                )
+                tasks.append(analyze_task)
+
+                tasks.append(Task(
+                    id=f"task_{uuid.uuid4().hex[:6]}",
+                    description="Fermer le navigateur",
+                    tool_name="browser",
+                    tool_params={"action": "close_browser"},
+                    dependencies=[analyze_task.id],
+                    validation_timeout_seconds=1.0,
+                ))
+
+                tasks.append(Task(
+                    id=f"task_{uuid.uuid4().hex[:6]}",
+                    description="Rapporter le résultat",
+                    tool_name="conversation",
+                    tool_params={"text": "Résultat de la vérification des emails", "context": "Tu viens d'analyser Gmail. Résume le nombre d'emails non lus et les expéditeurs."},
+                    dependencies=[analyze_task.id],
+                    validation_timeout_seconds=1.0,
+                    max_retries=0,
+                ))
+            else:
+                # Flux application locale (Discord, WhatsApp, etc.)
+                apps_to_check = []
+                for app_key, app_display in MESSAGING_APPS.items():
+                    if app_key in description:
+                        apps_to_check.append(app_display)
+                
+                # Si aucune application spécifique n'est demandée, on vérifie les principales (Discord, WhatsApp)
+                if not apps_to_check:
+                    apps_to_check = ["Discord", "WhatsApp", "Telegram", "Gmail"]
+
+                last_analyze_ids = []
+                
+                for app_name in apps_to_check:
+                    if app_name.lower() == "gmail":
+                        open_task = Task(
+                            id=f"task_{uuid.uuid4().hex[:6]}",
+                            description="Ouvrir Gmail",
+                            tool_name="browser",
+                            tool_params={"action": "open_url", "url": "https://mail.google.com"},
+                            post_delay_seconds=3.0,
+                            validation_timeout_seconds=15.0,
+                            dependencies=last_analyze_ids[-1:] if last_analyze_ids else [],
+                            strict_dependencies=False
+                        )
+                        close_task = Task(
+                            id=f"task_{uuid.uuid4().hex[:6]}",
+                            description="Fermer Gmail",
+                            tool_name="browser",
+                            tool_params={"action": "close_browser"},
+                            validation_timeout_seconds=1.0,
+                            strict_dependencies=False
+                        )
+                    else:
+                        open_task = Task(
+                            id=f"task_{uuid.uuid4().hex[:6]}",
+                            description=f"Ouvrir {app_name}",
+                            tool_name="system",
+                            tool_params={"action": "launch_program", "name": app_name},
+                            post_delay_seconds=3.0,
+                            validation_timeout_seconds=15.0,
+                            dependencies=last_analyze_ids[-1:] if last_analyze_ids else [],
+                            strict_dependencies=False
+                        )
+                        close_task = Task(
+                            id=f"task_{uuid.uuid4().hex[:6]}",
+                            description=f"Fermer {app_name}",
+                            tool_name="system",
+                            tool_params={"action": "kill_process", "name": app_name},
+                            validation_timeout_seconds=1.0,
+                            strict_dependencies=False
+                        )
+
+                    tasks.append(open_task)
+
+                    analyze_task = Task(
+                        id=f"task_{uuid.uuid4().hex[:6]}",
+                        description=f"Analyser l'écran de {app_name}",
+                        tool_name="system",
+                        tool_params={"action": "analyze_screen", "question": f"Y a-t-il des pastilles de messages non lus ou des notifications sur cette interface {app_name} ? Compte-les. TRÈS IMPORTANT: Ne confonds pas une liste de contacts ou d'amis en ligne avec des messages non lus. S'il n'y a pas d'indicateur visuel explicite de notification (pastille rouge, texte en gras), affirme qu'il n'y a aucun message. Vérifie aussi si on est sur un écran de connexion (QR code, login, non connecté) ou si l'application semble introuvable."},
+                        dependencies=[open_task.id],
+                        validation_timeout_seconds=1.0,
+                    )
+                    tasks.append(analyze_task)
+
+                    close_task.dependencies = [analyze_task.id]
+                    tasks.append(close_task)
+                    
+                    last_analyze_ids.append(analyze_task.id)
+
+                # Rapport global à la fin
+                apps_str = ", ".join(apps_to_check)
+                tasks.append(Task(
+                    id=f"task_{uuid.uuid4().hex[:6]}",
+                    description=f"Rapporter le résultat global pour {apps_str}",
+                    tool_name="conversation",
+                    tool_params={"text": f"Résultat de la vérification de {apps_str}", "context": f"Tu viens d'analyser {apps_str}. Résume ce que tu as trouvé de façon globale."},
+                    dependencies=last_analyze_ids,
+                    validation_timeout_seconds=1.0,
+                    max_retries=0,
+                ))
+
+        # Règle résiliente pour "ferme"
+        if "ferme" in description or "quit" in description or "stop" in description:
+            # Essayer d'extraire le nom de l'appli (très basique)
+            app_name = "chrome"
+            for word in ["chrome", "discord", "spotify", "firefox", "edge", "navigateur"]:
+                if word in description:
+                    app_name = "chrome" if word == "navigateur" else word
+                    break
+            
+            tasks.append(Task(
+                id=f"task_{uuid.uuid4().hex[:6]}",
+                description="Essayer de fermer la navigation interne de Friday",
+                tool_name="browser",
+                tool_params={"action": "close_browser"},
+            ))
+            tasks.append(Task(
+                id=f"task_{uuid.uuid4().hex[:6]}",
+                description=f"Forcer la fermeture de l'application externe {app_name}",
+                tool_name="system",
+                tool_params={"action": "kill_process", "name": app_name},
+                post_delay_seconds=1.0,
+            ))
+
+        # Règle résiliente pour fermeture explicite de l'agent
+        if any(w in description for w in ["ferme toi", "éteins toi", "dors", "fini pour aujourd'hui", "extinction"]):
+            tasks.append(Task(
+                id=f"task_{uuid.uuid4().hex[:6]}",
+                description="Arrêter l'assistant Friday",
+                tool_name="system",
+                tool_params={"action": "shutdown_agent"},
             ))
 
         if not tasks:
@@ -431,6 +637,18 @@ class TaskPlanner:
     def replan(self, plan: Plan, failed_task: Task, error: str) -> Plan:
         """Recrée un plan après l'échec d'une tâche."""
         logger.warning(f"Replanification après échec de {failed_task.id}: {error}")
-        failed_task.state = TaskState.READY
         failed_task.retry_count += 1
+        
+        # Stratégie de fallback robuste (Recovery)
+        if failed_task.tool_name == "browser" and failed_task.tool_params.get("action") == "open_url":
+            logger.warning("Fallback automatique: URL directe échouée -> bascule sur une recherche web.")
+            failed_task.tool_params = {
+                "action": "search", 
+                "query": failed_task.tool_params.get("url", failed_task.description)
+            }
+            failed_task.description = f"Recherche alternative pour: {failed_task.description}"
+            failed_task.state = TaskState.READY
+            return plan
+
+        failed_task.state = TaskState.READY
         return plan
