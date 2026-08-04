@@ -32,7 +32,10 @@ from .interfaces import Goal, Plan, Task, TaskState, LLMProvider
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_VALID_TOOLS = ["mouse", "keyboard", "browser", "internet", "system"]
+DEFAULT_VALID_TOOLS = [
+    "mouse", "keyboard", "browser", "internet", "system",
+    "ui_control", "telemetry", "diagnostic"
+]
 
 # Sites reconnus par l'heuristique de repli pour décider d'ouvrir le
 # navigateur sur ce domaine plutôt que de lancer une recherche Google.

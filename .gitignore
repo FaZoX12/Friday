@@ -1,21 +1,38 @@
-# Environnement virtuel Python
-venv/
-.venv/
-env/
-
-# Secrets et clés API (CRITIQUE)
-.env
-*.env
-
-# Logs, bases de données temporaires et captures d'écran
-logs/
-*.log
-data/
-data/screenshots/
-temp/
-
-# Cache Python et fichiers générés
-__pycache__/
+```
+# Compiled and build artifacts
 *.pyc
-*.pyo
-.pytest_cache/
+__pycache__/
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+*.class
+*.out
+
+# Dependencies
+.venv/
+venv/
+.env
+.env.local
+.env.*
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Coverage reports
+.coverage
+coverage/
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+```

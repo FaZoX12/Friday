@@ -14,8 +14,19 @@ class TelemetryTool(BaseTool):
 
     name = "telemetry"
     description = (
-        "Affiche ou masque les informations de télémétrie matérielle (CPU, GPU, RAM) directement sur le HUD. "
-        "Paramètres: mode='cpu'|'gpu'|'both'|'hide'"
+        "Affiche ou masque les informations de télémétrie matérielle (CPU, GPU, RAM) directement sur le HUD PySide6. "
+        "Cet outil lit les données système via psutil/wmi/nvidia-smi et met à jour les métadonnées du StatusProvider pour le HUD.\n\n"
+        "--- MODES DISPONIBLES ---\n"
+        "- 'cpu' : Affiche uniquement le widget CPU (usage + température) sur le HUD.\n"
+        "- 'gpu' : Affiche uniquement le widget GPU (usage + température) sur le HUD.\n"
+        "- 'both' : Affiche les deux widgets CPU et GPU simultanément.\n"
+        "- 'hide' : Masque TOUS les widgets de télémétrie du HUD.\n\n"
+        "--- EXEMPLES D'ORDRES VOCAUX TRAITÉS ---\n"
+        "- \"Affiche la température du CPU\" → mode=\"cpu\"\n"
+        "- \"Masque les stats\" → mode=\"hide\"\n"
+        "- \"Montre le GPU\" → mode=\"gpu\"\n\n"
+        "--- INTERDICTION ABSOLUE ---\n"
+        "Pour afficher/masquer la télémétrie : N'utilise JAMAIS system/launch_program (Taskmgr.exe), system/analyze_screen, ou system/kill_process. Ces widgets sont des composants PySide6 internes contrôlés via les métadonnées du StatusProvider."
     )
     risk_level = RiskLevel.LOW
 
