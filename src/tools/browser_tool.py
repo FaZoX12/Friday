@@ -130,6 +130,12 @@ class BrowserTool(BaseTool):
             return self._run_async(self._get_content_async(params))
         elif action == "close_browser":
             return self._run_async(self._close_browser_action_async(params))
+        elif action == "click":
+            return self._run_async(self._click_async(params))
+        elif action == "scroll":
+            return self._run_async(self._scroll_async(params))
+        elif action == "go_back":
+            return self._run_async(self._go_back_async(params))
         else:
             return ExecutionResult.failure_result(
                 "UNKNOWN_ACTION", "", f"Action navigateur inconnue: {action}"
@@ -378,11 +384,65 @@ class BrowserTool(BaseTool):
     async def _close_browser_action_async(self, params: Dict[str, Any]) -> ExecutionResult:
         """Action LLM pour fermer le navigateur."""
         try:
-            await self._close_async()
-            logger.info("Navigateur Playwright fermé suite à la demande de l'agent.")
+            if self._browser:
+                await self._browser.close()
+            self._browser = None
+            self._page = None
+            logger.info("Navigateur Playwright fermé suite à la demande de l'agent (fermeture rapide).")
             return ExecutionResult.success_result("BROWSER_CLOSED", "", "Navigateur fermé avec succès")
         except Exception as e:
             return ExecutionResult.failure_result("CLOSE_ERROR", "", str(e))
+
+    async def _click_async(self, params: Dict[str, Any]) -> ExecutionResult:
+        if self._page is None:
+            return ExecutionResult.failure_result("NO_PAGE", "", "Aucune page ouverte")
+        
+        text = params.get("text", "")
+        selector = params.get("selector", "")
+        
+        try:
+            if selector:
+                await self._page.locator(selector).first.click(timeout=5000)
+                target = f"sélecteur '{selector}'"
+            elif text:
+                import re
+                await self._page.get_by_text(re.compile(text, re.IGNORECASE)).first.click(timeout=5000)
+                target = f"texte '{text}'"
+            else:
+                return ExecutionResult.failure_result("MISSING_TARGET", "", "Paramètre 'text' ou 'selector' manquant pour le clic")
+            
+            try:
+                await self._page.wait_for_load_state("domcontentloaded", timeout=5000)
+            except Exception:
+                pass
+            
+            title = await self._page.title()
+            return ExecutionResult.success_result("CLICK_SUCCESS", "", {"action": "click", "target": target, "url": self._page.url, "title": title})
+        except Exception as e:
+            return ExecutionResult.failure_result("CLICK_ERROR", "", f"Erreur lors du clic sur {text or selector}: {str(e)}")
+
+    async def _scroll_async(self, params: Dict[str, Any]) -> ExecutionResult:
+        if self._page is None:
+            return ExecutionResult.failure_result("NO_PAGE", "", "Aucune page ouverte")
+        
+        try:
+            await self._page.evaluate("window.scrollBy(0, window.innerHeight * 0.8)")
+            await self._page.wait_for_timeout(1000)
+            return ExecutionResult.success_result("SCROLL_SUCCESS", "", "Page défilée vers le bas")
+        except Exception as e:
+            return ExecutionResult.failure_result("SCROLL_ERROR", "", str(e))
+
+    async def _go_back_async(self, params: Dict[str, Any]) -> ExecutionResult:
+        if self._page is None:
+            return ExecutionResult.failure_result("NO_PAGE", "", "Aucune page ouverte")
+        
+        try:
+            await self._page.go_back(wait_until="domcontentloaded", timeout=5000)
+            title = await self._page.title()
+            return ExecutionResult.success_result("GO_BACK_SUCCESS", "", {"url": self._page.url, "title": title})
+        except Exception as e:
+            return ExecutionResult.failure_result("GO_BACK_ERROR", "", str(e))
+
 
     # ========================== UTILITAIRES ==========================
 
@@ -411,7 +471,7 @@ class BrowserTool(BaseTool):
 
     def validate_params(self, params: Dict[str, Any]) -> bool:
         action = params.get("action", "")
-        valid_actions = ["open_url", "search", "search_in_page", "get_content", "close_browser"]
+        valid_actions = ["open_url", "search", "search_in_page", "get_content", "close_browser", "click", "scroll", "go_back"]
         return action in valid_actions
 
     def close(self) -> None:

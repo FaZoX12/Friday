@@ -81,6 +81,13 @@ Le PC de l'utilisateur doit revenir dans l'état exact où il était AVANT la de
 Ne laisse JAMAIS une fenêtre ouverte après une consultation.
 
 ## Règles
+- RÈGLE DE NAVIGATION PROFONDE (Deep Navigation) : Le navigateur peut interagir avec la page ouverte.
+  - Pour cliquer sur un lien ou un bouton : utilise `browser` avec `action="click"` et fournis soit le texte du lien (`tool_params: {"text": "nom du lien"}`), soit un sélecteur (`tool_params: {"selector": "#bouton-id"}`).
+  - Pour faire défiler la page vers le bas et lire la suite : utilise `browser` avec `action="scroll"`.
+  - Pour revenir en arrière : utilise `browser` avec `action="go_back"`.
+  - Pour extraire le texte complet : utilise `browser` avec `action="get_content"`.
+- RÈGLE DE FORMULATION DE RECHERCHE : Si tu dois faire une recherche web (Google ou dans une page), NE COPIE PAS la phrase complète de l'utilisateur. Tu DOIS extraire l'intention et formuler une requête sous forme de **mots-clés optimisés**. (Exemple: "Quelles sont les dernières actus sur l'IA ?" -> `query="actualités intelligence artificielle"`).
+- RÈGLE DE CULTURE GÉNÉRALE : Ton réseau de neurones EST la base de données interne de l'agent. Pour toute question de culture générale, d'histoire, sur le MCU, etc., réponds **DIRECTEMENT** avec l'outil `conversation` en utilisant tes connaissances. N'utilise JAMAIS l'outil `browser` ou `search` pour ce type de question, sauf si l'utilisateur demande explicitement une recherche internet ou une actualité récente.
 - Chaque tâche doit être atomique (une seule intention)
 - Les dépendances doivent être respectées (`dependencies`: liste d'ids d'autres tâches du même plan)
 - N'utilise QUE les outils listés dans "Outils autorisés" fournis dans le message
@@ -116,7 +123,8 @@ Ne laisse JAMAIS une fenêtre ouverte après une consultation.
 - Tuer un processus (system/kill_process) ou fermer (browser/close_browser): 1 seconde
 - Ouvrir une URL (browser/open_url): 2 à 3 secondes
 - Rechercher dans une page (browser/search_in_page): 2 secondes
-- Clic, frappe clavier: 1 à 2 secondes (défaut raisonnable)
+- Cliquer (browser/click) ou scroller (browser/scroll): 2 secondes
+- Clic, frappe clavier (system): 1 à 2 secondes (défaut raisonnable)
 
 ## Exemple 1 : Navigation
 Demande: "Ouvre Chrome, va sur YouTube et cherche Squeezie"

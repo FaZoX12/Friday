@@ -89,6 +89,11 @@ class TaskPlanner:
         "discord", "spotify", "chrome", "firefox", "edge",
         "word", "excel", "powerpoint", "notepad",
         "va sur", "visite", "ouvre le site",
+        # UI / HUD / Clavier virtuel / Télémétrie
+        "affiche", "afficher", "masque", "masquer", "cache", "cacher",
+        "montre", "montrer", "clavier virtuel", "clavier", "fiche",
+        "température", "cpu", "gpu", "stats", "télémétrie",
+        "éteins", "éteindre", "redémarre", "arrête",
     ]
 
     CONVERSATION_KEYWORDS = [
@@ -98,9 +103,13 @@ class TaskPlanner:
         "qui es-tu", "tu t'appelles comment", "présente-toi",
         "quelle heure est-il", "quel jour", "météo",
         "raconte", "explique", "définis", "qu'est-ce que",
-        "pourquoi", "comment", "quand", "où",
+        "pourquoi", "comment", "quand", "où", "qui", "quel", "quelle",
         "blague", "citation", "poème", "histoire",
         "au revoir", "à plus", "bonne nuit",
+        "parle-moi", "dis-moi", "sais-tu", "connais-tu",
+        "informatique", "mcu", "marvel", "star wars", "linux", "windows", "wpa2", "wifi", "sécurité",
+        "donne-moi plus de détails", "plus de détails", "approfondis",
+        "que sais-tu faire", "que peux-tu faire", "quelles sont tes capacités", "capacités", "compétences"
     ]
 
     def __init__(
@@ -136,31 +145,36 @@ class TaskPlanner:
         return plan
 
     def _detect_intention(self, text: str, goal: Goal = None) -> str:
-        """Détecte si la demande est conversationnelle ou actionnelle."""
+        """Détecte si la demande est conversationnelle ou actionnelle.
+        
+        CORRECTION V5 LATENCE: le défaut est maintenant 'conversation' au lieu de
+        'action'. Quand aucun mot-clé n'est trouvé, on route vers le LLM
+        conversationnel rapide (~0.5s) au lieu du planificateur LLM structuré
+        (~4-15s). Ce changement élimine le goulot principal de latence.
+        """
         text_lower = text.lower().strip()
 
-        # Si un mot clé explicite de conversation est présent
-        for keyword in self.CONVERSATION_KEYWORDS:
-            if keyword in text_lower:
-                has_action = any(a in text_lower for a in self.ACTION_KEYWORDS)
-                if not has_action:
-                    return "conversation"
-
-        # Si un mot clé explicite d'action est présent
+        # Si un mot clé explicite d'action est présent → action (priorité)
         for keyword in self.ACTION_KEYWORDS:
             if keyword in text_lower:
                 return "action"
 
-        # Pour les phrases très courtes (ex: "et pour WhatsApp"), on vérifie si l'historique suggère de continuer une action
-        words = text_lower.split()
-        if len(words) <= 5 and not any(a in text_lower for a in self.ACTION_KEYWORDS):
-            # Si on a de l'historique, il s'agit probablement d'un changement de contexte pour la même action (ex: "Ai-je reçu des messages ?" -> "et pour WhatsApp")
-            if goal and goal.metadata and "history" in goal.metadata and goal.metadata["history"] != "Aucun historique.":
-                logger.info("Phrase courte mais historique présent : on laisse le LLM planifier (probablement une action en cascade).")
-                return "action"
-            return "conversation"
+        # Si un mot clé explicite de conversation est présent → conversation
+        for keyword in self.CONVERSATION_KEYWORDS:
+            if keyword in text_lower:
+                return "conversation"
 
-        return "action"
+        # Pour les phrases courtes avec historique d'action, continuer l'action
+        words = text_lower.split()
+        if goal and goal.metadata and "history" in goal.metadata and goal.metadata["history"] != "Aucun historique.":
+            # Vérifier si l'historique contient des traces d'action
+            history_lower = goal.metadata["history"].lower()
+            if any(a in history_lower for a in ["browser", "system", "PROGRAM_LAUNCHED", "SEARCH", "screenshot"]):
+                logger.info("Historique d'action détecté : on laisse le LLM planifier.")
+                return "action"
+
+        # DÉFAUT: conversation (rapide, ~0.5s) plutôt qu'action (lent, ~4-15s)
+        return "conversation"
 
     def _create_conversation_plan(self, goal: Goal) -> List[Task]:
         """Une seule tâche: générer une réponse texte. Aucun outil physique."""
@@ -181,7 +195,50 @@ class TaskPlanner:
     # ------------------------------------------------------------------
 
     def _create_action_plan(self, goal: Goal) -> List[Task]:
-        """Essaie d'abord le LLM. Retombe sur l'heuristique sinon."""
+        """Essaie d'abord un routage rapide (Fast Routing), puis LLM, puis heuristique."""
+        
+        # --- FAST ROUTING ---
+        text_lower = goal.description.lower().strip()
+        if "volume" in text_lower or "son" in text_lower:
+            # Bypass complet du LLM pour le volume
+            level = 50
+            import re
+            match = re.search(r"(\d+)", text_lower)
+            if match:
+                level = int(match.group(1))
+            return [
+                Task(
+                    id=f"task_{uuid.uuid4().hex[:6]}",
+                    description=f"Régler le volume à {level}",
+                    tool_name="system",
+                    tool_params={"action": "volume", "level": level},
+                    state=TaskState.READY,
+                )
+            ]
+
+        # FAST ROUTING: Clavier virtuel (affiche / masque)
+        if "clavier" in text_lower:
+            if any(w in text_lower for w in ["masque", "cache", "ferme", "enlève", "retire", "désactive"]):
+                return [
+                    Task(
+                        id=f"task_{uuid.uuid4().hex[:6]}",
+                        description="Masquer le clavier virtuel",
+                        tool_name="system",
+                        tool_params={"action": "hide_keyboard"},
+                        state=TaskState.READY,
+                    )
+                ]
+            else:
+                return [
+                    Task(
+                        id=f"task_{uuid.uuid4().hex[:6]}",
+                        description="Afficher le clavier virtuel",
+                        tool_name="system",
+                        tool_params={"action": "show_keyboard"},
+                        state=TaskState.READY,
+                    )
+                ]
+            
         if self._llm is not None:
             try:
                 llm_tasks = self._create_llm_action_plan(goal)
@@ -231,7 +288,9 @@ class TaskPlanner:
             "}\n"
             "\n"
             "## Directives Navigation Web\n"
-            "- RECHERCHE WEB : Pour toute requête générale (ex: \"carte du Canada\"), utilise action=\"search\" avec le mot-clé. N'invente jamais d'URL Google complexe.\n"
+            "- RECHERCHE WEB : Formule toujours ta requête sous forme de mots-clés optimisés (ne copie pas la question entière de l'utilisateur). Utilise action=\"search\" avec la propriété query.\n"
+            "- CULTURE GÉNÉRALE : Utilise ton réseau de neurones (outil conversation) pour les questions d'histoire, du MCU, etc. Ne recherche pas sur le web sauf si demandé explicitement.\n"
+            "- NAVIGATION PROFONDE : Tu peux utiliser action=\"click\" (avec \"text\" ou \"selector\"), action=\"scroll\" ou action=\"go_back\" pour interagir avec une page ouverte.\n"
             "- DÉCOMPOSITION : Pour un site précis (YouTube, Amazon), génère DEUX tâches : 1) open_url vers la racine, puis 2) search_in_page.\n"
             "- RÈGLE DE FERMETURE : Pour fermer une appli, génère DEUX tâches : 1) browser/close_browser, 2) system/kill_process.\n"
             "\n"

@@ -44,3 +44,5 @@ numpy>=1.20
 
 # Database
 # sqlite3 (stdlib)
+nvidia-ml-py>=12.535.108
+WMI

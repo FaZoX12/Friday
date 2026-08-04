@@ -1,37 +1,31 @@
 """HUD Window - Fenetre principale J.A.R.V.I.S. (PySide6).
 
-ARCHITECTURE V7.0 - "Borderless Fullscreen Window" + Sandbox Overlay Win32
-==========================================================================
-CORRECTIF DU BUG CRITIQUE (perte de rendu OpenGL + disparition de l'app
-encapsulee au clic / touche Windows / Alt-Tab).
+ARCHITECTURE V8.0 - Corrections definitives
+============================================
+Corrections appliquees par rapport a la V7 :
 
-CHAINE CAUSALE DU BUG (V5/V6) :
-1. run() appelait showFullScreen() avec les flags WindowStaysOnTopHint | Tool.
-   Sous Windows, une fenetre Qt en etat FullScreen est geree comme une fenetre
-   WS_POPUP topmost : des qu'elle perd l'activation (touche Windows, Alt-Tab,
-   activation de Discord), le shell la MINIMISE.
-2. Cette minimisation forcee :
-   - detruit la surface native du QOpenGLWidget (resize 0x0 -> FBO detruit,
-     contexte recree -> "le cercle saute / clignote / disparait") ;
-   - CACHE AUTOMATIQUEMENT toute fenetre "owned" : Discord, liee au HUD via
-     GWLP_HWNDPARENT, est masquee avec son owner -> "Discord disparait".
-3. WA_TranslucentBackground sur le top-level forcait une layered window
-   (WS_EX_LAYERED) dont la surface de composition DWM est invalidee a chaque
-   bascule d'activation d'une app GPU (Chromium/Electron) -> flashs noirs.
-4. Le timer de sync (100 ms) envoyait SWP_FRAMECHANGED en continu ->
-   WM_NCCALCSIZE a 10 Hz sur la fenetre Chromium -> glitches.
+1. PROTOTYPES CTYPES STRICTS :
+   Toutes les fonctions Win32 (SetWindowLongW, GetWindowLongW, SetWindowPos,
+   ShowWindow, GetWindowRect, etc.) ont des argtypes/restype explicites.
+   La fonction _as_long() convertit les masques 32-bit unsigned (ex WS_POPUP
+   = 0x80000000) en int C signe sans debordement.
 
-SOLUTION V7 :
-- Fenetre NORMALE (Qt.Window | FramelessWindowHint), NI fullscreen, NI topmost,
-  NI Tool, couvrant exactement screen().geometry() : technique "Borderless
-  Fullscreen Window" des moteurs de jeu modernes. Le DWM compose en continu,
-  le swapchain OpenGL n'est JAMAIS suspendu, la perte de focus est inoffensive.
-- Sandbox = fenetre externe TOP-LEVEL "owned" (GWLP_HWNDPARENT), jamais child :
-  l'app Electron garde son message loop et sa surface GPU.
-- Conversion DPI auto-calibree : GetClientRect (pixels physiques) / width() Qt
-  -> correct quel que soit le mode High-DPI de Qt.
-- Re-resolution automatique du HWND par PID (splash screen Electron).
-- Gardes anti-minimisation (changeEvent + nativeEvent SC_MINIMIZE).
+2. PLUS JAMAIS WS_POPUP :
+   On retire uniquement WS_CAPTION, WS_THICKFRAME, etc. On ne force plus
+   WS_POPUP qui causait un debordement signe 32-bit silencieux sous Python
+   3.14 avec ctypes, detruisant le style complet de la fenetre.
+
+3. GEOMETRIE REELLE (GetWindowRect) :
+   Le timer de sync lit desormais la position/taille REELLE de la fenetre
+   externe via GetWindowRect et ne la repositionne que si elle a derive.
+   Corrige le probleme de Discord qui se remet en plein ecran au focus.
+
+4. WM_MOUSEACTIVATE -> MA_NOACTIVATE :
+   Intercepte dans nativeEvent pour que cliquer sur le fond du HUD ne
+   vole jamais le focus a l'application encapsulee.
+
+5. Fenetre NORMALE borderless (identique a V7) :
+   Qt.Window | FramelessWindowHint, couvrant screen().geometry().
 """
 
 import ctypes
@@ -51,10 +45,13 @@ from . import hud_styles as S
 from .particle_sphere import ParticleSphere
 from .audio_analyzer import AudioAnalyzer
 from .jarvis_clock import JarvisClock
+from .virtual_keyboard import VirtualKeyboard
+from .telemetry_widget import TelemetryWidget
 
 from ..core.status import StatusProvider
 
 logger = logging.getLogger(__name__)
+
 
 # ========================== CONSTANTES WIN32 ==========================
 GWL_STYLE          = -16
@@ -84,40 +81,110 @@ SWP_FRAMECHANGED   = 0x0020
 SWP_SHOWWINDOW     = 0x0040
 
 WM_SYSCOMMAND      = 0x0112
+WM_MOUSEACTIVATE   = 0x0021
 SC_MINIMIZE        = 0xF020
+MA_NOACTIVATE      = 3
 
 DWMWA_TRANSITIONS_FORCEDISABLED = 3
 
-# ---- Helpers Win32 (prototypes ctypes definis UNE fois, restype 64-bit safe) ----
-# SetWindowLongW est 32-bit : utiliser pour GWLP_HWNDPARENT TRONQUERAIT le
-# handle 64-bit de l'owner (bug silencieux de la V6).
+
+# ========================== HELPERS WIN32 ==========================
+
+def _as_long(val: int) -> int:
+    """Convertit un masque 32-bit unsigned en C signed long.
+
+    Python 3 represente les entiers en precision arbitraire. Quand on passe
+    une valeur >= 0x80000000 a ctypes via SetWindowLongW (qui attend un
+    c_long, i.e. un int32 SIGNE), ctypes leve OverflowError ou tronque
+    silencieusement. Cette fonction effectue le wrapping explicite.
+    """
+    val = val & 0xFFFFFFFF
+    if val >= 0x80000000:
+        val -= 0x100000000
+    return val
+
+
+# --- Prototypes SetWindowLongPtr (64-bit safe pour GWLP_HWNDPARENT) ---
 try:
     _SetWindowLongPtr = ctypes.windll.user32.SetWindowLongPtrW
     _GetWindowLongPtr = ctypes.windll.user32.GetWindowLongPtrW
-except AttributeError:  # Python 32 bits (fallback)
+except AttributeError:
     _SetWindowLongPtr = ctypes.windll.user32.SetWindowLongW
     _GetWindowLongPtr = ctypes.windll.user32.GetWindowLongW
 
-_SetWindowLongPtr.argtypes = [wintypes.HWND, ctypes.c_int, wintypes.HWND]
+_SetWindowLongPtr.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_longlong]
+_SetWindowLongPtr.restype  = ctypes.c_longlong
 _GetWindowLongPtr.argtypes = [wintypes.HWND, ctypes.c_int]
-_GetWindowLongPtr.restype  = wintypes.HWND  # evite la troncature 64-bit
+_GetWindowLongPtr.restype  = ctypes.c_longlong
 
+# --- Prototypes stricts pour les fonctions 32-bit standard ---
+_user32 = ctypes.windll.user32
 
-def _u32():
-    return ctypes.windll.user32
+_SetWindowLong = _user32.SetWindowLongW
+_SetWindowLong.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_long]
+_SetWindowLong.restype  = ctypes.c_long
+
+_GetWindowLong = _user32.GetWindowLongW
+_GetWindowLong.argtypes = [wintypes.HWND, ctypes.c_int]
+_GetWindowLong.restype  = ctypes.c_long
+
+_SetWindowPos = _user32.SetWindowPos
+_SetWindowPos.argtypes = [
+    wintypes.HWND,   # hWnd
+    wintypes.HWND,   # hWndInsertAfter
+    ctypes.c_int,    # X
+    ctypes.c_int,    # Y
+    ctypes.c_int,    # cx
+    ctypes.c_int,    # cy
+    wintypes.UINT,   # uFlags
+]
+_SetWindowPos.restype = wintypes.BOOL
+
+_ShowWindow = _user32.ShowWindow
+_ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+_ShowWindow.restype  = wintypes.BOOL
+
+_IsWindow = _user32.IsWindow
+_IsWindow.argtypes = [wintypes.HWND]
+_IsWindow.restype  = wintypes.BOOL
+
+_IsWindowVisible = _user32.IsWindowVisible
+_IsWindowVisible.argtypes = [wintypes.HWND]
+_IsWindowVisible.restype  = wintypes.BOOL
+
+_IsIconic = _user32.IsIconic
+_IsIconic.argtypes = [wintypes.HWND]
+_IsIconic.restype  = wintypes.BOOL
+
+_GetWindowRect = _user32.GetWindowRect
+_GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
+_GetWindowRect.restype  = wintypes.BOOL
+
+_GetClientRect = _user32.GetClientRect
+_GetClientRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
+_GetClientRect.restype  = wintypes.BOOL
+
+_ClientToScreen = _user32.ClientToScreen
+_ClientToScreen.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.POINT)]
+_ClientToScreen.restype  = wintypes.BOOL
+
+_GetWindowTextLengthW = _user32.GetWindowTextLengthW
+_GetWindowTextLengthW.argtypes = [wintypes.HWND]
+_GetWindowTextLengthW.restype  = ctypes.c_int
+
+_GetWindowThreadProcessId = _user32.GetWindowThreadProcessId
+_GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+_GetWindowThreadProcessId.restype  = wintypes.DWORD
+
+_EnumWindows = _user32.EnumWindows
+_EnumWindowsProc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 
 
 # ============================================================
 #  WIDGET CENTRAL : fond noir OPAQUE + bordures neon
 # ============================================================
 class _NeonCentralWidget(QWidget):
-    """Fond noir opaque + bordures neon pulsantes.
-
-    Remplace WA_TranslucentBackground (qui forcait WS_EX_LAYERED et
-    destabilisait la composition DWM du QOpenGLWidget a chaque perte de focus).
-    NB : dans l'ancienne version, le paintEvent du QMainWindow etait de toute
-    facon INVISIBLE (recouvert par le centralWidget opaque).
-    """
+    """Fond noir opaque + bordures neon pulsantes."""
 
     def __init__(self, parent: QWidget = None) -> None:
         super().__init__(parent)
@@ -127,10 +194,8 @@ class _NeonCentralWidget(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
 
-        # Fond noir OPAQUE (plus de layered window, on peint nous-memes)
         painter.fillRect(self.rect(), QColor(S.BG_BLACK))
 
-        # Bordures neon pulsantes
         current_alpha = int(50 + 40 * math.sin(self.glow_phase))
         color = QColor(S.CYAN_NEON)
         for i in range(1, 5):
@@ -151,14 +216,17 @@ class SandboxContainer(QWidget):
     """Conteneur stylise (bordures HUD bleues) pilotant la fenetre overlay.
 
     L'application externe (Discord/Electron) reste une fenetre TOP-LEVEL
-    autonome : son message loop Chromium et sa surface GPU DirectComposition
-    restent sous son controle exclusif. Elle est simplement :
-      - "owned" par le HUD (GWLP_HWNDPARENT) -> z-order garanti au-dessus
-        du HUD + suivi automatique minimisation/restauration ;
+    autonome. Elle est simplement :
+      - "owned" par le HUD (GWLP_HWNDPARENT) -> z-order garanti ;
       - repositionnee/redimensionnee en surimpression du container Qt.
+
+    DIFFERENCES V8 vs V7 :
+      - Pas de WS_POPUP force (evite le debordement ctypes).
+      - Geometrie comparee via GetWindowRect reel.
+      - Prototypes ctypes stricts partout.
     """
 
-    SYNC_INTERVAL_MS = 500   # filet de securite (le repositionnement est pilote par les events Qt)
+    SYNC_INTERVAL_MS = 500
     INNER_MARGIN = 12
 
     def __init__(self, parent: QWidget = None) -> None:
@@ -167,7 +235,6 @@ class SandboxContainer(QWidget):
         self._watch_pid: Optional[int] = None
         self._original_style: Optional[int] = None
         self._original_exstyle: Optional[int] = None
-        self._last_rect: Optional[Tuple[int, int, int, int]] = None
 
         self.setStyleSheet("background: transparent;")
         self.setFocusPolicy(Qt.NoFocus)
@@ -236,90 +303,78 @@ class SandboxContainer(QWidget):
 
     def embed(self, hwnd: int) -> bool:
         """Ancre la fenetre Win32 `hwnd` en overlay owned (sans reparenting)."""
-        user32 = _u32()
         try:
-            if not user32.IsWindow(hwnd):
+            if not _IsWindow(hwnd):
                 logger.error(f"Sandbox: HWND {hwnd} invalide.")
                 return False
 
             self.release()
 
-            logger.info(f"Sandbox V7 (Overlay owned): ancrage de HWND {hwnd}")
+            logger.info(f"Sandbox V8 (Overlay owned): ancrage de HWND {hwnd}")
 
             self._embedded_hwnd = hwnd
             self._watch_pid = self._pid_of(hwnd)
-            self._original_style = user32.GetWindowLongW(hwnd, GWL_STYLE)
-            self._original_exstyle = user32.GetWindowLongW(hwnd, GWL_EXSTYLE)
+            self._original_style = _GetWindowLong(hwnd, GWL_STYLE)
+            self._original_exstyle = _GetWindowLong(hwnd, GWL_EXSTYLE)
 
-            if user32.IsIconic(hwnd):
-                user32.ShowWindow(hwnd, SW_RESTORE)
+            if _IsIconic(hwnd):
+                _ShowWindow(hwnd, SW_RESTORE)
 
-            # 1. Styles : fenetre POPUP autonome (top-level), sans caption.
-            #    JAMAIS WS_CHILD / SetParent : Chromium garde son message loop
-            #    et sa swapchain -> plus de conflit GPU au clic.
-            new_style = (
-                self._original_style
-                & ~WS_CAPTION & ~WS_THICKFRAME & ~WS_SYSMENU
-                & ~WS_MINIMIZEBOX & ~WS_MAXIMIZEBOX
-            ) | WS_POPUP | WS_VISIBLE | WS_CLIPSIBLINGS
-            user32.SetWindowLongW(hwnd, GWL_STYLE, new_style)
+            # 1. Styles : retirer les decorations SANS forcer WS_POPUP.
+            #    On masque via _as_long() pour eviter le debordement 32-bit.
+            strip_mask = WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX
+            new_style = (self._original_style & ~strip_mask) | WS_VISIBLE | WS_CLIPSIBLINGS
+            _SetWindowLong(hwnd, GWL_STYLE, _as_long(new_style))
 
-            # Masquee de la barre des taches (illusion d'integration).
-            # Trade-off : elle disparait aussi d'Alt-Tab. Remettre
-            # WS_EX_APPWINDOW si vous la voulez Alt-Tabbable.
+            # Masquer de la barre des taches
             new_exstyle = self._original_exstyle & ~WS_EX_APPWINDOW
-            user32.SetWindowLongW(hwnd, GWL_EXSTYLE, new_exstyle)
+            _SetWindowLong(hwnd, GWL_EXSTYLE, _as_long(new_exstyle))
 
-            # 2. Owner = HUD : z-order garanti au-dessus du HUD, et la fenetre
-            #    suit automatiquement la minimisation/restauration de son owner.
+            # 2. Owner = HUD
             self._ensure_owner()
 
-            # 3. Placement initial (FRAMECHANGED une SEULE fois, pour appliquer
-            #    le changement de style - plus JAMAIS repete ensuite).
-            self._last_rect = None
+            # 3. Placement initial (FRAMECHANGED UNE SEULE fois)
             self._fit_hwnd_to_container(extra_flags=SWP_FRAMECHANGED | SWP_SHOWWINDOW)
 
-            # 4. Affichage SANS activation : ne vole jamais le focus.
-            user32.ShowWindow(hwnd, SW_SHOWNOACTIVATE)
+            # 4. Affichage SANS activation
+            _ShowWindow(hwnd, SW_SHOWNOACTIVATE)
 
             self.update()
-            logger.info("Sandbox V7: application ancree avec succes (overlay owned).")
+            logger.info("Sandbox V8: application ancree avec succes (overlay owned).")
             return True
 
         except Exception as e:
-            logger.error(f"Sandbox V7: exception durant embed(): {e}")
+            logger.error(f"Sandbox V8: exception durant embed(): {e}")
             self.release()
             return False
 
     def release(self) -> None:
         """Libere la fenetre encapsulee et restaure son etat autonome."""
-        self._watch_pid = None   # coupe aussi la re-resolution par PID
+        self._watch_pid = None
         hwnd = self._embedded_hwnd
         self._embedded_hwnd = None
-        self._last_rect = None
 
         if hwnd is None:
             return
 
         logger.info(f"Sandbox: liberation de HWND {hwnd}")
-        user32 = _u32()
         try:
-            if user32.IsWindow(hwnd):
+            if _IsWindow(hwnd):
                 # Detacher l'owner AVANT de restaurer les styles
                 try:
                     _SetWindowLongPtr(hwnd, GWLP_HWNDPARENT, 0)
                 except Exception:
                     pass
                 if self._original_style is not None:
-                    user32.SetWindowLongW(hwnd, GWL_STYLE, self._original_style)
+                    _SetWindowLong(hwnd, GWL_STYLE, _as_long(self._original_style))
                 if self._original_exstyle is not None:
-                    user32.SetWindowLongW(hwnd, GWL_EXSTYLE, self._original_exstyle)
-                user32.SetWindowPos(
+                    _SetWindowLong(hwnd, GWL_EXSTYLE, _as_long(self._original_exstyle))
+                _SetWindowPos(
                     hwnd, 0, 0, 100, 800, 600,
                     SWP_FRAMECHANGED | SWP_NOZORDER | SWP_NOACTIVATE,
                 )
-                if user32.IsIconic(hwnd):
-                    user32.ShowWindow(hwnd, SW_RESTORE)
+                if _IsIconic(hwnd):
+                    _ShowWindow(hwnd, SW_RESTORE)
         except Exception as e:
             logger.error(f"Sandbox: erreur release(): {e}")
         finally:
@@ -335,42 +390,24 @@ class SandboxContainer(QWidget):
     # ------------------------- POSITIONNEMENT -------------------------
 
     def _client_origin_and_scale(self) -> Tuple[int, int, float]:
-        """Retourne (origine_client_X, origine_client_Y, facteur Qt -> pixels).
-
-        METHODE AUTO-CALIBREE (correctif du bug V6 "mapToGlobal / fenetre
-        invisible") : on compare la zone cliente Win32 du HUD (PIXELS
-        PHYSIQUES) avec sa largeur Qt (unites LOGIQUES). Le ratio est exact
-        quel que soit le mode High-DPI de Qt6 (QT_ENABLE_HIGHDPI_SCALING=0
-        ou 1), contrairement a devicePixelRatioF() dont la valeur depend
-        du mode actif.
-        """
+        """Retourne (origine_client_X, origine_client_Y, facteur Qt -> pixels)."""
         try:
             hud = self.window()
             hwnd = int(hud.winId())
-            user32 = _u32()
             pt = wintypes.POINT(0, 0)
-            user32.ClientToScreen(wintypes.HWND(hwnd), ctypes.byref(pt))
+            _ClientToScreen(wintypes.HWND(hwnd), ctypes.byref(pt))
             rc = wintypes.RECT()
-            user32.GetClientRect(wintypes.HWND(hwnd), ctypes.byref(rc))
+            _GetClientRect(wintypes.HWND(hwnd), ctypes.byref(rc))
             phys_w = max(1, rc.right - rc.left)
             qt_w = max(1, hud.width())
             return pt.x, pt.y, phys_w / qt_w
         except Exception:
-            # Fallback : origine Qt globale + DPR natif (mode standard Qt6)
             gp = self.window().mapToGlobal(QPoint(0, 0))
             return gp.x(), gp.y(), float(self.devicePixelRatioF())
 
-    def _fit_hwnd_to_container(self, extra_flags: int = 0) -> None:
-        """Aligne la fenetre native sur le container Qt (coords ecran PHYSIQUES)."""
-        hwnd = self._embedded_hwnd
-        if not hwnd:
-            return
-        user32 = _u32()
-        if not user32.IsWindow(hwnd):
-            return
-
+    def _desired_rect(self) -> Tuple[int, int, int, int]:
+        """Calcule le rectangle desire (gx, gy, gw, gh) en pixels ecran."""
         m = self.INNER_MARGIN
-        # Position du container dans la zone cliente Qt de la fenetre
         pos_in_window = self.mapTo(self.window(), QPoint(0, 0))
         ox, oy, scale = self._client_origin_and_scale()
 
@@ -378,18 +415,35 @@ class SandboxContainer(QWidget):
         gy = int(round(oy + (pos_in_window.y() + m) * scale))
         gw = int(round(max(0, self.width() - 2 * m) * scale))
         gh = int(round(max(0, self.height() - 2 * m) * scale))
+        return (gx, gy, gw, gh)
 
-        rect = (gx, gy, gw, gh)
-        if rect == self._last_rect and not extra_flags:
-            return  # rien n'a bouge -> aucun appel Win32, zero perturbation
-        self._last_rect = rect
+    def _actual_rect(self, hwnd: int) -> Tuple[int, int, int, int]:
+        """Lit la position/taille REELLE de la fenetre via GetWindowRect."""
+        rc = wintypes.RECT()
+        _GetWindowRect(hwnd, ctypes.byref(rc))
+        return (rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top)
 
-        # SWP_NOZORDER  : le z-order est deja garanti par la relation owner/owned.
-        # SWP_NOACTIVATE: ne JAMAIS activer la fenetre depuis ici.
-        # SWP_FRAMECHANGED n'est passe qu'a l'embed initial (jamais en sync
-        # periodique : evite le spam WM_NCCALCSIZE sur Chromium).
-        user32.SetWindowPos(hwnd, 0, gx, gy, gw, gh,
-                            SWP_NOZORDER | SWP_NOACTIVATE | extra_flags)
+    def _fit_hwnd_to_container(self, extra_flags: int = 0) -> None:
+        """Aligne la fenetre native sur le container Qt."""
+        hwnd = self._embedded_hwnd
+        if not hwnd:
+            return
+        if not _IsWindow(hwnd):
+            return
+
+        desired = self._desired_rect()
+        gx, gy, gw, gh = desired
+
+        # Ne repositionner que si la fenetre a derive OU si extra_flags est set
+        if not extra_flags:
+            actual = self._actual_rect(hwnd)
+            # Tolerance de 2px pour eviter le micro-jitter
+            if (abs(actual[0] - gx) <= 2 and abs(actual[1] - gy) <= 2 and
+                    abs(actual[2] - gw) <= 2 and abs(actual[3] - gh) <= 2):
+                return
+
+        _SetWindowPos(hwnd, 0, gx, gy, gw, gh,
+                      SWP_NOZORDER | SWP_NOACTIVATE | extra_flags)
 
     def _ensure_owner(self) -> None:
         """Garantit que l'owner Win32 de la fenetre est bien le HWND du HUD."""
@@ -404,27 +458,22 @@ class SandboxContainer(QWidget):
             logger.debug(f"Sandbox: owner sync: {e}")
 
     def _sync_hwnd_geometry(self) -> None:
-        """Filet de securite periodique (500 ms, sans FRAMECHANGED)."""
-        user32 = _u32()
-
+        """Filet de securite periodique (500 ms)."""
         # 1. HWND courant toujours valide ?
-        if self._embedded_hwnd is not None and user32.IsWindow(self._embedded_hwnd):
-            # Restauration anti-minimisation (Win+D, erreur shell...)
-            if user32.IsIconic(self._embedded_hwnd):
+        if self._embedded_hwnd is not None and _IsWindow(self._embedded_hwnd):
+            if _IsIconic(self._embedded_hwnd):
                 logger.info("Sandbox: fenetre minimisee detectee -> restauration")
-                user32.ShowWindow(self._embedded_hwnd, SW_RESTORE)
+                _ShowWindow(self._embedded_hwnd, SW_RESTORE)
             self._ensure_owner()
             self._fit_hwnd_to_container()
             return
 
-        # 2. HWND perdu : les apps Electron (Discord) DETRUISENT et RECREENT
-        #    leur fenetre principale apres le splash screen -> re-resolution par PID.
+        # 2. HWND perdu : re-resolution par PID (splash screen Electron)
         if self._embedded_hwnd is not None:
             logger.warning("Sandbox: HWND encapsule detruit - re-resolution par PID...")
             self._embedded_hwnd = None
             self._original_style = None
             self._original_exstyle = None
-            self._last_rect = None
 
         if self._watch_pid:
             new_hwnd = self._find_window_by_pid(self._watch_pid)
@@ -437,24 +486,22 @@ class SandboxContainer(QWidget):
     @staticmethod
     def _pid_of(hwnd: int) -> int:
         pid = wintypes.DWORD()
-        _u32().GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        _GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
         return pid.value
 
     @staticmethod
     def _find_window_by_pid(pid: int) -> Optional[int]:
-        """Retrouve la plus grande fenetre visible avec titre d'un PID donne."""
-        user32 = _u32()
+        """Retrouve la plus grande fenetre visible d'un PID donne."""
         best = {"hwnd": None, "area": 0}
-        EnumProc = ctypes.WINFUNCTYPE(ctypes.c_bool, wintypes.HWND, wintypes.LPARAM)
 
         def _cb(h, lp):
             try:
-                if user32.IsWindowVisible(h) and user32.GetWindowTextLengthW(h) > 0:
+                if _IsWindowVisible(h) and _GetWindowTextLengthW(h) > 0:
                     p = wintypes.DWORD()
-                    user32.GetWindowThreadProcessId(h, ctypes.byref(p))
+                    _GetWindowThreadProcessId(h, ctypes.byref(p))
                     if p.value == pid:
                         r = wintypes.RECT()
-                        user32.GetWindowRect(h, ctypes.byref(r))
+                        _GetWindowRect(h, ctypes.byref(r))
                         area = max(0, r.right - r.left) * max(0, r.bottom - r.top)
                         if area > best["area"]:
                             best["area"] = area
@@ -463,7 +510,7 @@ class SandboxContainer(QWidget):
                 pass
             return True
 
-        user32.EnumWindows(EnumProc(_cb), 0)
+        _EnumWindows(_EnumWindowsProc(_cb), 0)
         return best["hwnd"]
 
     # ------------------------- EVENTS QT -------------------------
@@ -485,9 +532,10 @@ class SandboxContainer(QWidget):
 #  HUDWINDOW PRINCIPALE
 # ============================================================
 class HUDWindow(QMainWindow):
-    """Fenetre graphique principale J.A.R.V.I.S. (PySide6) - V7.0."""
+    """Fenêtre transparente HUD (PySide6) avec QOpenGLWidget."""
 
     _schedule_signal = Signal(object)
+    text_submitted = Signal(str)
 
     def __init__(
         self,
@@ -518,30 +566,18 @@ class HUDWindow(QMainWindow):
         self.setWindowTitle(title)
 
         # ================================================================
-        # FLAGS FENETRE - POINT CRITIQUE DU CORRECTIF
+        # FLAGS FENETRE
         # ================================================================
         # Fenetre NORMALE borderless : NI Qt.WindowFullScreen, NI
         # WindowStaysOnTopHint, NI Qt.Tool.
-        # -> Le shell Windows ne la minimise JAMAIS a la perte d'activation.
-        # -> Le QOpenGLWidget n'est jamais detruit/redimensionne a 0x0.
-        # -> Discord (owned) n'est jamais cachee avec un owner minimise.
         self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint)
 
-        # Le clic sur le fond du HUD ne vole pas le focus clavier a Discord.
-        # (L'activation explicite reste possible via Alt-Tab -> raccourci Echap.)
         self.setAttribute(Qt.WA_ShowWithoutActivating, True)
-
-        # INTERDIT DESORMAIS : Qt.WA_TranslucentBackground sur le top-level
-        # (forcait WS_EX_LAYERED -> invalidation DWM -> flashs noirs OpenGL).
-        # Le fond noir est peint en opaque par _NeonCentralWidget.
-
         self.setFocusPolicy(Qt.NoFocus)
 
-        # Autoriser (True) ou refuser (False) la minimisation du HUD
-        # (Win+D / "Afficher le bureau"). False = HUD persistant.
         self._allow_minimize = False
 
-        # Raccourci Echap (actif quand Friday est la fenetre active, ex. via Alt-Tab)
+        # Raccourci Echap
         self.shortcut_quit = QShortcut(QKeySequence("Escape"), self)
         self.shortcut_quit.setContext(Qt.ApplicationShortcut)
         self.shortcut_quit.activated.connect(self.stop)
@@ -549,6 +585,8 @@ class HUDWindow(QMainWindow):
         # Etat
         self._current_hud_pos = "center"
         self._anim: Optional[QPropertyAnimation] = None
+        self._keyboard_anim: Optional[QPropertyAnimation] = None
+        self._hud_scale_anim: Optional[QPropertyAnimation] = None
         self._sandbox: Optional[SandboxContainer] = None
 
         self._build_ui()
@@ -564,6 +602,9 @@ class HUDWindow(QMainWindow):
 
         self._current_state = "idle"
         self._schedule_signal.connect(self._execute_scheduled)
+        
+        # Connecter l'appui sur Entrée du clavier
+        self.virtual_keyboard.enter_pressed.connect(self._on_keyboard_enter)
 
     # ========================== BUILD UI ==========================
 
@@ -572,9 +613,8 @@ class HUDWindow(QMainWindow):
         self._central = _NeonCentralWidget(self)
         self.setCentralWidget(self._central)
 
-        # HUD Container (Cercle + Horloge) - positionne en absolu
         self.hud_container = QWidget(self._central)
-        self.hud_container.setFixedSize(400, 520)
+        self.hud_container.setGeometry(0, 0, 400, 520)
         self.hud_container.setStyleSheet("background: transparent;")
 
         hud_layout = QVBoxLayout(self.hud_container)
@@ -582,33 +622,47 @@ class HUDWindow(QMainWindow):
         hud_layout.setSpacing(12)
 
         self.particle_sphere = ParticleSphere(self.hud_container)
-        self.particle_sphere.setFixedSize(400, 400)
-        hud_layout.addWidget(self.particle_sphere)
+        # On ne fixe PLUS la taille (ni minimum, ni maximum)
+        # On supprime l'alignement pour que le QOpenGLWidget s'étende et remplisse tout l'espace alloué par le layout
+        hud_layout.addWidget(self.particle_sphere, stretch=1)
 
         self.clock = JarvisClock(self.hud_container)
-        hud_layout.addWidget(self.clock)
+        hud_layout.addWidget(self.clock, alignment=Qt.AlignHCenter)
+        
+        # Tailles nominales (utilisées comme référence pour le scale)
+        self._hud_nominal_w = 400
+        self._hud_nominal_h = 520
+        self._sphere_nominal = 400
+        
+        # Clavier Virtuel Holographique
+        self.virtual_keyboard = VirtualKeyboard(self._central)
+        self.virtual_keyboard.hide()
+        self._keyboard_visible = False
+        
+        # Widget Télémétrie
+        self.telemetry_widget = TelemetryWidget(self._central)
+        self.telemetry_widget.hide()
+        self._telemetry_visible = False
 
     # ========================== GEOMETRIE ==========================
 
     def _cover_entire_screen(self) -> None:
-        """Couvre exactement la geometrie de l'ecran SANS passer en FullScreen.
-
-        C'est LA correction cle : une fenetre normale borderless aux dimensions
-        de l'ecran ne subit aucune transition d'etat a la perte de focus,
-        contrairement a showFullScreen() (minimisee par le shell a la
-        desactivation). screen.geometry() inclut la barre des taches ;
-        utiliser availableGeometry() si vous voulez la laisser visible.
-        """
+        """Couvre exactement la geometrie de l'ecran SANS passer en FullScreen."""
         screen = self._app.primaryScreen()
         if screen is not None:
             self.setGeometry(screen.geometry())
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
-        # NB : le QMainWindow redimensionne deja son centralWidget.
 
         if self._sandbox is not None:
             self._sandbox.setGeometry(self._sandbox_rect())
+            
+        if self._keyboard_visible:
+            self._update_keyboard_geometry(True)
+            
+        if self._telemetry_visible:
+            pass
 
         if not hasattr(self, "_initial_centered"):
             self._initial_centered = True
@@ -619,8 +673,8 @@ class HUDWindow(QMainWindow):
     def _hud_target_rect(self, position: str) -> QRect:
         w = self._central.width()
         h = self._central.height()
-        hw = self.hud_container.width()
-        hh = self.hud_container.height()
+        hw = self._hud_nominal_w
+        hh = self._hud_nominal_h
         margin = 30
 
         if position == "center":
@@ -636,7 +690,7 @@ class HUDWindow(QMainWindow):
         return QRect((w - hw) // 2, (h - hh) // 2, hw, hh)
 
     def _sandbox_rect(self) -> QRect:
-        """Zone centrale pour la sandbox (laisse le HUD cercle en bas-droite)."""
+        """Zone centrale pour la sandbox."""
         w = self._central.width()
         h = self._central.height()
 
@@ -652,6 +706,9 @@ class HUDWindow(QMainWindow):
 
     def move_hud(self, position: str = "center", duration: int = 700) -> None:
         """Deplace le hud_container avec animation fluide."""
+        if self._keyboard_visible:
+            return  # On bloque les mouvements automatiques si le clavier est ouvert
+            
         self._current_hud_pos = position
         target = self._hud_target_rect(position)
 
@@ -669,20 +726,130 @@ class HUDWindow(QMainWindow):
 
         self.hud_container.raise_()
 
+    # ========================== GESTION DU CLAVIER ==========================
+    
+    @Slot()
+    def show_keyboard(self) -> None:
+        """Affiche le clavier virtuel et réduit la taille du HUD principal."""
+        if self._keyboard_visible:
+            return
+            
+        self._keyboard_visible = True
+        self.virtual_keyboard.clear_text()
+        self.virtual_keyboard.show()
+        self.virtual_keyboard.raise_()
+        
+        w = self._central.width()
+        h = self._central.height()
+        
+        # Clavier occupe les ~45% bas de l'écran
+        kb_h = int(h * 0.45)
+        kb_target = QRect(0, h - kb_h, w, kb_h)
+        kb_start = QRect(0, h, w, kb_h)  # hors écran
+        
+        self.virtual_keyboard.setGeometry(kb_start)
+        
+        if self._keyboard_anim:
+            self._keyboard_anim.stop()
+        self._keyboard_anim = QPropertyAnimation(self.virtual_keyboard, b"geometry")
+        self._keyboard_anim.setDuration(600)
+        self._keyboard_anim.setStartValue(kb_start)
+        self._keyboard_anim.setEndValue(kb_target)
+        self._keyboard_anim.setEasingCurve(QEasingCurve.OutCubic)
+        self._keyboard_anim.start()
+        
+        # Animation du HUD : DÉPLACER sans REDIMENSIONNER (préserve les proportions de la sphère)
+        hud_start = self.hud_container.geometry()
+        
+        # Zone disponible au-dessus du clavier
+        available_top = h - kb_h - 20  # 20px de marge basse
+        
+        # Garder la taille nominale intacte — on ne fait que translater verticalement
+        hud_target_w = self._hud_nominal_w
+        hud_target_h = self._hud_nominal_h
+        
+        # Centrer horizontalement, placer en haut de la zone disponible
+        hud_x = (w - hud_target_w) // 2
+        hud_y = max(10, (available_top - hud_target_h) // 2)
+        hud_target = QRect(hud_x, hud_y, hud_target_w, hud_target_h)
+        
+        if self._hud_scale_anim:
+            self._hud_scale_anim.stop()
+        self._hud_scale_anim = QPropertyAnimation(self.hud_container, b"geometry")
+        self._hud_scale_anim.setDuration(600)
+        self._hud_scale_anim.setStartValue(hud_start)
+        self._hud_scale_anim.setEndValue(hud_target)
+        self._hud_scale_anim.setEasingCurve(QEasingCurve.InOutCubic)
+        self._hud_scale_anim.start()
+
+    @Slot()
+    def _on_keyboard_enter(self) -> None:
+        """Appelé quand l'utilisateur valide le texte sur le clavier virtuel."""
+        text = self.virtual_keyboard.get_text()
+        if text:
+            # On envoie le texte au système
+            self.text_submitted.emit(text)
+            self.virtual_keyboard.clear_text()
+        self.hide_keyboard()
+
+    def hide_keyboard(self) -> None:
+        """Masque le clavier et restaure le HUD."""
+        if not self._keyboard_visible:
+            return
+            
+        self._keyboard_visible = False
+        
+        # CORRECTION: remettre le metadata à False pour ne pas re-déclencher show_keyboard
+        try:
+            self._status.set_metadata("keyboard_requested", False)
+        except Exception:
+            pass
+        
+        w = self._central.width()
+        h = self._central.height()
+        
+        # Animation clavier vers le bas (hors écran)
+        kb_start = self.virtual_keyboard.geometry()
+        kb_target = QRect(0, h, w, kb_start.height())
+        
+        if self._keyboard_anim:
+            self._keyboard_anim.stop()
+        self._keyboard_anim = QPropertyAnimation(self.virtual_keyboard, b"geometry")
+        self._keyboard_anim.setDuration(500)
+        self._keyboard_anim.setStartValue(kb_start)
+        self._keyboard_anim.setEndValue(kb_target)
+        self._keyboard_anim.setEasingCurve(QEasingCurve.InCubic)
+        self._keyboard_anim.finished.connect(self.virtual_keyboard.hide)
+        self._keyboard_anim.start()
+        
+        # Le layout s'occupe de redimensionner la sphère automatiquement
+        
+        # Restauration du HUD à la position nominale
+        hud_start = self.hud_container.geometry()
+        hud_target = self._hud_target_rect(self._current_hud_pos)
+        
+        if self._hud_scale_anim:
+            self._hud_scale_anim.stop()
+        self._hud_scale_anim = QPropertyAnimation(self.hud_container, b"geometry")
+        self._hud_scale_anim.setDuration(500)
+        self._hud_scale_anim.setStartValue(hud_start)
+        self._hud_scale_anim.setEndValue(hud_target)
+        self._hud_scale_anim.setEasingCurve(QEasingCurve.InOutCubic)
+        self._hud_scale_anim.start()
+
+    def _update_keyboard_geometry(self, visible: bool) -> None:
+        w = self._central.width()
+        h = self._central.height()
+        if visible:
+            kb_h = int(h * 0.45)
+            self.virtual_keyboard.setGeometry(0, h - kb_h, w, kb_h)
+
     # ========================== GARDES ANTI-DESTRUCTEURS ==========================
 
     def event(self, event) -> bool:
-        """Neutralisation explicite des evenements de desactivation.
-
-        Avec une fenetre NORMALE (ni FullScreen ni topmost), WindowDeactivate
-        n'a AUCUN effet destructeur dans Qt : le HWND n'est pas recree, le
-        QOpenGLWidget n'est pas touche, les QTimer continuent de tourner et
-        le DWM compose le swapchain en continu. On journalise simplement, et
-        on s'interdit toute logique de masquage/repaint force ici.
-        """
         t = event.type()
         if t == QEvent.Type.WindowDeactivate:
-            logger.debug("WindowDeactivate - rendu maintenu, aucune action destructive")
+            logger.debug("WindowDeactivate - rendu maintenu")
         elif t == QEvent.Type.WindowActivate:
             logger.debug("WindowActivate")
         return super().event(event)
@@ -691,7 +858,7 @@ class HUDWindow(QMainWindow):
         """Restaure immediatement le HUD si le shell tente de le minimiser."""
         if event.type() == QEvent.Type.WindowStateChange and not self._allow_minimize:
             if self.windowState() & Qt.WindowState.WindowMinimized:
-                logger.info("Minimisation forcee par le shell interceptee -> restauration")
+                logger.info("Minimisation forcee interceptee -> restauration")
                 QTimer.singleShot(0, self._restore_from_forced_minimize)
         super().changeEvent(event)
 
@@ -702,20 +869,28 @@ class HUDWindow(QMainWindow):
         self.show()
 
     def nativeEvent(self, eventType, message) -> Tuple[bool, int]:
-        """Intercepte WM_SYSCOMMAND/SC_MINIMIZE avant meme que Qt ne le traduise."""
+        """Intercepte WM_SYSCOMMAND/SC_MINIMIZE et WM_MOUSEACTIVATE."""
         try:
-            if eventType == b"windows_generic_MSG" and not self._allow_minimize:
+            if eventType == b"windows_generic_MSG":
                 msg = wintypes.MSG.from_address(int(message))
-                if msg.message == WM_SYSCOMMAND and (msg.wParam & 0xFFF0) == SC_MINIMIZE:
-                    logger.debug("SC_MINIMIZE intercepte - ignore (HUD persistant)")
-                    return True, 0
+
+                # --- Bloquer la minimisation forcee ---
+                if not self._allow_minimize:
+                    if msg.message == WM_SYSCOMMAND and (msg.wParam & 0xFFF0) == SC_MINIMIZE:
+                        logger.debug("SC_MINIMIZE intercepte - ignore (HUD persistant)")
+                        return True, 0
+
+                # --- Empecher le vol de focus au clic sur le fond du HUD ---
+                if msg.message == WM_MOUSEACTIVATE:
+                    # Retourner MA_NOACTIVATE (3) : le clic est transmis mais
+                    # la fenetre n'est PAS activee -> Discord garde le focus.
+                    return True, MA_NOACTIVATE
         except Exception:
             pass
         return super().nativeEvent(eventType, message)
 
     def _disable_dwm_transitions(self) -> None:
-        """Desactive les animations DWM de la fenetre (restauration instantanee,
-        aucun fondu susceptible de faire 'sauter' le contenu OpenGL)."""
+        """Desactive les animations DWM de la fenetre."""
         try:
             hwnd = int(self.winId())
             val = ctypes.c_int(1)
@@ -734,13 +909,13 @@ class HUDWindow(QMainWindow):
         self._central.glow_phase += 0.05
         self._central.update()
 
-    # ========================== SANDBOX - ENCAPSULATION WIN32 ==========================
+    # ========================== SANDBOX ==========================
 
     @Slot(int)
     def embed_external_app(self, hwnd: int) -> None:
         """Ancre une fenetre externe (overlay owned) - API appelee par SystemTool."""
         try:
-            logger.info(f"Sandbox V7: integration overlay du HWND {hwnd}")
+            logger.info(f"Sandbox V8: integration overlay du HWND {hwnd}")
 
             self.release_external_app()
 
@@ -750,33 +925,32 @@ class HUDWindow(QMainWindow):
 
             success = self._sandbox.embed(hwnd)
             if not success:
-                logger.error("Sandbox V7: l'ancrage a echoue. L'app restera detachee.")
+                logger.error("Sandbox V8: l'ancrage a echoue.")
                 self._sandbox.hide()
                 self._sandbox.deleteLater()
                 self._sandbox = None
                 return
 
-            # Animation: Cercle -> coin inferieur droit
             self.move_hud("bottom-right", duration=800)
             QTimer.singleShot(850, self.hud_container.raise_)
 
-            logger.info("Sandbox V7: encapsulation reussie.")
+            logger.info("Sandbox V8: encapsulation reussie.")
 
         except Exception as e:
-            logger.error(f"Sandbox V7: exception dans embed_external_app(): {e}")
+            logger.error(f"Sandbox V8: exception dans embed_external_app(): {e}")
 
     @Slot()
     def release_external_app(self) -> None:
         """Libere la fenetre encapsulee et recentre le Cercle."""
         if self._sandbox is not None:
-            logger.info("Sandbox V7: liberation de l'application externe.")
+            logger.info("Sandbox V8: liberation de l'application externe.")
             try:
                 self._sandbox.cleanup()
                 self._sandbox.hide()
                 self._sandbox.setParent(None)
                 self._sandbox.deleteLater()
             except Exception as e:
-                logger.error(f"Sandbox V7: erreur release: {e}")
+                logger.error(f"Sandbox V8: erreur release: {e}")
             finally:
                 self._sandbox = None
 
@@ -802,6 +976,36 @@ class HUDWindow(QMainWindow):
 
             amp = self._audio_analyzer.update()
             self.particle_sphere.audio_amplitude = amp
+            
+            # Gestion du clavier virtuel via metadata
+            kb_req = status.metadata.get("keyboard_requested")
+            if kb_req is True and not self._keyboard_visible:
+                self.show_keyboard()
+            elif kb_req is False and self._keyboard_visible:
+                self.hide_keyboard()
+            
+            # Gestion des commandes UI dynamiques (move_sphere)
+            ui_cmds = status.metadata.get("ui_commands", [])
+            if ui_cmds:
+                for cmd in ui_cmds:
+                    if cmd.get("action") == "move_sphere":
+                        self.move_hud(cmd.get("position", "center"))
+                # On efface les commandes traitées
+                self._status.set_metadata("ui_commands", [])
+
+            # Gestion de la télémétrie
+            telemetry_data = status.metadata.get("telemetry_data")
+            if telemetry_data:
+                self.telemetry_widget.update_telemetry(telemetry_data)
+                if not self._telemetry_visible:
+                    self._telemetry_visible = True
+                    self.telemetry_widget.show()
+                    self._cover_entire_screen() # Repositionner
+            elif self._telemetry_visible:
+                self._telemetry_visible = False
+                self.telemetry_widget.hide()
+                if hasattr(self, "_telemetry_pos"):
+                    delattr(self, "_telemetry_pos")
 
         except Exception as e:
             logger.debug(f"Erreur update status: {e}")
@@ -834,13 +1038,11 @@ class HUDWindow(QMainWindow):
     # ========================== CYCLE DE VIE ==========================
 
     def run(self) -> None:
-        logger.info("Demarrage HUD PySide6 V7.0 - Borderless Fullscreen Window + Sandbox Overlay")
-        # Suivre un eventuel changement de resolution/ecran
+        logger.info("Demarrage HUD PySide6 V8.0 - Corrections definitives")
         screen = self._app.primaryScreen()
         if screen is not None:
             screen.geometryChanged.connect(lambda _g: self._cover_entire_screen())
 
-        # REMPLACE showFullScreen() : fenetre normale couvrant l'ecran.
         self._cover_entire_screen()
         self.show()
         self._disable_dwm_transitions()
@@ -854,7 +1056,7 @@ class HUDWindow(QMainWindow):
         self._app.quit()
 
     def show_security_prompt(self, title: str, message: str) -> bool:
-        """Boite de confirmation securisee, parentee au HUD et toujours visible."""
+        """Boite de confirmation securisee."""
         msg_box = QMessageBox(self)
         msg_box.setWindowTitle(title)
         msg_box.setText(message)

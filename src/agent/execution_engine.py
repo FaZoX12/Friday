@@ -169,7 +169,8 @@ class ExecutionEngine:
             reasons_str = ", ".join(failed_reasons) if failed_reasons else "Raison inconnue"
             auto_res = tool.execute({
                 "text": "Ton plan a échoué. Annonce-le vocalement à l'utilisateur de manière concise.",
-                "context": f"L'exécution a été interrompue à cause d'erreurs : {reasons_str}"
+                "context": f"L'exécution a été interrompue à cause d'erreurs : {reasons_str}",
+                "skip_local_search": True
             })
             if auto_res.success:
                 return auto_res
@@ -179,16 +180,17 @@ class ExecutionEngine:
         for res in self._context.tool_results:
             if res.output and isinstance(res.output, dict):
                 for key, val in res.output.items():
-                    if key in ("result", "vision_analysis", "analysis", "search_results", "text", "content", "summary", "answer"):
-                        gathered_info.append(f"[{res.code}] {val}")
+                    if key in ("result", "vision_analysis", "analysis", "search_results", "text", "content", "summary", "answer", "title", "url", "query"):
+                        gathered_info.append(f"[{res.code}] {key}: {val}")
         
         if gathered_info and self._tools.has_tool("conversation"):
             logger.info("🗣️ Résultats collectés mais aucune conversation planifiée : Synthèse automatique.")
-            auto_context = "=== RÉSULTATS DES ACTIONS PRÉCÉDENTES ===\n" + "\n".join(gathered_info)
+            auto_context = "=== RÉSULTATS DES ACTIONS ===\n" + "\n".join(gathered_info)
             tool = self._tools.get_tool("conversation")
             auto_res = tool.execute({
-                "text": "Voici les résultats de ce que j'ai trouvé. Fais-en un résumé vocal direct à l'utilisateur.",
-                "context": auto_context
+                "text": "Tu viens d'exécuter une action ou une recherche web. Voici les résultats de ce que tu as trouvé. Fais-en un résumé vocal direct et concis pour Monsieur, avec ta personnalité de Friday. Ne dis pas 'voici les résultats', réponds directement avec l'information.",
+                "context": auto_context,
+                "skip_local_search": True
             })
             if auto_res.success:
                 return auto_res

@@ -31,14 +31,16 @@ class SystemTool(BaseTool):
     name = "system"
     description = (
         "Contrôle système: lancer programmes, fermer processus (kill_process), "
-        "fenêtres, capture d'écran, analyser l'écran avec la vision IA (analyze_screen), "
+        "lancer des scripts (run_script), fenêtres, capture d'écran, "
+        "analyser l'écran avec la vision IA (analyze_screen), "
         "éteindre l'assistant (shutdown_agent)"
     )
     risk_level = RiskLevel.MEDIUM
 
-    def __init__(self, llm_provider: Optional[Any] = None) -> None:
+    def __init__(self, llm_provider: Optional[Any] = None, status_provider: Optional[Any] = None) -> None:
         super().__init__()
         self._llm = llm_provider
+        self._status = status_provider
 
     def _execute_impl(self, params: Dict[str, Any]) -> ExecutionResult:
         action = params.get("action", "launch_program")
@@ -57,6 +59,12 @@ class SystemTool(BaseTool):
             return self._analyze_screen(params)
         elif action == "shutdown_agent":
             return self._shutdown_agent(params)
+        elif action == "run_script":
+            return self._run_script(params)
+        elif action == "show_keyboard":
+            return self._show_keyboard(params)
+        elif action == "hide_keyboard":
+            return self._hide_keyboard(params)
         else:
             return ExecutionResult.failure_result(
                 "UNKNOWN_ACTION", "", f"Action système inconnue: {action}"
@@ -73,12 +81,28 @@ class SystemTool(BaseTool):
 
         try:
             if os.path.exists(name):
-                os.startfile(name)
-                logger.info(f"Programme lancé via chemin absolu: {name}")
+                # === CORRECTIF ELECTRON / CHROMIUM ===
+                # Injecter les flags anti-occlusion pour empêcher l'écran noir
+                # lors du changement de z-order via DWM.
+                flags = [
+                    "--disable-features=CalculateNativeWinOcclusion",
+                    "--disable-backgrounding-occluded-windows",
+                    "--disable-renderer-backgrounding"
+                ]
+                
+                if name.lower().endswith(".exe"):
+                    import subprocess
+                    subprocess.Popen([name] + flags)
+                    logger.info(f"Programme lancé via subprocess avec flags Chromium: {name}")
+                else:
+                    os.startfile(name)
+                    logger.info(f"Programme lancé via os.startfile: {name}")
+                
                 self._wait_for_app_ready(os.path.basename(name))
                 self._embed_app_in_hud(name, params)
                 return ExecutionResult.success_result("PROGRAM_LAUNCHED", "", {"name": name, "method": "absolute_path"})
-        except Exception:
+        except Exception as e:
+            logger.debug(f"Erreur lancement path absolu: {e}")
             pass
 
         try:
@@ -117,6 +141,50 @@ class SystemTool(BaseTool):
                 return ExecutionResult.success_result("PROGRAM_LAUNCHED", "", {"name": name, "method": "keyboard_fallback"})
             except Exception as e:
                 return ExecutionResult.failure_result("LAUNCH_ERROR", "", f"Toutes les méthodes de lancement ont échoué pour '{name}'. Erreur: {e}")
+
+    def _run_script(self, params: Dict[str, Any]) -> ExecutionResult:
+        """Lance un script (bat, ps1, py, etc.) en arrière-plan."""
+        script_path = params.get("path", "")
+        args = params.get("args", [])
+        
+        if not os.path.exists(script_path):
+            return ExecutionResult.failure_result(
+                "SCRIPT_NOT_FOUND", "", f"Le script '{script_path}' est introuvable."
+            )
+            
+        try:
+            cmd = []
+            if script_path.endswith('.ps1'):
+                cmd = ["powershell", "-ExecutionPolicy", "Bypass", "-File", script_path] + args
+            elif script_path.endswith('.py'):
+                cmd = ["python", script_path] + args
+            else:
+                cmd = [script_path] + args
+                
+            logger.info(f"Lancement du script: {' '.join(cmd)}")
+            
+            # En arrière-plan (non-bloquant)
+            subprocess.Popen(cmd, creationflags=subprocess.CREATE_NEW_CONSOLE)
+            
+            return ExecutionResult.success_result(
+                "SCRIPT_LAUNCHED", "", {"script": script_path, "status": "running_in_background"}
+            )
+        except Exception as e:
+            return ExecutionResult.failure_result("SCRIPT_ERROR", "", str(e))
+
+    def _show_keyboard(self, params: Dict[str, Any]) -> ExecutionResult:
+        """Affiche le clavier virtuel holographique."""
+        if self._status:
+            self._status.set_metadata("keyboard_requested", True)
+            return ExecutionResult.success_result("KEYBOARD_SHOWN", "", "Clavier virtuel affiché avec succès.")
+        return ExecutionResult.failure_result("NO_STATUS_PROVIDER", "", "Impossible d'afficher le clavier : StatusProvider manquant.")
+
+    def _hide_keyboard(self, params: Dict[str, Any]) -> ExecutionResult:
+        """Masque le clavier virtuel holographique."""
+        if self._status:
+            self._status.set_metadata("keyboard_requested", False)
+            return ExecutionResult.success_result("KEYBOARD_HIDDEN", "", "Clavier virtuel masqué avec succès.")
+        return ExecutionResult.failure_result("NO_STATUS_PROVIDER", "", "Impossible de masquer le clavier : StatusProvider manquant.")
 
     def _has_uri_protocol(self, protocol: str) -> bool:
         """Vérifie si le protocole URI existe dans le Registre pour éviter d'ouvrir le Store."""
@@ -348,22 +416,32 @@ class SystemTool(BaseTool):
         level = params.get("level", 50)
 
         try:
+            import pythoncom
+            pythoncom.CoInitialize()
             from ctypes import cast, POINTER
             from comtypes import CLSCTX_ALL
             from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
 
             devices = AudioUtilities.GetSpeakers()
+            if devices is None:
+                raise Exception("Aucun périphérique audio détecté par pycaw.")
+                
             interface = devices.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
             volume = cast(interface, POINTER(IAudioEndpointVolume))
             volume.SetMasterVolumeLevelScalar(level / 100, None)
 
             return ExecutionResult.success_result("VOLUME_SET", "", {"level": level})
-        except ImportError:
-            return ExecutionResult.failure_result(
-                "VOLUME_ERROR", "", "pycaw non installé. pip install pycaw"
-            )
         except Exception as e:
-            return ExecutionResult.failure_result("VOLUME_ERROR", "", str(e))
+            logger.warning(f"Erreur pycaw/COM ({e}), tentative de fallback PowerShell...")
+            try:
+                import subprocess
+                # Méthode best-effort en PowerShell (simule les touches media)
+                # Ce script n'est pas parfait pour un niveau exact, mais évite de planter
+                script = "$obj = new-object -com wscript.shell; for($i=0; $i -lt 50; $i++) { $obj.SendKeys([char]174) };"
+                subprocess.run(["powershell", "-c", script], capture_output=True)
+                return ExecutionResult.success_result("VOLUME_SET_FALLBACK", "", f"Fallback utilisé suite à l'erreur: {e}")
+            except Exception as e2:
+                return ExecutionResult.failure_result("VOLUME_ERROR", "", f"Échec complet: {e} | Fallback: {e2}")
 
     def _kill_process(self, params: Dict[str, Any]) -> ExecutionResult:
         """Force la fermeture d'un programme Windows via taskkill."""
@@ -491,7 +569,8 @@ class SystemTool(BaseTool):
         action = params.get("action", "launch_program")
         valid_actions = [
             "launch_program", "list_windows", "screenshot",
-            "volume", "kill_process", "analyze_screen", "shutdown_agent"
+            "volume", "kill_process", "analyze_screen", "shutdown_agent", "run_script",
+            "show_keyboard", "hide_keyboard"
         ]
         
         if action not in valid_actions:
@@ -500,6 +579,10 @@ class SystemTool(BaseTool):
         if action in ("launch_program", "kill_process"):
             name = params.get("name", params.get("program", params.get("app", "")))
             if not name:
+                return False
+                
+        if action == "run_script":
+            if not params.get("path"):
                 return False
                 
         return True

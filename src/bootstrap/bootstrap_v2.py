@@ -100,7 +100,21 @@ def bootstrap_v2(database_path: Path, prompts_dir: Path, plugins_dir: Path) -> T
     tool_registry.register(browser_tool)
 
     tool_registry.register(InternetTool())
-    tool_registry.register(SystemTool(llm_provider=llm_provider))
+    tool_registry.register(SystemTool(llm_provider=llm_provider, status_provider=status_provider))
+    
+    try:
+        from src.tools.ui_control_tool import UIControlTool
+        ui_ctrl = UIControlTool(status_provider)
+        tool_registry.register(ui_ctrl)
+        
+        from src.tools.telemetry_tool import TelemetryTool
+        tele_tool = TelemetryTool(status_provider)
+        tool_registry.register(tele_tool)
+    except Exception as e:
+        logger.warning(f"Impossible de charger UIControl/Telemetry: {e}")
+
+    from src.tools.diagnostic_tool import DiagnosticTool
+    tool_registry.register(DiagnosticTool(status_provider=status_provider))
 
     # ========== CORRECTION v2.3: modèle rapide dédié pour la conversation ==========
     conversation_tool = ConversationTool(llm_provider, fast_model=config.llm.fast_model)

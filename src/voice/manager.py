@@ -46,7 +46,7 @@ class VoiceManager:
         self,
         stt_engine: Optional[STTEngine] = None,
         tts_engine: Optional[TTSEngine] = None,
-        silence_timeout: float = 0.8,
+        silence_timeout: float = 0.4,
     ) -> None:
         self._stt = stt_engine
         self._tts = tts_engine or TTSEngine()
@@ -78,6 +78,13 @@ class VoiceManager:
             return None
 
         try:
+            # ========== CORRECTION V4: Bloquer l'écoute pendant que Friday parle ==========
+            # Empêche le micro de capter la voix TTS et d'auto-interrompre l'agent.
+            if self._tts:
+                while self._tts.is_speaking:
+                    import time
+                    time.sleep(0.1)
+
             logger.info("🎤 En attente de la voix... (parle maintenant)")
             self._recording = True
 
@@ -88,9 +95,34 @@ class VoiceManager:
                 logger.info("🎤 Aucune voix détectée")
                 return None
 
-            logger.info(f"🎤 Écoute terminée ({len(audio_data)/self._sample_rate:.1f}s), transcription...")
+            duration = len(audio_data) / self._sample_rate
+            logger.info(f"🎤 Écoute terminée ({duration:.1f}s), transcription...")
 
-            return self._stt.transcribe(audio_data, self._sample_rate)
+            transcript = self._stt.transcribe(audio_data, self._sample_rate)
+            
+            # --- FILTRE ANTI-HALLUCINATIONS WHISPER ---
+            if transcript and transcript.text:
+                text_lower = transcript.text.lower().strip()
+                
+                # 1. Blacklist stricte
+                blacklist = [
+                    "sous-titrage société radio-canada", 
+                    "sous-titres", 
+                    "merci.", 
+                    "amara.org"
+                ]
+                if any(b in text_lower for b in blacklist):
+                    logger.info(f"🎤 Hallucination STT bloquée (blacklist) : '{transcript.text}'")
+                    return None
+                    
+                # 2. Filtre de durée vs nombre de mots
+                word_count = len(text_lower.split())
+                if duration < 2.5 and word_count < 3:
+                    logger.info(f"🎤 Hallucination STT bloquée (durée {duration:.1f}s, {word_count} mots) : '{transcript.text}'")
+                    return None
+            # ------------------------------------------
+
+            return transcript
 
         except ImportError:
             logger.error("sounddevice non installé. pip install sounddevice")

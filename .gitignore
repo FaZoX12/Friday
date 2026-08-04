@@ -1,5 +1,21 @@
+# Environnement virtuel Python
 venv/
-__pycache__/
+.venv/
+env/
+
+# Secrets et clés API (CRITIQUE)
 .env
+*.env
+
+# Logs, bases de données temporaires et captures d'écran
+logs/
+*.log
+data/
+data/screenshots/
+temp/
+
+# Cache Python et fichiers générés
+__pycache__/
 *.pyc
-.idea/complete_project.txt 
+*.pyo
+.pytest_cache/

@@ -6,6 +6,21 @@ Charge les variables d'environnement AVANT tout import métier.
 
 import sys
 from pathlib import Path
+import ctypes
+
+def run_as_admin():
+    """Relance le script avec les privilèges Administrateur sous Windows."""
+    if sys.platform == 'win32':
+        try:
+            if not ctypes.windll.shell32.IsUserAnAdmin():
+                # Relance le script avec élévation UAC
+                ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, " ".join(sys.argv), None, 1)
+                sys.exit(0)
+        except Exception as e:
+            print(f"⚠️ Erreur lors de l'élévation des privilèges: {e}")
+
+# Élévation UAC automatique (Nécessaire pour WMI/Sondes)
+run_as_admin()
 
 # ========== CHARGEMENT .ENV AU TOUT DÉBUT ==========
 # Doit être fait AVANT tout import qui utilise les variables d'env
@@ -94,7 +109,23 @@ def main() -> None:
         QApplication.setAttribute(Qt.AA_UseDesktopOpenGL)
     
     QApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
+
+    # === CORRECTIF OPENGL CRITIQUE ===
+    # Le QSurfaceFormat GLOBAL doit être défini AVANT la création de QApplication.
+    # Sinon le QOpenGLWidget hérite d'un contexte incomplet (pas de depth buffer,
+    # pas de stencil) ce qui provoque du z-fighting et des artefacts de clipping
+    # à chaque changement de focus / repaint.
+    from PySide6.QtGui import QSurfaceFormat
+    fmt = QSurfaceFormat()
+    fmt.setDepthBufferSize(24)
+    fmt.setStencilBufferSize(8)
+    fmt.setSamples(4)           # 4x MSAA antialiasing
+    fmt.setSwapInterval(1)      # VSync ON (évite le tearing)
+    fmt.setSwapBehavior(QSurfaceFormat.DoubleBuffer)
+    QSurfaceFormat.setDefaultFormat(fmt)
+
     print("🚀 INFO: Accélération matérielle GPU (OpenGL) activée pour le rendu PySide6.")
+    print("🎯 INFO: QSurfaceFormat global configuré (depth=24, stencil=8, MSAA=4x, VSync).")
     
     app = QApplication.instance() or QApplication(sys.argv)
 
@@ -233,6 +264,11 @@ def main() -> None:
                                 elif isinstance(res.error, str):
                                     response_text = f"Désolé, une erreur est survenue : {res.error}"
 
+                            # ========== GESTION FALLBACK HYBRIDE ==========
+                            if hasattr(res, "output") and isinstance(res.output, dict):
+                                if res.output.get("keyboard_requested"):
+                                    status_provider.set_metadata("keyboard_requested", True)
+
                             # ========== SI TEXTE TROUVÉ → CONVERSATION + TTS ==========
                             if response_text and str(response_text).strip():
                                 clean_text = str(response_text).strip()
@@ -267,14 +303,13 @@ def main() -> None:
                                 )
                             )
 
-                    # Exécution séquentielle sur le worker dédié
                     if not stop_voice_event.is_set():
                         try:
                             worker_executor.submit(run_v_conv, text)
                         except Exception:
                             pass # Ignorer silencieusement si fermé ou erreur
 
-            time.sleep(0.5)
+            time.sleep(0.05)
 
     voice_thread = threading.Thread(
         target=voice_listener_loop,
@@ -282,6 +317,14 @@ def main() -> None:
         daemon=True,
     )
     voice_thread.start()
+
+    # --- Connexion du clavier virtuel holographique ---
+    def handle_keyboard_input(text: str) -> None:
+        window._append_log("⌨️ Input clavier capturé")
+        window._append_history("Vous (Clavier)", text)
+        worker_executor.submit(run_v_conv, text)
+
+    window.text_submitted.connect(handle_keyboard_input)
 
     # 8. Run GUI loop
     try:
