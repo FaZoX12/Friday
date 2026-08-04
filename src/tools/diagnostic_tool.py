@@ -25,11 +25,21 @@ class DiagnosticTool(BaseTool):
     name = "diagnostic"
     description = (
         "Diagnostic système brut (retourne du JSON) : état du CPU, de la RAM, GPU NVIDIA, processus et réseau. "
-        "Pour AFFICHER ou MASQUER les températures sur l'écran holographique, utilise EXCLUSIVEMENT cet outil avec les actions dédiées.\n"
-        "Actions valides :\n"
-        "- 'system_status', 'process_list', 'network_scan', 'get_cpu_temperature', 'get_gpu_temperature'\n"
-        "- 'hide_cpu_widget' (UTILISE CETTE ACTION OBLIGATOIREMENT pour masquer, fermer ou enlever la fenêtre/widget de température CPU. N'utilise JAMAIS l'analyse d'écran pour fermer une fenêtre.)\n"
-        "- 'hide_gpu_widget' (UTILISE CETTE ACTION OBLIGATOIREMENT pour masquer, fermer ou enlever la fenêtre/widget de température GPU. N'utilise JAMAIS l'analyse d'écran pour fermer une fenêtre.)"
+        "Pour AFFICHER ou MASQUER les températures sur le HUD holographique, utilise les actions dédiées ci-dessous.\n\n"
+        "--- ACTIONS DISPONIBLES ---\n"
+        "- 'system_status' : Retourne l'état complet du système (CPU, RAM, GPU).\n"
+        "- 'get_cpu_temperature' : Lit la température CPU et affiche le widget sur le HUD.\n"
+        "- 'get_gpu_temperature' : Lit la température GPU et affiche le widget sur le HUD.\n"
+        "- 'hide_cpu_widget' : UTILISE CETTE ACTION pour masquer/fermer le widget CPU du HUD. N'utilise JAMAIS analyze_screen ou kill_process pour fermer un widget UI.\n"
+        "- 'hide_gpu_widget' : UTILISE CETTE ACTION pour masquer/fermer le widget GPU du HUD. N'utilise JAMAIS analyze_screen ou kill_process pour fermer un widget UI.\n"
+        "- 'process_list' : Liste les processus actifs.\n"
+        "- 'network_scan' : Teste la connectivité réseau.\n\n"
+        "--- EXEMPLES D'ORDRES VOCAUX TRAITÉS ---\n"
+        "- \"Affiche la température du CPU\" → action=\"get_cpu_temperature\"\n"
+        "- \"Masque le widget CPU\" → action=\"hide_cpu_widget\"\n"
+        "- \"Quelle est la température du GPU\" → action=\"get_gpu_temperature\"\n\n"
+        "--- INTERDICTION ABSOLUE ---\n"
+        "Pour masquer un widget de température : N'utilise JAMAIS system/analyze_screen pour \"identifier\" quel processus ferme, ni system/kill_process pour tuer python.exe. Utilise exclusivement hide_cpu_widget ou hide_gpu_widget."
     )
     risk_level = RiskLevel.LOW
 
